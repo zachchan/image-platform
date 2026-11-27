@@ -1,0 +1,33 @@
+name: Preview (Vercel)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "images.json"
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy manifest into site
+        run: cp images.json site/images.json
+
+      - name: Deploy preview with Vercel CLI
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          cd site
+          npx -y vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          npx -y vercel build --token="$VERCEL_TOKEN"
+          URL=$(npx -y vercel deploy --prebuilt --token="$VERCEL_TOKEN")
+          echo "Preview URL: $URL"
+          echo "## Preview" >> "$GITHUB_STEP_SUMMARY"
+          echo "$URL" >> "$GITHUB_STEP_SUMMARY"

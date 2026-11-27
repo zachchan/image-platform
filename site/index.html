@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>镜像平台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f6f7f9; color: #1a1a1a; }
+  header { background: #0E7C66; color: #fff; padding: 28px 20px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; font-size: 14px; }
+  main { max-width: 880px; margin: 0 auto; padding: 20px; }
+  .registry { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .registry button { border: 1px solid #d0d5dd; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .registry button.active { background: #0E7C66; color: #fff; border-color: #0E7C66; }
+  .card { background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .card .meta { color: #667085; font-size: 13px; margin-bottom: 10px; word-break: break-all; }
+  .pull { display: flex; gap: 8px; }
+  .pull code { flex: 1; background: #f2f4f7; border-radius: 8px; padding: 10px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .pull button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 0 14px; cursor: pointer; font-size: 14px; }
+  .pull button:hover { background: #f2f4f7; }
+  .empty { color: #667085; text-align: center; padding: 40px 0; }
+  footer { text-align: center; color: #98a2b3; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>镜像平台</h1>
+  <p>GitHub Actions 编排 · CNB 主仓库（国内快）· GitLab 备份 · ghcr.io 镜像</p>
+</header>
+<main>
+  <div class="registry" id="registry">
+    <button data-reg="cnb" class="active">CNB（主）</button>
+    <button data-reg="gitlab">GitLab（备份）</button>
+    <button data-reg="ghcr">ghcr.io（镜像）</button>
+  </div>
+  <div id="list"><div class="empty">加载中…</div></div>
+</main>
+<footer id="updated"></footer>
+<script>
+let manifest = { images: [] };
+let reg = 'cnb';
+const listEl = document.getElementById('list');
+const updatedEl = document.getElementById('updated');
+
+function render() {
+  if (!manifest.images || !manifest.images.length) {
+    listEl.innerHTML = '<div class="empty">暂无已发布镜像</div>';
+    return;
+  }
+  listEl.innerHTML = manifest.images.map((img, i) => {
+    const ref = img.pull[reg] || img.pull.cnb;
+    return `<div class="card">
+      <h2>${escapeHtml(img.name)} <span style="color:#667085;font-weight:400;">${escapeHtml(img.tag)}</span></h2>
+      <div class="meta">来源：${escapeHtml(img.source || '')}${img.digest ? '<br>digest：' + escapeHtml(img.digest) : ''}</div>
+      <div class="pull">
+        <code>docker pull ${escapeHtml(ref)}</code>
+        <button data-copy="${escapeHtml(ref)}">复制</button>
+      </div>
+    </div>`;
+  }).join('');
+  updatedEl.textContent = manifest.updated_at ? ('更新于 ' + manifest.updated_at) : '';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+document.getElementById('registry').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-reg]');
+  if (!btn) return;
+  reg = btn.dataset.reg;
+  document.querySelectorAll('#registry button').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+listEl.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-copy]');
+  if (!btn) return;
+  const text = 'docker pull ' + btn.dataset.copy;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 1500);
+  });
+});
+
+fetch('images.json').then(r => r.json()).then(d => {
+  manifest = d;
+  render();
+}).catch(() => {
+  listEl.innerHTML = '<div class="empty">清单加载失败（images.json 不存在）</div>';
+});
+</script>
+</body>
+</html>
