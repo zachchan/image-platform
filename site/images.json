@@ -35,6 +35,18 @@
       }
     },
     {
+      "name": "cf-prober",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:latest",
+      "digest": "sha256:cd5d1dab4a130a4e7780f3e8c50e630de5d9b6df36cfd308a77900ab046ed9c1",
+      "updated_at": "2026-11-28T15:21:54Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/cf-prober:latest"
+      }
+    },
+    {
       "name": "cfsm-agent",
       "tag": "latest",
       "source": "ghcr.io/huilang-me/cfsm-agent:latest",
@@ -399,5 +411,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T15:19:56Z"
+  "updated_at": "2026-11-28T15:21:54Z"
 }
