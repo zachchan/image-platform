@@ -202,6 +202,17 @@
       }
     },
     {
+      "name": "qinglong",
+      "tag": "2.24.0",
+      "source": "whyour/qinglong:2.24.0",
+      "digest": "sha256:2431b8b92d5822423d7d598110294691ae2a32d7fbde5c5d5a963db8b4f47cc3",
+      "updated_at": "2026-11-28T12:52:51Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.24.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.24.0"
+      }
+    },
+    {
       "name": "ubuntu",
       "tag": "24.04",
       "source": "ubuntu:24.04",
@@ -219,5 +230,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T12:43:40Z"
+  "updated_at": "2026-11-28T12:52:51Z"
 }
