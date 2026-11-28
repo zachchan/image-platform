@@ -8,7 +8,8 @@
       "updated_at": "2026-11-28T07:49:20Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/alpine:3.19",
-        "ghcr": "ghcr.io/zachchan/image-platform/alpine:3.19"
+        "ghcr": "ghcr.io/zachchan/image-platform/alpine:3.19",
+        "gitlab": "146.235.207.70:55592/root/image-platform/alpine:3.19"
       }
     },
     {
@@ -19,7 +20,8 @@
       "updated_at": "2026-11-28T07:22:46Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/busybox:latest",
-        "ghcr": "ghcr.io/zachchan/image-platform/busybox:latest"
+        "ghcr": "ghcr.io/zachchan/image-platform/busybox:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/busybox:latest"
       }
     },
     {
@@ -30,7 +32,8 @@
       "updated_at": "2026-11-28T07:17:10Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/debian:12",
-        "ghcr": "ghcr.io/zachchan/image-platform/debian:12"
+        "ghcr": "ghcr.io/zachchan/image-platform/debian:12",
+        "gitlab": "146.235.207.70:55592/root/image-platform/debian:12"
       }
     },
     {
@@ -58,7 +61,8 @@
       "updated_at": "2026-11-28T06:33:28Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.33",
-        "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.33"
+        "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.33",
+        "gitlab": "146.235.207.70:55592/root/image-platform/mihomo:v1.19.33"
       }
     },
     {
@@ -69,7 +73,8 @@
       "updated_at": "2026-11-28T07:31:38Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/node:20-alpine",
-        "ghcr": "ghcr.io/zachchan/image-platform/node:20-alpine"
+        "ghcr": "ghcr.io/zachchan/image-platform/node:20-alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/node:20-alpine"
       }
     },
     {
@@ -80,7 +85,8 @@
       "updated_at": "2026-11-28T06:44:30Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.3",
-        "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.3"
+        "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.3",
+        "gitlab": "146.235.207.70:55592/root/image-platform/openlist:v4.2.3"
       }
     },
     {
@@ -91,7 +97,8 @@
       "updated_at": "2026-11-28T07:43:55Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/python:3.12-alpine",
-        "ghcr": "ghcr.io/zachchan/image-platform/python:3.12-alpine"
+        "ghcr": "ghcr.io/zachchan/image-platform/python:3.12-alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/python:3.12-alpine"
       }
     },
     {
@@ -102,7 +109,8 @@
       "updated_at": "2026-11-28T07:01:38Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.21.0",
-        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0"
+        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/qinglong:2.21.0"
       }
     },
     {
@@ -113,7 +121,8 @@
       "updated_at": "2026-11-28T07:07:02Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ubuntu:24.04",
-        "ghcr": "ghcr.io/zachchan/image-platform/ubuntu:24.04"
+        "ghcr": "ghcr.io/zachchan/image-platform/ubuntu:24.04",
+        "gitlab": "146.235.207.70:55592/root/image-platform/ubuntu:24.04"
       }
     }
   ],
