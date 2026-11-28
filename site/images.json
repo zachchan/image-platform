@@ -107,7 +107,8 @@
       "updated_at": "2026-11-28T14:52:29Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/frp-panel:latest",
-        "ghcr": "ghcr.io/zachchan/image-platform/frp-panel:latest"
+        "ghcr": "ghcr.io/zachchan/image-platform/frp-panel:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/frp-panel:latest"
       }
     },
     {
