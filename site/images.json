@@ -105,6 +105,17 @@
       }
     },
     {
+      "name": "gitea",
+      "tag": "28.3.0",
+      "source": "gitea/gitea:28.3.0",
+      "digest": "sha256:8967bf9deaf3c5c4adae13519436dc1b20c646ac83fe37ae810c933a1045227d",
+      "updated_at": "2026-11-28T13:39:21Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/gitea:28.3.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/gitea:28.3.0"
+      }
+    },
+    {
       "name": "mihomo",
       "tag": "v1.19.33",
       "source": "metacubex/mihomo:v1.19.33",
@@ -267,5 +278,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T13:28:02Z"
+  "updated_at": "2026-11-28T13:39:21Z"
 }
