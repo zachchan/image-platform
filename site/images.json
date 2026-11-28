@@ -59,6 +59,18 @@
       }
     },
     {
+      "name": "cloudflared",
+      "tag": "2026.11.2",
+      "source": "cloudflare/cloudflared:2026.11.2",
+      "digest": "sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6",
+      "updated_at": "2026-11-28T12:43:40Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/cloudflared:2026.11.2",
+        "ghcr": "ghcr.io/zachchan/image-platform/cloudflared:2026.11.2",
+        "gitlab": "146.235.207.70:55592/root/image-platform/cloudflared:2026.11.2"
+      }
+    },
+    {
       "name": "debian",
       "tag": "12",
       "source": "debian:12",
@@ -207,5 +219,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T11:24:21Z"
+  "updated_at": "2026-11-28T12:43:40Z"
 }
