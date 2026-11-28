@@ -16,6 +16,10 @@ on:
         required: true
         default: "docker/frpc/Dockerfile"
 
+concurrency:
+  group: manifest-write
+  cancel-in-progress: false
+
 jobs:
   build:
     strategy:
@@ -28,8 +32,6 @@ jobs:
     runs-on: ${{ matrix.runner }}
     permissions:
       packages: write
-    outputs:
-      digest_amd64: ${{ steps.build.outputs.digest }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,12 +50,22 @@ jobs:
         id: build
         uses: docker/build-push-action@v6
         with:
-          context: ${{ inputs.dockerfile && '.' || '.' }}
+          context: .
           file: ${{ inputs.dockerfile }}
           platforms: linux/${{ matrix.arch }}
           push: true
-          tags: ghcr.io/zachchan/image-platform/${{ inputs.name }}:staging-${{ matrix.arch }}
-          outputs: type=image,name=ghcr.io/zachchan/image-platform/${{ inputs.name }},push-by-digest=true,name-canonical=true
+          outputs: type=image,name=ghcr.io/zachchan/image-platform/${{ inputs.name }},push-by-digest=true,name-canonical=true,push=true
+
+      - name: Save digest as artifact
+        run: |
+          mkdir -p /tmp/digests
+          d="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${d#sha256:}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.arch }}
+          path: /tmp/digests/*
 
   manifest:
     needs: build
@@ -77,24 +89,52 @@ jobs:
           echo "$GITLAB_DEPLOY_TOKEN" | docker login registry.chatgpt.us.kg --username image-platform-deploy --password-stdin
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
 
-      - name: Create multi-arch manifest and push to all registries
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          path: /tmp/digests
+          merge-multiple: true
+
+      - name: Create multi-arch manifest on CNB and ghcr.io
+        id: main
         run: |
           NAME="${{ inputs.name }}"
           TAG="${{ inputs.tag }}"
-          AMD64_DIGEST=$(docker buildx imagetools inspect ghcr.io/zachchan/image-platform/${NAME}:staging-amd64 --format '{{json .Manifest}}' | python3 -c "import json,sys; print(json.load(sys.stdin)['digest'])")
-          ARM64_DIGEST=$(docker buildx imagetools inspect ghcr.io/zachchan/image-platform/${NAME}:staging-arm64 --format '{{json .Manifest}}' | python3 -c "import json,sys; print(json.load(sys.stdin)['digest'])")
-          docker buildx imagetools create -t docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG} ghcr.io/zachchan/image-platform/${NAME}@${AMD64_DIGEST} ghcr.io/zachchan/image-platform/${NAME}@${ARM64_DIGEST}
-          docker buildx imagetools create -t registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG} ghcr.io/zachchan/image-platform/${NAME}@${AMD64_DIGEST} ghcr.io/zachchan/image-platform/${NAME}@${ARM64_DIGEST}
-          docker buildx imagetools create -t ghcr.io/zachchan/image-platform/${NAME}:${TAG} ghcr.io/zachchan/image-platform/${NAME}@${AMD64_DIGEST} ghcr.io/zachchan/image-platform/${NAME}@${ARM64_DIGEST}
+          IMAGES=""
+          for f in /tmp/digests/*; do
+            IMAGES="$IMAGES ghcr.io/zachchan/image-platform/${NAME}@sha256:$(basename "$f")"
+          done
+          docker buildx imagetools create -t docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG} $IMAGES
+          docker buildx imagetools create -t ghcr.io/zachchan/image-platform/${NAME}:${TAG} $IMAGES
 
-      - name: Update manifest (images.json)
+      - name: Create multi-arch manifest on GitLab (best-effort)
+        id: gitlab
+        continue-on-error: true
         run: |
-          python3 scripts/update-manifest.py --name "${{ inputs.name }}" --tag "${{ inputs.tag }}" --source "built-from:${{ inputs.dockerfile }}"
+          NAME="${{ inputs.name }}"
+          TAG="${{ inputs.tag }}"
+          IMAGES=""
+          for f in /tmp/digests/*; do
+            IMAGES="$IMAGES ghcr.io/zachchan/image-platform/${NAME}@sha256:$(basename "$f")"
+          done
+          docker buildx imagetools create -t registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG} $IMAGES
+
+      - name: Update manifest (site/images.json)
+        run: |
+          OK="cnb,ghcr"
+          if [ "${{ steps.gitlab.outcome }}" = "success" ]; then OK="$OK,gitlab"; fi
+          python3 scripts/update-manifest.py --name "${{ inputs.name }}" --tag "${{ inputs.tag }}" --source "built-from:${{ inputs.dockerfile }}" --ok "$OK"
 
       - name: Commit manifest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add images.json
-          git diff --cached --quiet || git commit -m "chore: build ${{ inputs.name }}:${{ inputs.tag }}"
-          git push
+          git add site/images.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: build ${{ inputs.name }}:${{ inputs.tag }}"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            echo "push attempt $i failed, retrying..."
+            sleep 5
+          done

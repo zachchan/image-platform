@@ -11,8 +11,10 @@ on:
         description: "Destination short name, e.g. frpc"
         required: true
         default: "frpc"
-  schedule:
-    - cron: "0 2 * * 0"
+
+concurrency:
+  group: manifest-write
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -39,33 +41,38 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin
 
       - name: Copy image to CNB (multi-arch)
+        id: cnb
         run: |
           SRC="docker://${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
-          skopeo copy --all --insecure-policy "$SRC" "docker://docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG}"
+          skopeo copy --all --preserve-digests --retry-times 3 --insecure-policy "$SRC" "docker://docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG}"
 
       - name: Copy image to ghcr.io (multi-arch)
+        id: ghcr
         run: |
           SRC="docker://${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
-          skopeo copy --all --insecure-policy "$SRC" "docker://ghcr.io/zachchan/image-platform/${NAME}:${TAG}"
+          skopeo copy --all --preserve-digests --retry-times 3 --insecure-policy "$SRC" "docker://ghcr.io/zachchan/image-platform/${NAME}:${TAG}"
 
       - name: Copy image to GitLab (multi-arch, best-effort)
+        id: gitlab
         continue-on-error: true
         run: |
           SRC="docker://${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
-          skopeo copy --all --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
+          skopeo copy --all --preserve-digests --retry-times 3 --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
 
-      - name: Update manifest (images.json)
+      - name: Update manifest (site/images.json)
         run: |
           SRC="${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
-          python3 scripts/update-manifest.py --name "$NAME" --tag "$TAG" --source "${{ inputs.source }}"
+          OK="cnb,ghcr"
+          if [ "${{ steps.gitlab.outcome }}" = "success" ]; then OK="$OK,gitlab"; fi
+          python3 scripts/update-manifest.py --name "$NAME" --tag "$TAG" --source "${{ inputs.source }}" --ok "$OK"
 
       - name: Commit manifest
         run: |
@@ -73,6 +80,11 @@ jobs:
           TAG="${SRC##*:}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add images.json
-          git diff --cached --quiet || git commit -m "chore: sync ${{ inputs.name }}:${TAG}"
-          git push
+          git add site/images.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: sync ${{ inputs.name }}:${TAG}"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            echo "push attempt $i failed, retrying..."
+            sleep 5
+          done

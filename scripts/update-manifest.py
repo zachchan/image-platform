@@ -1,31 +1,48 @@
 #!/usr/bin/env python3
-"""Update images.json manifest after a sync/build run.
+"""Update site/images.json manifest after a sync/build run.
 
 Usage:
-  python3 scripts/update-manifest.py --name frpc --tag 0.69.1 --source snowdreamtech/frpc:0.69.1
+  python3 scripts/update-manifest.py --name frpc --tag 0.69.1 \
+      --source snowdreamtech/frpc:0.69.1 --ok cnb,ghcr
 
-Reads the current images.json (if any), adds/updates the entry for the
-given image+tag with pull addresses for CNB/GitLab/ghcr.io and the digest
-(from skopeo inspect on the CNB registry when available), and writes it back.
+Reads the current manifest (if any), adds/updates the entry for the
+given image+tag. Only registries listed in --ok get a pull address, so a
+failed push never shows up as an available address. The digest is taken
+from the manifest list (via skopeo inspect --raw, hashed); if no digest
+can be determined the run fails instead of overwriting a good value
+with an empty one.
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 
-MANIFEST = "images.json"
+MANIFEST = "site/images.json"
+
+REGISTRY_REFS = {
+    "cnb": "docker.cnb.cool/bin_404/image-platform/{name}:{tag}",
+    "gitlab": "registry.chatgpt.us.kg/root/image-platform/{name}:{tag}",
+    "ghcr": "ghcr.io/zachchan/image-platform/{name}:{tag}",
+}
 
 
 def skopeo_digest(ref):
+    """Digest of the manifest list at ref, via --raw + sha256."""
     try:
         out = subprocess.run(
-            ["skopeo", "inspect", "--format", "{{.Digest}}", f"docker://{ref}"],
-            capture_output=True, text=True, timeout=120, check=True,
+            ["skopeo", "inspect", "--raw", f"docker://{ref}"],
+            capture_output=True, timeout=120, check=True,
         )
-        return out.stdout.strip()
-    except Exception:
+        return "sha256:" + hashlib.sha256(out.stdout).hexdigest()
+    except subprocess.CalledProcessError as e:
+        sys.stderr.write(f"skopeo inspect failed for {ref}: {e.stderr.decode(errors='replace')}\n")
+        return ""
+    except Exception as e:
+        sys.stderr.write(f"skopeo inspect failed for {ref}: {e}\n")
         return ""
 
 
@@ -34,7 +51,15 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--source", required=True)
+    ap.add_argument("--ok", default="cnb,ghcr,gitlab",
+                    help="comma-separated registries whose push succeeded")
     args = ap.parse_args()
+
+    ok = [r.strip() for r in args.ok.split(",") if r.strip()]
+    ok = [r for r in ok if r in REGISTRY_REFS]
+    if not ok:
+        sys.stderr.write("no successful registry in --ok, refusing to update manifest\n")
+        return 1
 
     if os.path.exists(MANIFEST):
         with open(MANIFEST, encoding="utf-8") as f:
@@ -42,43 +67,64 @@ def main():
     else:
         data = {"updated_at": "", "images": []}
 
-    cnb_ref = f"docker.cnb.cool/bin_404/image-platform/{args.name}:{args.tag}"
-    gitlab_ref = f"registry.chatgpt.us.kg/root/image-platform/{args.name}:{args.tag}"
-    ghcr_ref = f"ghcr.io/zachchan/image-platform/{args.name}:{args.tag}"
+    pull = {
+        r: REGISTRY_REFS[r].format(name=args.name, tag=args.tag) for r in ok
+    }
 
-    digest = skopeo_digest(cnb_ref) or skopeo_digest(gitlab_ref) or skopeo_digest(ghcr_ref)
+    digest = ""
+    for r in ok:
+        digest = skopeo_digest(pull[r])
+        if digest:
+            break
+    if not digest:
+        sys.stderr.write(
+            f"could not determine digest for {args.name}:{args.tag} "
+            f"from any of {ok}; refusing to overwrite manifest\n"
+        )
+        return 1
 
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     entry = {
         "name": args.name,
         "tag": args.tag,
         "source": args.source,
         "digest": digest,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "pull": {
-            "cnb": cnb_ref,
-            "gitlab": gitlab_ref,
-            "ghcr": ghcr_ref,
-        },
+        "updated_at": now,
+        "pull": pull,
     }
 
     images = data.get("images", [])
     replaced = False
     for i, img in enumerate(images):
         if img.get("name") == args.name and img.get("tag") == args.tag:
+            # Same digest as before: keep the old entry (and its time) so
+            # a no-op re-run produces no commit and no redeploy.
+            if img.get("digest") == digest:
+                print(f"manifest unchanged: {args.name}:{args.tag} (digest {digest})")
+                return 0
             images[i] = entry
             replaced = True
             break
     if not replaced:
         images.append(entry)
 
+    images.sort(key=lambda x: (x.get("name", ""), x.get("tag", "")))
     data["images"] = images
-    data["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    data["updated_at"] = now
 
-    with open(MANIFEST, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    # Atomic write: temp file in the same dir, then replace.
+    out_dir = os.path.dirname(MANIFEST) or "."
+    fd, tmp = tempfile.mkstemp(dir=out_dir, prefix=".images.json.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp, MANIFEST)
+    except Exception:
+        os.unlink(tmp)
+        raise
 
-    print(f"manifest updated: {args.name}:{args.tag} (digest {digest or 'unknown'})")
+    print(f"manifest updated: {args.name}:{args.tag} (digest {digest})")
     return 0
 
 
