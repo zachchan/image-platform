@@ -10,6 +10,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/alpine:3.19",
         "ghcr": "ghcr.io/zachchan/image-platform/alpine:3.19",
         "gitlab": "146.235.207.70:55592/root/image-platform/alpine:3.19"
+      },
+      "offline": {
+        "salt": "Q+cNxUCc+uy7AfquR6WV2A==",
+        "iv": "cNw+sOkWic6yg2H0",
+        "data": "Ki8yNVBjP2Y/gphMVDz9/QM+SqfmA+w9Ic86kpueeBzVZ5+wJFocz9jQoIdX591hQBmzvAbw45JWwrCyNN6MdA8rE9sxfnwSoDSXVNvsI9mAv2qCw4OMEwLMcZwte060yiZycNLbReltVfxSafvTPjJEFv6oVZhMZflfQWe9xoMagCDCpJzoxgF67NMI8Bqg2G37btDFxw0dShEs4ktUk7Ct/jRiAcO25KIRAeRO+0kb3cyBj8zW0HDAUUPz7XfZVQEnGHtPnzfRc0wSgBJ/3a7+HUgblNQH3UWZ7pX2RFdpW7SwKUyiul190j0IhPsi5TczlsAdatJdsIWM3A4FH/9MTLs08mZCkpnkixam31ChCHZid3XNFQlQBV5m1Hx+XBOaec62vDxYAcsYMQvDlOrXcsgQU8oyOsMPEKC6h25/EJoBK4X7P+vvRa4OQExIxF0yIYzmYVFib5jK9swadKQkiB1PtonYE4i7WposJVoSantNqtrL1qW60VzgFW3EeZe4LLpoZD14v2UXwfGg8PuBCkKLqgLEPg2FKUsS+iFzVdmA2Z3ew3qbm3+UT5vMNOGWVh8SMYIjDLUaG2q9N/0="
       }
     },
     {
@@ -22,6 +27,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/busybox:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/busybox:latest",
         "gitlab": "146.235.207.70:55592/root/image-platform/busybox:latest"
+      },
+      "offline": {
+        "salt": "0lzqlwJT+6uLfKaI9//SNw==",
+        "iv": "wMcy6RX4ijxYGf4E",
+        "data": "ov4o1UFBAdKrcNDL5pWrKJQ3aX+nrxXj1RTJziUsMnsC6IbUBDDCZgs0KT6C1/hVrtzMFoOCQn8LnIi6KBWUKWU+BvGi5xRemL0iXJJPieD5TB3wZbDWS3OEFIsVCO1OQ9Ki7avQgKjLsgxRNO9Xgmzv6TxUMcKkpTU9FTTXF5uTd/DB8KYfxnNyGC//4P9a5xWhv/oZPPzaIO0iojWFinKl6XETV0L/51r8LhgJYjVJo8okpuU9+fzECHGXmZ3pJRHp1dIoSLaivnqJDl5qJfl71RXt6TvqKbtYXmzU9t1CX1tVyGUL4lEyj+9K49OyXnRaVCDvDyNPDBwHTJCencRg78lTe8rpLLTgb1FkEqvx3yHgP4wyKLRLR+P4BuxyykTj7dH04FEf2fUkYBdvkOms2JZKnL6p1+/99+UHkgqCi54wRkTGqAx0fBhX9qL0gfrDfBZIQcY2ThpqAe1IGNU1U3mkszoALzNwrBuXZaK3QZG5bs4zUp4bEdWZczd4CIN6DOmGMogSqVe07EHYIEZ33CLwHZOZjpH8qwurtviFmltW+Pl+RzP8ArqZOV9V3+JEh3xT9+r3aLYnTduyKTcdDt+PeW/8baTW9ie/YNstD8c="
       }
     },
     {
@@ -34,6 +44,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/debian:12",
         "ghcr": "ghcr.io/zachchan/image-platform/debian:12",
         "gitlab": "146.235.207.70:55592/root/image-platform/debian:12"
+      },
+      "offline": {
+        "salt": "nbJ2+ANoZbT1VG77AxU8LA==",
+        "iv": "wU1VX2Mt/VMOv9ZH",
+        "data": "yRZMmyXZnawvMEfO5yrQmiXSg//5pAnWOIk22BVpLCZk8wkLO/1vQlezyWUugT1moJDDnHIP9Wep8pc23uWgGSJv7vbMCUfvWxFssFmUatgnI71FobOViQ2fNXF9tJoiAb5rIwuk8731pCr+lYlDm+dliu/U5+JxE9u1Hc8Op1gZcJPBvbtALNqCvdxid4KdwipLh/un5j3V2tsqvKV7okiqni2bRGggxKdEUcr9nEFxMcfyPKOW+LTe7Jw9m56RBXOJow1SuXrECrTJagVSrnSF4OShGjySh8SFMGvJz3efMXfu13+T4UOAUwyc3XZOxTLmPvLZplrsCRdkmpCh/fwdDFfG30fP6TQd8stdOq394SOt31S5LfWp+fOljmiZ6HVT5iJbp+dM3FwtnaghXs9eXGrMzq6WNN90731unxSdPOyxqL89PZRPDa0rTbVLhdUy8HQpnUFJF1I0E/xwssNRJ3NKNqPVFq9G4RgVat/Sq2d8s6Dlkx9hIc39OsNSQNpAtXoKDN/Nk8l7CF2t5eG++PbElh01DdQWuxNQ/y6T4XZUgy/wZnmOvZYj5GaGsec3gUg="
       }
     },
     {
@@ -63,6 +78,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.33",
         "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.33",
         "gitlab": "146.235.207.70:55592/root/image-platform/mihomo:v1.19.33"
+      },
+      "offline": {
+        "salt": "V8JgydVHmKGwOGUPj3Vavw==",
+        "iv": "HYstOSn8wLqU2oPW",
+        "data": "bSmDqorG7KueWTr42mr+6PKJdRQlqqH/W9v2Qi9PcD2qulokJjELELj4uTaznX9SLdZUva7MaeA0LBpzVHB3hDEyJDtsiBFJGlkXXoCyCiHqbUqv2jBL3QnN/e5I02U1Ke726WJiriqd6JnzxayQ0twiIgzwe+rubC7NLJ3dzxGs3PfAPfba7Ic4tm6AW+DFLnKKkHaOzOUGw6OgbjAZqNqVPmsLZN+WHBBftwyeS2BfQhVaAWEQw73q0buo3z+ZpYLbYmYOXt3BcsGCaKQsTxi9jozod5/H+GwvfUYSUM2Q9mBdwQhFh5YPOXKHTd4QrAVRsjbCxHCCX7SJHmoQE2TOwC8XQ7XM5N/8g0pBSL2PyuttVB3UJksgk6/eOrzQz9/jT6+cGwte+kcx6h4oXx6rHy4ftEWrr4AGaILXy5mX2SNIp3yv6i/GgQK0PVWVFmoqBpeC33w5g6GrfIvaW+0/lr+PJddi55DiUnplALFX6XxljI/vZiZGPNbKe5GQDKGZeGzaPW3Ipz7Odrzr5IMvVOQ390+YpnYmFSn/aF31Sa7BI1VezWENWlpBae+FeU7sAe+AbjyNIhiCrPVzRqxoF81zOePA8qyydmujywZ39V5SXApw6Q8="
       }
     },
     {
@@ -75,6 +95,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/node:20-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/node:20-alpine",
         "gitlab": "146.235.207.70:55592/root/image-platform/node:20-alpine"
+      },
+      "offline": {
+        "salt": "9vLaEwTcqb5gWy2LffFQFw==",
+        "iv": "8T5S7m9FkmCo4KiO",
+        "data": "aVJib7+C4BbwxBCQyyLa3Ox5M8L96tMAFCZJEr80NxXHL0lIJ5MQ2MT5rtnsOE1um9JmIhAbJd8Axloyr4hch48GfxEulZG/3FpsKfkeveGvi0339B5qrJArLvECPdb0fpqsa7Eq7eu32W1E71/ld4j9IOE/zZaS/4IQYux2/D2duW+TTPEYMuLg96weSuzgvxrXjsjUE8SgE0GHS0tdWUEfrW+DAEPojnQMn3nj9BYa4GfoLwnSTxS9gMNE9VjZ5mM2OjHku/GinaYbickJSzCdrK91wt7qmDI4e9/GKplb+/BOh1Y3AdOPE/6XcU6PQiVnPSiVc8zg2pzterFN/iJqsq1qdQeh30rgpTRzwTw+sQ6a4BIfFknGbaTUtGrjcDa7NAuoWSORi5BxabDVpiUERoX0WY4tYFcaXMa6Sn53yfw1j0pWJCvfqZLbImlGi78pmLzOpcFTTZTkhXZEtdcBmw6WLgxBA8y9fgzir1eV1Vqz9QoDyVPDVZi34d5lx72hGVnGuHAAXGn299fN4WxdCVLYbQDEKsUKnd9yeWIGWVHWMh5yt6qbHZEc5qMukBVG2RTzn/EzlMDAzgtkbWGgNOyeZsRpq8giOnYdaUjMrss="
       }
     },
     {
@@ -87,6 +112,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.3",
         "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.3",
         "gitlab": "146.235.207.70:55592/root/image-platform/openlist:v4.2.3"
+      },
+      "offline": {
+        "salt": "fQkH/sRNIJDl3Y9HQYdajw==",
+        "iv": "nYDLP0sy3tiiS22F",
+        "data": "NHOzt2N6yZsYrDK//cxbYOHcq5qmtyG/NMV7ZMcmFnedwT8eCmTJYbTCeysGhKDjZEjCPwiOvxyZMJIHePWLEAcrRbaYPZjjQHdZkJw9WfxfgRYa/n3hKb41fbjI6fQFI07edbBcWGGQS1bQDFwQclQPKBw3sSZzQfz1wTiv5/cWhZiARwgoKG8ARu6P/l9DCNQvPXFLV5tDaZ1nTeUtM3CJRFGHWp//7Wbnz2no/ou0DSB8RNVHBK1OUgc0Qt2Qjw+TVNypxr6Bde+fhlNuK/FEnfdJ2VHCkTdd4OSt5eDSKktXiYOMQTZ3FDYt3B98/Ny8PPZnmhIw+6GjAh3S/MzChT04ZIDtU8pbqWsvaVrrUpdwfl4zlmjdI+WPxBRgA+6HvR3fwgePaIGKAyChIHSbomv0H85iJFaNZHDIa/SFJA8SC2m3/QR4qE4iat47aa1JSbgS5E9GRRkRgKKYx8ep0CKqJTMw+rJY4vVU67LeN611LnK84uRk+4ZeiBzRQETOys7WgKZkzQzU0Ghdenv2TXbtdQ0pAKUlmlVlxnsmeWvrhAI7Va4466jTbjPLXlExu5E/BT3gg5M0omNrS4dXAs8h8oM4SBy+QXU8+VbbbzSqBzVyxQA="
       }
     },
     {
@@ -99,6 +129,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/python:3.12-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/python:3.12-alpine",
         "gitlab": "146.235.207.70:55592/root/image-platform/python:3.12-alpine"
+      },
+      "offline": {
+        "salt": "+dYB+lDZyZ9FMtz27RKcQQ==",
+        "iv": "8tzYtwt0vj5NmhSe",
+        "data": "caCaBxYS2NgQWjwAh2KhOldWvyVQ+L1EX0GQGfsqe/755Og8WQmsQXE45UyJm78BfVQjRa8IgNz2orqaOEgR4MOP1d4Zh4CL/IQbmTzSb/ebXF6hHWbtYc9US/PncclXVJUqBSjKS7wj0xWs/Db7SEcE0HmRjKadZ5Fhn2V3i48McSRUHXy54zeSfBodCfAxKc1rd6IQq+GdJZ6946YaJXzlTctCYBK5pZigg3Nca9omEpzjHHEnAtQ1lNPn+msVUy/i1/mAxVSzZCcJ3KsGC+rdakx/s1iGG+RV39uz3t+I0h7gG3VE2pftyY9SKRKzIkJnvx0z/ZvB4JESulGSlTsn2TLF8ESlLqGRQO6TYpExo5K4VkwMqMmx5eukwCXhff1DGg6gMIZkeZJMTnpEIFwvA44al+adU4rUk6ShyWdck8ZXTxvhfF9HAbyRpCo6lC7m0tUY2tlosoZ9tnkEp17+EVB0bRswjY6ijUx4jbt4zfu+TH9SYdE9eYzu/RCY17KQTczIxLCLtt7rkpx/teC0ykdgVq6aUEiudc8KR31ShDCXglIlnT3o917jcursEub7AA2gr/mCUELiLbNdCZsov5gX952jFKeFZkyetzrS/m5Qxepr5P51mSSHjlFrf//vWtwx369HPJE="
       }
     },
     {
@@ -111,6 +146,11 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.21.0",
         "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0",
         "gitlab": "146.235.207.70:55592/root/image-platform/qinglong:2.21.0"
+      },
+      "offline": {
+        "salt": "XiLbblCAN7EaO7F4xxloqw==",
+        "iv": "K/oVdf5ntYnbV2LG",
+        "data": "P4XeXkA22LmY6Sz9Hog5k4EpGoMV/ypz7HakxD477LSJvATcnJ39TIWbDylbAeK0Wdu6HPcRu+WUK2N+6g/fFSxi4V5Ti2lsVw69rjN5AtRDYXFwMTYd8KS7MvD+/b/CvJrU/hQbYIxY3Du/uZI0llsgwz7/osb+IaprOpfXd02hdP2z+GJGU9BbBU0U9sy8SZWFbvrDQqNi4Us/yvHNSq/mYF0BOsE6PitP2n4J2n0CK7mUudg+ZtUF5yDJc0ZUTyikO9rWv3Wt5z3PKUFWRUfay84hD0L6a4PwGTwbuGF0VCfCjAMsfUNCex9aXW6OXCtBSCNluPKkRNtSDx+RhSHp90FMoNt82Nly7Y8RVhKcd3ENy2decDr8Frq0BmlO4qmpfOpo+jMILJUmrkopF4Q9+weXBFoSF0f0d583lF/hLFHGdRu2xBj2YdbgIgqkaTE0VBnAtQJWi9CG/RrtGlQZRNs7ST4tr/KmsEEUF6bzfQoueU8Rl5n4k0RBteCQkPqXhn6ilOPolfbWBdzroAHCcd06o7kFTDgT6IgDL/FEwkE3UjEKzA+HJoGbuO9HTqNtJ5tO4RZU9mB6hunwkpE3EQyPQEDFjowlRliCTcOleUeOs+22NFc="
       }
     },
     {
@@ -123,8 +163,13 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/ubuntu:24.04",
         "ghcr": "ghcr.io/zachchan/image-platform/ubuntu:24.04",
         "gitlab": "146.235.207.70:55592/root/image-platform/ubuntu:24.04"
+      },
+      "offline": {
+        "salt": "7XHjPZ04F3f6/R6Ivh7hWw==",
+        "iv": "dbQrV2h21Ezw0ghL",
+        "data": "Qr5A1XxKGbbUOhXXLxuZycoR/WEh19rMSUsQQqUt/nqAfnwxbjKuA2QYzJr+/dHTmxSK+UFS6vFStzhGgkmd/0KIhp/cFGpcmDCMvnXf2RqMZT28M8PySbW6f70SZPswNtJ9XTBsKjoO8X0SQDta0BKQ0IFLxT1P7PcaKTKkNnjMVbFm99ognsIa/3weNFtYTuz5kTVUSdzuUcno8K/FzPN0qcW0ghA47s2L2huGvUXNHONQJuf/JMgQhfYIzWoel2tDKMIya5TtpWO9l/OdCgB3F9hqAkkhV2bYS2R0qX4MrhLXo/C0bZ+Bw0SQVH8cqiu1FJjUgTuDcdGY5+1rEtqFm80fgwio2cOKIVaWt0WlfGkwut05SEr3xq0cSiy8nLFoKq9o/Wu5qNz6T4OMnf+7XbLLn55qtUGEsi8WGw/A4tYLFiivzv+xvefMcacMB9eCbkjCp3CSZlEORQ/5IF0mk7dCckQWm8CEO64IW4C0LLFPqyJsSnUdyM0k08lNpFB4VgH9dANs5ohP2lsAqXPYLEr6EE781zJDVXZMB35Isj7x+HihsOo2BYhWr7A1yGliJyCTduRWiE7C5K5mVwQJ5qvM4HU="
       }
     }
   ],
-  "updated_at": "2026-11-28T07:49:20Z"
+  "updated_at": "2026-11-28T09:14:10Z"
 }
