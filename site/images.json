@@ -264,6 +264,17 @@
       }
     },
     {
+      "name": "portainer-ce",
+      "tag": "2.45.3",
+      "source": "portainer/portainer-ce:2.45.3",
+      "digest": "sha256:3609c307943bca8e5c492f69ddd6965df177208b50678a4cff28391c8dd4e96e",
+      "updated_at": "2026-11-28T15:08:11Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/portainer-ce:2.45.3",
+        "ghcr": "ghcr.io/zachchan/image-platform/portainer-ce:2.45.3"
+      }
+    },
+    {
       "name": "postgres",
       "tag": "13-alpine",
       "source": "postgres:13-alpine",
@@ -375,5 +386,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T14:59:55Z"
+  "updated_at": "2026-11-28T15:08:11Z"
 }
