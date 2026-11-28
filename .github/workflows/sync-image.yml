@@ -38,14 +38,27 @@ jobs:
           echo "$GITLAB_DEPLOY_TOKEN" | skopeo login registry.chatgpt.us.kg --username image-platform-deploy --password-stdin
           echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin
 
-      - name: Copy image to all registries (multi-arch)
+      - name: Copy image to CNB (multi-arch)
         run: |
           SRC="docker://${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
           skopeo copy --all --insecure-policy "$SRC" "docker://docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG}"
-          skopeo copy --all --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
+
+      - name: Copy image to ghcr.io (multi-arch)
+        run: |
+          SRC="docker://${{ inputs.source }}"
+          TAG="${SRC##*:}"
+          NAME="${{ inputs.name }}"
           skopeo copy --all --insecure-policy "$SRC" "docker://ghcr.io/zachchan/image-platform/${NAME}:${TAG}"
+
+      - name: Copy image to GitLab (multi-arch, best-effort)
+        continue-on-error: true
+        run: |
+          SRC="docker://${{ inputs.source }}"
+          TAG="${SRC##*:}"
+          NAME="${{ inputs.name }}"
+          skopeo copy --all --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
 
       - name: Update manifest (images.json)
         run: |
