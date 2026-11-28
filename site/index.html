@@ -21,6 +21,27 @@
   .pull code { flex: 1; background: #f2f4f7; border-radius: 8px; padding: 10px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
   .pull button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 0 14px; cursor: pointer; font-size: 14px; }
   .pull button:hover { background: #f2f4f7; }
+  .offline-btn { border: 1px solid #0E7C66; color: #0E7C66; background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; margin-top: 10px; }
+  .offline-btn:hover { background: #e6f4f1; }
+  .offline-links { margin-top: 12px; border-top: 1px dashed #e4e7ec; padding-top: 10px; }
+  .offline-links h3 { margin: 0 0 8px; font-size: 14px; color: #344054; }
+  .offline-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .offline-row .lbl { font-size: 13px; color: #667085; min-width: 86px; }
+  .offline-row code { flex: 1; background: #f2f4f7; border-radius: 8px; padding: 8px 10px; font-size: 12px; overflow-x: auto; white-space: nowrap; }
+  .offline-row button, .offline-row a { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; color: #1a1a1a; text-decoration: none; }
+  .offline-row button:hover, .offline-row a:hover { background: #f2f4f7; }
+  .offline-err { color: #b42318; font-size: 13px; margin-top: 8px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 50; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; padding: 20px; width: min(92vw, 380px); }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; }
+  .modal p { margin: 0 0 12px; color: #667085; font-size: 13px; }
+  .modal input { width: 100%; border: 1px solid #d0d5dd; border-radius: 8px; padding: 10px 12px; font-size: 15px; box-sizing: border-box; }
+  .modal .err { color: #b42318; font-size: 13px; min-height: 18px; margin: 8px 0 0; }
+  .modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .modal .actions button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .modal .actions .cancel { border: 1px solid #d0d5dd; background: #fff; }
+  .modal .actions .ok { border: none; background: #0E7C66; color: #fff; }
   .empty { color: #667085; text-align: center; padding: 40px 0; }
   footer { text-align: center; color: #98a2b3; font-size: 12px; padding: 20px; }
 </style>
@@ -39,6 +60,18 @@
   <div id="list"><div class="empty">加载中…</div></div>
 </main>
 <footer id="updated"></footer>
+<div class="modal-bg" id="pwModal">
+  <div class="modal">
+    <h2>离线包</h2>
+    <p id="pwTitle">请输入密码查看离线包下载地址</p>
+    <input type="password" id="pwInput" placeholder="密码" autocomplete="off">
+    <div class="err" id="pwErr"></div>
+    <div class="actions">
+      <button class="cancel" id="pwCancel">取消</button>
+      <button class="ok" id="pwOk">确认</button>
+    </div>
+  </div>
+</div>
 <script>
 let manifest = { images: [] };
 let reg = 'cnb';
@@ -52,17 +85,87 @@ function render() {
   }
   listEl.innerHTML = manifest.images.map((img, i) => {
     const ref = img.pull[reg] || img.pull.cnb;
-    return `<div class="card">
+    const hasOffline = !!(img.offline && img.offline.salt && img.offline.iv && img.offline.data);
+    return `<div class="card" data-idx="${i}">
       <h2>${escapeHtml(img.name)} <span style="color:#667085;font-weight:400;">${escapeHtml(img.tag)}</span></h2>
       <div class="meta">来源：${escapeHtml(img.source || '')}${img.digest ? '<br>digest：' + escapeHtml(img.digest) : ''}</div>
       <div class="pull">
         <code>docker pull ${escapeHtml(ref)}</code>
         <button data-copy="${escapeHtml(ref)}">复制</button>
       </div>
+      ${hasOffline ? `<button class="offline-btn" data-offline="${i}">离线包</button><div class="offline-links" id="offline-${i}" style="display:none"></div>` : ''}
     </div>`;
   }).join('');
   updatedEl.textContent = manifest.updated_at ? ('更新于 ' + manifest.updated_at) : '';
 }
+
+/* ---- offline package: password gate + Web Crypto decrypt ----
+   Matches scripts/encrypt-offline.mjs:
+   PBKDF2-SHA256, 100000 iterations, 16-byte salt -> AES-GCM-256 key;
+   AES-GCM, 12-byte IV, ciphertext || 16-byte tag (base64 in manifest). */
+const b64ToBytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function decryptOffline(blob, password) {
+  const salt = b64ToBytes(blob.salt);
+  const iv = b64ToBytes(blob.iv);
+  const data = b64ToBytes(blob.data);
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function offlineLinksHtml(urls) {
+  const rows = [];
+  for (const [src, label] of [['cnb', 'CNB'], ['quark', '夸克']]) {
+    const per = urls[src] || {};
+    for (const [arch, url] of Object.entries(per)) {
+      const fname = url.split('/').pop();
+      rows.push(`<div class="offline-row"><span class="lbl">${label} · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
+    }
+  }
+  return `<h3>离线包（docker load 可用）</h3>${rows.join('')}<div class="meta" style="margin-top:6px">用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`;
+}
+
+let pwTargetIdx = -1;
+const pwModal = document.getElementById('pwModal');
+const pwInput = document.getElementById('pwInput');
+const pwErr = document.getElementById('pwErr');
+const pwTitle = document.getElementById('pwTitle');
+
+function openPwModal(idx) {
+  pwTargetIdx = idx;
+  const img = manifest.images[idx];
+  pwTitle.textContent = `请输入密码查看 ${img.name} ${img.tag} 的离线包下载地址`;
+  pwErr.textContent = '';
+  pwInput.value = '';
+  pwModal.classList.add('open');
+  pwInput.focus();
+}
+function closePwModal() { pwModal.classList.remove('open'); pwTargetIdx = -1; }
+
+async function tryDecrypt() {
+  if (pwTargetIdx < 0) return;
+  const img = manifest.images[pwTargetIdx];
+  const box = document.getElementById('offline-' + pwTargetIdx);
+  try {
+    const urls = await decryptOffline(img.offline, pwInput.value);
+    box.innerHTML = offlineLinksHtml(urls);
+    box.style.display = 'block';
+    closePwModal();
+  } catch (e) {
+    pwErr.textContent = '密码不对，请重试';
+    pwInput.select();
+  }
+}
+
+document.getElementById('pwOk').addEventListener('click', tryDecrypt);
+document.getElementById('pwCancel').addEventListener('click', closePwModal);
+pwModal.addEventListener('click', e => { if (e.target === pwModal) closePwModal(); });
+pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryDecrypt(); });
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -77,9 +180,11 @@ document.getElementById('registry').addEventListener('click', e => {
 });
 
 listEl.addEventListener('click', e => {
+  const offBtn = e.target.closest('button[data-offline]');
+  if (offBtn) { openPwModal(parseInt(offBtn.dataset.offline, 10)); return; }
   const btn = e.target.closest('button[data-copy]');
   if (!btn) return;
-  const text = 'docker pull ' + btn.dataset.copy;
+  const text = btn.closest('.offline-row') ? btn.dataset.copy : 'docker pull ' + btn.dataset.copy;
   navigator.clipboard.writeText(text).then(() => {
     btn.textContent = '已复制';
     setTimeout(() => { btn.textContent = '复制'; }, 1500);

@@ -1,0 +1,61 @@
+# image-platform 离线包流水线（CNB CI）
+# 触发：向本仓库推送形如 frpc-0.69.1 的 tag
+# 流程：从 CNB registry 拉公开镜像 -> skopeo 打 docker-archive tar -> pigz 压缩
+#       -> git:release 建 Release -> cnbcool/attachments 上传附件
+# 产物：frpc_0.69.1_amd64.tar.gz / frpc_0.69.1_arm64.tar.gz（分架构两个文件）
+# 下载：https://cnb.cool/bin_404/image-platform/-/releases/download/<tag>/frpc_0.69.1_<arch>.tar.gz
+$:
+  tag_push:
+    - name: frpc 离线包
+      runner:
+        cpus: 2
+      docker:
+        image: ubuntu:24.04
+      services:
+        - docker
+      stages:
+        - name: 检查 tag
+          script: |
+            echo "tag=${CNB_BRANCH}"
+            [ "${CNB_BRANCH}" = "frpc-0.69.1" ] || { echo "非预期 tag，跳过打包"; exit 1; }
+        - name: 安装 skopeo 与 pigz
+          script: |
+            apt-get update -qq && apt-get install -y -qq skopeo pigz
+            skopeo --version
+        - name: 打包 amd64
+          timeout: 1800s
+          script: |
+            skopeo copy --override-arch amd64 --override-os linux --insecure-policy --src-tls-verify=false docker://docker.cnb.cool/bin_404/image-platform/frpc:0.69.1 docker-archive:frpc_0.69.1_amd64.tar:frpc:0.69.1
+            pigz frpc_0.69.1_amd64.tar
+            ls -la frpc_0.69.1_amd64.tar.gz
+        - name: 打包 arm64
+          timeout: 1800s
+          script: |
+            skopeo copy --override-arch arm64 --override-os linux --insecure-policy --src-tls-verify=false docker://docker.cnb.cool/bin_404/image-platform/frpc:0.69.1 docker-archive:frpc_0.69.1_arm64.tar:frpc:0.69.1
+            pigz frpc_0.69.1_arm64.tar
+            ls -la frpc_0.69.1_arm64.tar.gz
+        - name: 校验 gzip 与 tar 结构
+          script: |
+            gzip -t frpc_0.69.1_amd64.tar.gz && gzip -t frpc_0.69.1_arm64.tar.gz
+            tar -tzf frpc_0.69.1_amd64.tar.gz
+            tar -tzf frpc_0.69.1_arm64.tar.gz
+        - name: docker load 验证 amd64
+          allowFailure: true
+          script: |
+            docker load -i frpc_0.69.1_amd64.tar.gz
+            docker image inspect frpc:0.69.1 --format 'arch={{.Architecture}} size={{.Size}}'
+        - name: 创建 Release
+          type: git:release
+          options:
+            title: frpc 0.69.1 离线包
+            description: "frpc 0.69.1 离线镜像包，分架构两个文件：frpc_0.69.1_amd64.tar.gz / frpc_0.69.1_arm64.tar.gz。用法：curl -L https://cnb.cool/bin_404/image-platform/-/releases/download/${CNB_BRANCH}/frpc_0.69.1_<arch>.tar.gz -o <file>，然后 docker load < <file>。"
+        - name: 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            attachments:
+              - frpc_0.69.1_amd64.tar.gz
+              - frpc_0.69.1_arm64.tar.gz
+        - name: 输出下载地址
+          script: |
+            echo "amd64: https://cnb.cool/bin_404/image-platform/-/releases/download/${CNB_BRANCH}/frpc_0.69.1_amd64.tar.gz"
+            echo "arm64: https://cnb.cool/bin_404/image-platform/-/releases/download/${CNB_BRANCH}/frpc_0.69.1_arm64.tar.gz"
