@@ -168,6 +168,17 @@
       }
     },
     {
+      "name": "outline",
+      "tag": "1.12.0",
+      "source": "outlinewiki/outline:1.12.0",
+      "digest": "sha256:25d6a2ced2f1f0cf03c09abd776d87ba31941ed96d3a99992aa84b3bd0afc074",
+      "updated_at": "2026-11-28T13:03:45Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/outline:1.12.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/outline:1.12.0"
+      }
+    },
+    {
       "name": "python",
       "tag": "3.12-alpine",
       "source": "python:3.12-alpine",
@@ -231,5 +242,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T12:52:51Z"
+  "updated_at": "2026-11-28T13:03:45Z"
 }
