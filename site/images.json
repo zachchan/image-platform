@@ -209,7 +209,8 @@
       "updated_at": "2026-11-28T12:52:51Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.24.0",
-        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.24.0"
+        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.24.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/qinglong:2.24.0"
       }
     },
     {
