@@ -86,6 +86,8 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+        with:
+          config: .github/buildkitd.toml
 
       - name: Mark GitLab registry as insecure (plain HTTP via frp)
         run: |

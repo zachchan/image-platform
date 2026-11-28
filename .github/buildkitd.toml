@@ -1,0 +1,7 @@
+# BuildKit config for the image-platform manifest job.
+# The GitLab registry is plain HTTP (via frp, no TLS), so BuildKit must
+# be told to use HTTP for it. The Docker daemon's insecure-registries
+# setting does NOT apply to BuildKit.
+[registry."146.235.207.70:55592"]
+  http = true
+  insecure = true
