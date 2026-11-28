@@ -226,6 +226,17 @@
       }
     },
     {
+      "name": "redis",
+      "tag": "8.10.3",
+      "source": "redis:8.10.3",
+      "digest": "sha256:91cc9227bca4d2f717b1ad33d2ebba8127c16b0c2ca731dd9e6010d7629227a5",
+      "updated_at": "2026-11-28T13:13:39Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/redis:8.10.3",
+        "ghcr": "ghcr.io/zachchan/image-platform/redis:8.10.3"
+      }
+    },
+    {
       "name": "ubuntu",
       "tag": "24.04",
       "source": "ubuntu:24.04",
@@ -243,5 +254,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T13:03:45Z"
+  "updated_at": "2026-11-28T13:13:39Z"
 }
