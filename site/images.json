@@ -1,6 +1,17 @@
 {
   "images": [
     {
+      "name": "debian",
+      "tag": "12",
+      "source": "debian:12",
+      "digest": "sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75",
+      "updated_at": "2026-11-28T07:17:10Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/debian:12",
+        "ghcr": "ghcr.io/zachchan/image-platform/debian:12"
+      }
+    },
+    {
       "name": "frpc",
       "tag": "0.69.1",
       "source": "built-from:docker/frpc/Dockerfile",
@@ -62,5 +73,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T07:07:02Z"
+  "updated_at": "2026-11-28T07:17:10Z"
 }
