@@ -117,6 +117,17 @@
       }
     },
     {
+      "name": "immich-machine-learning",
+      "tag": "v3.4.1",
+      "source": "ghcr.io/immich-app/immich-machine-learning:v3.4.1",
+      "digest": "sha256:8adebf414256f6e4f837bfbb66fa94f14f4da7260e3a1d65cbba49e4e35d8764",
+      "updated_at": "2026-11-28T14:00:05Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/immich-machine-learning:v3.4.1",
+        "ghcr": "ghcr.io/zachchan/image-platform/immich-machine-learning:v3.4.1"
+      }
+    },
+    {
       "name": "immich-server",
       "tag": "v3.4.1",
       "source": "ghcr.io/immich-app/immich-server:v3.4.1",
@@ -291,5 +302,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T13:50:19Z"
+  "updated_at": "2026-11-28T14:00:05Z"
 }
