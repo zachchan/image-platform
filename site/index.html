@@ -152,7 +152,7 @@ function render() {
     return;
   }
   listEl.innerHTML = shown.map(({ img, i }) => {
-    const ref = img.pull[reg] || img.pull.cnb || '';
+    const ref = img.pull[reg] || '';
     const hasOffline = !!(img.offline && img.offline.salt && img.offline.iv && img.offline.data);
     const d = detailFor(img);
     return `<div class="card" data-idx="${i}">
@@ -184,7 +184,7 @@ function openDetail(idx) {
   const regRow = [['cnb', 'CNB（主）'], ['gitlab', 'GitLab（备份）'], ['ghcr', 'ghcr.io（镜像）']].map(([k, label]) =>
     `<button data-detail-reg="${k}" class="${k === reg ? 'active' : ''}">${label}</button>`).join('');
   const pullRows = [['cnb', 'CNB'], ['gitlab', 'GitLab'], ['ghcr', 'ghcr.io']].map(([k, label]) => {
-    const r = img.pull[k] || img.pull.cnb || '';
+    const r = img.pull[k] || '';
     if (!r) return `<div class="pull-row"><span class="lbl">${label}</span><span class="note">该仓库暂无此镜像</span></div>`;
     return `<div class="pull-row"><span class="lbl">${label}</span><code>docker pull ${escapeHtml(r)}</code><button data-copy="${escapeHtml(r)}">复制</button></div>`;
   }).join('');
