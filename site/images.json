@@ -49,7 +49,18 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.21.0",
         "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0"
       }
+    },
+    {
+      "name": "ubuntu",
+      "tag": "24.04",
+      "source": "ubuntu:24.04",
+      "digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b",
+      "updated_at": "2026-11-28T07:07:02Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/ubuntu:24.04",
+        "ghcr": "ghcr.io/zachchan/image-platform/ubuntu:24.04"
+      }
     }
   ],
-  "updated_at": "2026-11-28T07:01:38Z"
+  "updated_at": "2026-11-28T07:07:02Z"
 }
