@@ -16,7 +16,18 @@
         "iv": "Ws52cSOiX0lWOOVO",
         "data": "0cVG3ne4XnEg8Lebi6pFX/OH2dEM2PrDnUKwjciuLc2+TJ2huAzLOuy4tqmrSMwYChkYypRKGs5PvEXNEhM3gDOYK4+EhKKG2WXqZ20reHoTWKwctXYZsQtHg+tqCfsZTd/W0Hd8+u4MdSAq2qmX7d0VE3pnJt9b9I90wNm2kaX3QfH7Amk0tRFRov3+AqQ2X0gAzjO1hBuYArQI2vwcZmfDBHqpxp6ccNImzk3eIrlP/ZmLUYF5hyL3S2iV8PzTCZ7+PeGTcA8VWcZz4Dqq4WYIa/yZHBlFXAYwanuqFP5oBcU2u+Dssm/AmN4ukeYpwbXGhg7xZ8qbNC0mVvGa3V5rhv9EbAYE6EsxsN3OyjzM3OjCNT1jlbs4vo/JPzuG0BwAJ7LQWJk7qZl5eOvlrzfNUqHmjm+Couf0iSWevlhyr0dn8EaKpgYaY279b433QAQ7edUy8YHKV+ZbFf9qhDX4nFMkjINt9pzZ94EYMYHz7/YA2/SkotpQGDE51eWdk2VDD7Vsd8maMDoEtz0tPAs489O/yo3fE1b0j0PjAacVEUm5ghPUKLQ7gRBaB7qZ717Igw49CzFH7ucmJaeki70="
       }
+    },
+    {
+      "name": "mihomo",
+      "tag": "v1.19.33",
+      "source": "metacubex/mihomo:v1.19.33",
+      "digest": "sha256:9211361a3ed85305383288d38c05e85862d6d5a590c10007c37fc059cca82e9c",
+      "updated_at": "2026-11-28T06:33:28Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.33",
+        "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.33"
+      }
     }
   ],
-  "updated_at": "2026-11-28T05:23:42Z"
+  "updated_at": "2026-11-28T06:33:28Z"
 }
