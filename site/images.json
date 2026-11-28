@@ -206,6 +206,18 @@
       }
     },
     {
+      "name": "minio",
+      "tag": "RELEASE.2024-01-01T16-36-33Z",
+      "source": "docker.cnb.cool/bin_404/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
+      "digest": "sha256:9ee2384a9e7ec9f238d58d357b344700f63c26f25f178aa754ff2671484c1105",
+      "updated_at": "2026-11-28T15:19:56Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
+        "ghcr": "ghcr.io/zachchan/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
+        "gitlab": "146.235.207.70:55592/root/image-platform/minio:RELEASE.2024-01-01T16-36-33Z"
+      }
+    },
+    {
       "name": "nocodb",
       "tag": "0.262.5",
       "source": "nocodb/nocodb:0.262.5",
@@ -387,5 +399,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T15:08:11Z"
+  "updated_at": "2026-11-28T15:19:56Z"
 }
