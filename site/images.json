@@ -35,6 +35,18 @@
       }
     },
     {
+      "name": "cfsm-agent",
+      "tag": "latest",
+      "source": "ghcr.io/huilang-me/cfsm-agent:latest",
+      "digest": "sha256:199012de4d9ad64a2a68c490ee865c57490a33326d28c64d8e63d398bc3ed68f",
+      "updated_at": "2026-11-28T10:50:26Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/cfsm-agent:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/cfsm-agent:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/cfsm-agent:latest"
+      }
+    },
+    {
       "name": "debian",
       "tag": "12",
       "source": "debian:12",
@@ -183,5 +195,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T10:45:30Z"
+  "updated_at": "2026-11-28T10:50:26Z"
 }
