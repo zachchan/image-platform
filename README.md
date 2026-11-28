@@ -27,6 +27,14 @@ Docker 镜像分发平台：GitHub Actions 编排，CNB 镜像仓库做国内分
 - `GITLAB_DEPLOY_TOKEN`：GitLab 部署令牌（用户 `image-platform-deploy`，read_registry + write_registry）。
 - `VERCEL_TOKEN` / `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`：Vercel CLI 部署用。
 
+## GitLab 注册表（经 frp，不走 Cloudflare）
+
+GitLab 注册表不走 Cloudflare Tunnel（有 100MB 请求体上限 + 100 秒超时），改走 frp 直连：
+
+- NAS 上 frpc（`frpc-immich`，配置 `/volume1/docker/immich_config/frpc-sanjose.toml`）加代理 `gitlab-registry-tcp`：`127.0.0.1:8443` → 圣何塞 VPS `55592`。
+- 流水线用 `146.235.207.70:55592` 推 GitLab（明文 HTTP，runner 上写 `/etc/containers/registries.conf` 标 insecure）。
+- **注册表必须回相对地址**：GitLab 的 nginx 写死 `X-Forwarded-Proto https`，注册表会回 https 上传地址，明文 HTTP 的客户端就断。已在注册表配置 `/var/opt/gitlab/registry/config.yml` 的 `http:` 下加 `relativeurls: true`，并重启 registry 服务。**注意：omnibus 模板里没有 relativeurls 的变量，`gitlab.rb` 设不了；下次 `gitlab-ctl reconfigure` 会把这行冲掉，冲掉后要重新加、重启 registry。**
+
 ## 本地验证（无 GitHub 时）
 
 在有 Docker 的机器（如 NAS）上手动同步并验证：
