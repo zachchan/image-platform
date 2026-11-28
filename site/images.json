@@ -1,6 +1,17 @@
 {
   "images": [
     {
+      "name": "busybox",
+      "tag": "latest",
+      "source": "busybox:latest",
+      "digest": "sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4",
+      "updated_at": "2026-11-28T07:22:46Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/busybox:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/busybox:latest"
+      }
+    },
+    {
       "name": "debian",
       "tag": "12",
       "source": "debian:12",
@@ -73,5 +84,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T07:17:10Z"
+  "updated_at": "2026-11-28T07:22:46Z"
 }
