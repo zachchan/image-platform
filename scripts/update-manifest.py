@@ -103,6 +103,10 @@ def main():
             if img.get("digest") == digest and img.get("pull") == pull:
                 print(f"manifest unchanged: {args.name}:{args.tag} (digest {digest})")
                 return 0
+            # Preserve the offline-package blob: a re-sync must not wipe
+            # the encrypted offline URLs (they are not recomputed here).
+            if img.get("offline"):
+                entry["offline"] = img["offline"]
             images[i] = entry
             replaced = True
             break
