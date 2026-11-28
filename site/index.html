@@ -11,12 +11,18 @@
   header h1 { margin: 0 0 6px; font-size: 26px; }
   header p { margin: 0; opacity: .9; font-size: 14px; }
   main { max-width: 880px; margin: 0 auto; padding: 20px; }
+  .search { margin-bottom: 14px; }
+  .search input { width: 100%; border: 1px solid #d0d5dd; border-radius: 999px; padding: 11px 18px; font-size: 15px; background: #fff; outline: none; }
+  .search input:focus { border-color: #0E7C66; box-shadow: 0 0 0 3px rgba(14,124,102,.15); }
   .registry { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .registry button { border: 1px solid #d0d5dd; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
   .registry button.active { background: #0E7C66; color: #fff; border-color: #0E7C66; }
-  .card { background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  @media (max-width: 420px) { .registry button { padding: 7px 12px; font-size: 13px; } }
+  .card { background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; cursor: pointer; }
+  .card:hover { border-color: #0E7C66; }
   .card h2 { margin: 0 0 4px; font-size: 18px; }
   .card .meta { color: #667085; font-size: 13px; margin-bottom: 10px; word-break: break-all; }
+  .card .purpose { color: #344054; font-size: 14px; margin-bottom: 10px; }
   .pull { display: flex; gap: 8px; }
   .pull code { flex: 1; background: #f2f4f7; border-radius: 8px; padding: 10px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
   .pull button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 0 14px; cursor: pointer; font-size: 14px; }
@@ -42,8 +48,31 @@
   .modal .actions button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
   .modal .actions .cancel { border: 1px solid #d0d5dd; background: #fff; }
   .modal .actions .ok { border: none; background: #0E7C66; color: #fff; }
+  .detail-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: flex-start; justify-content: center; z-index: 40; overflow-y: auto; padding: 24px 12px; }
+  .detail-bg.open { display: flex; }
+  .detail { background: #fff; border-radius: 14px; padding: 22px; width: min(94vw, 640px); margin: auto 0; }
+  .detail h2 { margin: 0 0 2px; font-size: 20px; }
+  .detail .tag { color: #667085; font-weight: 400; font-size: 15px; }
+  .detail .close { float: right; border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; line-height: 1; }
+  .detail .registry { margin: 14px 0 0; }
+  .detail h3 { margin: 18px 0 8px; font-size: 15px; color: #344054; }
+  .detail p { margin: 0; color: #344054; font-size: 14px; line-height: 1.6; }
+  .detail .note { color: #667085; font-size: 13px; }
+  .detail .pull-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .detail .pull-row .lbl { font-size: 13px; color: #667085; min-width: 86px; }
+  .detail .pull-row code { flex: 1; background: #f2f4f7; border-radius: 8px; padding: 8px 10px; font-size: 12px; overflow-x: auto; white-space: nowrap; }
+  .detail .pull-row button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+  .detail .usage { margin-bottom: 10px; }
+  .detail .usage .lbl { font-size: 13px; color: #667085; margin-bottom: 4px; }
+  .detail .usage .code-row { display: flex; gap: 8px; align-items: flex-start; }
+  .detail .usage code { flex: 1; display: block; background: #1a1a1a; color: #e6e6e6; border-radius: 8px; padding: 10px 12px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  .detail .usage button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; flex-shrink: 0; }
   .empty { color: #667085; text-align: center; padding: 40px 0; }
+  .empty a { color: #0E7C66; }
   footer { text-align: center; color: #98a2b3; font-size: 12px; padding: 20px; }
+  @media (max-width: 480px) {
+    .detail .pull-row code, .offline-row code { white-space: normal; word-break: break-all; }
+  }
 </style>
 </head>
 <body>
@@ -52,6 +81,7 @@
   <p>GitHub Actions 编排 · CNB 主仓库（国内快）· GitLab 备份 · ghcr.io 镜像</p>
 </header>
 <main>
+  <div class="search"><input id="searchInput" type="search" placeholder="搜索镜像：名字、标签或用途…" autocomplete="off"></div>
   <div class="registry" id="registry">
     <button data-reg="cnb" class="active">CNB（主）</button>
     <button data-reg="gitlab">GitLab（备份）</button>
@@ -60,6 +90,9 @@
   <div id="list"><div class="empty">加载中…</div></div>
 </main>
 <footer id="updated"></footer>
+<div class="detail-bg" id="detailModal">
+  <div class="detail" id="detailBox"></div>
+</div>
 <div class="modal-bg" id="pwModal">
   <div class="modal">
     <h2>离线包</h2>
@@ -74,30 +107,128 @@
 </div>
 <script>
 let manifest = { images: [] };
+let details = {};
 let reg = 'cnb';
+let query = '';
 const listEl = document.getElementById('list');
 const updatedEl = document.getElementById('updated');
+const searchInput = document.getElementById('searchInput');
+
+function detailFor(img) { return details[img.name] || null; }
+
+function matchesQuery(img) {
+  if (!query) return true;
+  const d = detailFor(img);
+  // tag 此处指镜像版本号（如 "0.69.1"），不是分类标签
+  const usageLabels = d && d.usage ? d.usage.map(u => u.label).join(' ') : '';
+  const hay = [img.name, img.tag, d && d.purpose ? d.purpose : '', usageLabels].join(' ').toLowerCase();
+  return hay.includes(query);
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 1500);
+  }).catch(() => {
+    btn.textContent = '复制失败';
+    setTimeout(() => { btn.textContent = '复制'; }, 1500);
+  });
+}
+
+function setReg(r) {
+  reg = r;
+  document.querySelectorAll('#registry button').forEach(b => b.classList.toggle('active', b.dataset.reg === r));
+  render();
+}
 
 function render() {
   if (!manifest.images || !manifest.images.length) {
     listEl.innerHTML = '<div class="empty">暂无已发布镜像</div>';
     return;
   }
-  listEl.innerHTML = manifest.images.map((img, i) => {
-    const ref = img.pull[reg] || img.pull.cnb;
+  const shown = manifest.images.map((img, i) => ({ img, i })).filter(({ img }) => matchesQuery(img));
+  if (!shown.length) {
+    listEl.innerHTML = '<div class="empty">没有匹配的镜像 · <a href="#" id="clearSearch">清空搜索</a></div>';
+    return;
+  }
+  listEl.innerHTML = shown.map(({ img, i }) => {
+    const ref = img.pull[reg] || img.pull.cnb || '';
     const hasOffline = !!(img.offline && img.offline.salt && img.offline.iv && img.offline.data);
+    const d = detailFor(img);
     return `<div class="card" data-idx="${i}">
       <h2>${escapeHtml(img.name)} <span style="color:#667085;font-weight:400;">${escapeHtml(img.tag)}</span></h2>
+      ${d && d.purpose ? `<div class="purpose">${escapeHtml(d.purpose)}</div>` : ''}
       <div class="meta">来源：${escapeHtml(img.source || '')}${img.digest ? '<br>digest：' + escapeHtml(img.digest) : ''}</div>
-      <div class="pull">
+      ${ref ? `<div class="pull">
         <code>docker pull ${escapeHtml(ref)}</code>
         <button data-copy="${escapeHtml(ref)}">复制</button>
-      </div>
+      </div>` : '<div class="meta">该仓库暂无此镜像</div>'}
       ${hasOffline ? `<button class="offline-btn" data-offline="${i}">离线包</button><div class="offline-links" id="offline-${i}" style="display:none"></div>` : ''}
     </div>`;
   }).join('');
   updatedEl.textContent = manifest.updated_at ? ('更新于 ' + manifest.updated_at) : '';
 }
+
+/* ---- detail view ---- */
+const detailModal = document.getElementById('detailModal');
+const detailBox = document.getElementById('detailBox');
+let detailIdx = -1;
+
+function openDetail(idx) {
+  const img = manifest.images[idx];
+  if (!img) return;
+  detailIdx = idx;
+  const d = detailFor(img);
+  const ref = img.pull[reg] || img.pull.cnb || '';
+  const hasOffline = !!(img.offline && img.offline.salt && img.offline.iv && img.offline.data);
+  const regRow = [['cnb', 'CNB（主）'], ['gitlab', 'GitLab（备份）'], ['ghcr', 'ghcr.io（镜像）']].map(([k, label]) =>
+    `<button data-detail-reg="${k}" class="${k === reg ? 'active' : ''}">${label}</button>`).join('');
+  const pullRows = [['cnb', 'CNB'], ['gitlab', 'GitLab'], ['ghcr', 'ghcr.io']].map(([k, label]) => {
+    const r = img.pull[k] || img.pull.cnb || '';
+    if (!r) return `<div class="pull-row"><span class="lbl">${label}</span><span class="note">该仓库暂无此镜像</span></div>`;
+    return `<div class="pull-row"><span class="lbl">${label}</span><code>docker pull ${escapeHtml(r)}</code><button data-copy="${escapeHtml(r)}">复制</button></div>`;
+  }).join('');
+  const usageHtml = d && d.usage ? d.usage.map(u => {
+    const code = u.code.split('{ref}').join(ref);
+    return `<div class="usage"><div class="lbl">${escapeHtml(u.label)}</div><div class="code-row"><code>${escapeHtml(code)}</code><button data-copy-code="${escapeHtml(code)}">复制</button></div></div>`;
+  }).join('') : '';
+  detailBox.innerHTML = `
+    <button class="close" id="detailClose" aria-label="关闭">×</button>
+    <h2>${escapeHtml(img.name)} <span class="tag">${escapeHtml(img.tag)}</span></h2>
+    <p class="note">架构：${d && d.arch ? escapeHtml(d.arch) : 'amd64 / arm64'}${img.digest ? ' · digest：' + escapeHtml(img.digest) : ''}</p>
+    <div class="registry detail-reg">${regRow}</div>
+    <h3>用途</h3>
+    <p>${d && d.purpose ? escapeHtml(d.purpose) : '暂无详情'}</p>
+    <h3>拉取地址</h3>
+    ${pullRows}
+    ${usageHtml ? `<h3>常用方法</h3>${usageHtml}` : ''}
+    ${d && d.notes ? `<h3>备注</h3><p class="note">${escapeHtml(d.notes)}</p>` : ''}
+    ${hasOffline ? `<h3>离线包</h3><button class="offline-btn" data-offline="${idx}">离线包</button><div class="offline-links" id="detail-offline-${idx}" style="display:none"></div>` : ''}
+  `;
+  detailModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDetail() {
+  detailModal.classList.remove('open');
+  detailIdx = -1;
+  document.body.style.overflow = '';
+}
+detailModal.addEventListener('click', e => {
+  if (e.target === detailModal) closeDetail();
+});
+detailBox.addEventListener('click', e => {
+  if (e.target.closest('a.dl-link')) return;
+  const regBtn = e.target.closest('button[data-detail-reg]');
+  if (regBtn) { setReg(regBtn.dataset.detailReg); openDetail(detailIdx); return; }
+  if (e.target.id === 'detailClose') { closeDetail(); return; }
+  const offBtn = e.target.closest('button[data-offline]');
+  if (offBtn) { openPwModal(parseInt(offBtn.dataset.offline, 10)); return; }
+  const copyCode = e.target.closest('button[data-copy-code]');
+  if (copyCode) { copyText(copyCode, copyCode.dataset.copyCode); return; }
+  const btn = e.target.closest('button[data-copy]');
+  if (!btn) return;
+  copyText(btn, 'docker pull ' + btn.dataset.copy);
+});
 
 /* ---- offline package: password gate + Web Crypto decrypt ----
    Matches scripts/encrypt-offline.mjs:
@@ -124,7 +255,7 @@ function offlineLinksHtml(urls) {
     const per = urls[src] || {};
     for (const [arch, url] of Object.entries(per)) {
       const fname = url.split('/').pop();
-      rows.push(`<div class="offline-row"><span class="lbl">${label} · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
+      rows.push(`<div class="offline-row"><span class="lbl">${label} · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
     }
   }
   return `<h3>离线包（docker load 可用）</h3>${rows.join('')}<div class="meta" style="margin-top:6px">用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`;
@@ -150,11 +281,13 @@ function closePwModal() { pwModal.classList.remove('open'); pwTargetIdx = -1; }
 async function tryDecrypt() {
   if (pwTargetIdx < 0) return;
   const img = manifest.images[pwTargetIdx];
-  const box = document.getElementById('offline-' + pwTargetIdx);
   try {
     const urls = await decryptOffline(img.offline, pwInput.value);
-    box.innerHTML = offlineLinksHtml(urls);
-    box.style.display = 'block';
+    const html = offlineLinksHtml(urls);
+    const cardBox = document.getElementById('offline-' + pwTargetIdx);
+    if (cardBox) { cardBox.innerHTML = html; cardBox.style.display = 'block'; }
+    const detailBoxEl = document.getElementById('detail-offline-' + pwTargetIdx);
+    if (detailBoxEl) { detailBoxEl.innerHTML = html; detailBoxEl.style.display = 'block'; }
     closePwModal();
   } catch (e) {
     pwErr.textContent = '密码不对，请重试';
@@ -174,21 +307,34 @@ function escapeHtml(s) {
 document.getElementById('registry').addEventListener('click', e => {
   const btn = e.target.closest('button[data-reg]');
   if (!btn) return;
-  reg = btn.dataset.reg;
-  document.querySelectorAll('#registry button').forEach(b => b.classList.toggle('active', b === btn));
+  setReg(btn.dataset.reg);
+});
+
+searchInput.addEventListener('input', () => {
+  query = searchInput.value.trim().toLowerCase();
   render();
 });
 
 listEl.addEventListener('click', e => {
+  if (e.target.closest('a.dl-link')) return;
+  const clear = e.target.closest('#clearSearch');
+  if (clear) { e.preventDefault(); searchInput.value = ''; query = ''; render(); return; }
   const offBtn = e.target.closest('button[data-offline]');
   if (offBtn) { openPwModal(parseInt(offBtn.dataset.offline, 10)); return; }
   const btn = e.target.closest('button[data-copy]');
-  if (!btn) return;
-  const text = btn.closest('.offline-row') ? btn.dataset.copy : 'docker pull ' + btn.dataset.copy;
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = '已复制';
-    setTimeout(() => { btn.textContent = '复制'; }, 1500);
-  });
+  if (btn) {
+    const text = btn.closest('.offline-row') ? btn.dataset.copy : 'docker pull ' + btn.dataset.copy;
+    copyText(btn, text);
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) openDetail(parseInt(card.dataset.idx, 10));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (pwModal.classList.contains('open')) { closePwModal(); return; }
+  if (detailModal.classList.contains('open')) { closeDetail(); return; }
 });
 
 fetch('images.json').then(r => r.json()).then(d => {
@@ -197,6 +343,10 @@ fetch('images.json').then(r => r.json()).then(d => {
 }).catch(() => {
   listEl.innerHTML = '<div class="empty">清单加载失败（images.json 不存在）</div>';
 });
+fetch('image-details.json').then(r => r.json()).then(d => {
+  details = d || {};
+  render();
+}).catch(() => { details = {}; });
 </script>
 </body>
 </html>
