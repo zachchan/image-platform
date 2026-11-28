@@ -5,12 +5,13 @@
       "tag": "0.69.1",
       "source": "snowdreamtech/frpc:0.69.1",
       "digest": "sha256:35142a90724b86f693eb38127f5a6d794e1fc5b2847c5b8497f7800889e15caf",
-      "updated_at": "2026-11-28T02:19:17Z",
+      "updated_at": "2026-11-28T02:27:44Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/frpc:0.69.1",
-        "ghcr": "ghcr.io/zachchan/image-platform/frpc:0.69.1"
+        "ghcr": "ghcr.io/zachchan/image-platform/frpc:0.69.1",
+        "gitlab": "146.235.207.70:55592/root/image-platform/frpc:0.69.1"
       }
     }
   ],
-  "updated_at": "2026-11-28T02:19:17Z"
+  "updated_at": "2026-11-28T02:27:44Z"
 }
