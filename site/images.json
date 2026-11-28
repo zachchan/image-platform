@@ -88,6 +88,17 @@
       }
     },
     {
+      "name": "filebrowser",
+      "tag": "2.0.2-stable",
+      "source": "gtstef/filebrowser:2.0.2-stable",
+      "digest": "sha256:de2b4c4d18485ea202ab2cdada5bd25d8f0b8ed071712c8216a67194c31285ae",
+      "updated_at": "2026-11-28T14:18:51Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/filebrowser:2.0.2-stable",
+        "ghcr": "ghcr.io/zachchan/image-platform/filebrowser:2.0.2-stable"
+      }
+    },
+    {
       "name": "frpc",
       "tag": "0.69.1",
       "source": "built-from:docker/frpc/Dockerfile",
@@ -315,5 +326,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T14:09:59Z"
+  "updated_at": "2026-11-28T14:18:51Z"
 }
