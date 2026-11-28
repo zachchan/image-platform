@@ -33,7 +33,7 @@
       }
     ]
   },
-  "cf-prober": {
+  "cfProber": {
     "arch": "amd64",
     "notes": "本地镜像，不在公开仓库；2026-10-25 本地构建，来源 NAS docker save，拉取地址走本平台三库。仅 amd64 单架构。",
     "purpose": "本地构建的 CF 探针镜像，探测 Cloudflare 节点连通性与延迟。",
@@ -48,7 +48,7 @@
       }
     ]
   },
-  "cfsm-agent": {
+  "cfsmAgent": {
     "arch": "amd64 / arm64",
     "notes": "容器名一般叫 cf-probe；上报地址等参数按部署时的配置来，不确定时先看容器日志。",
     "purpose": "CF-Server-Monitor 的 Go 探针 agent，采集服务器 CPU/内存/磁盘/流量等资源数据并上报到 Cloudflare Worker。",
@@ -127,7 +127,7 @@
       }
     ]
   },
-  "frp-panel": {
+  "frpPanel": {
     "arch": "amd64 / arm64",
     "notes": "NAS 上 frp-panel-client-nas 容器在用；端口与配置以部署时的设置为准。",
     "purpose": "frp 面板客户端，图形化管理 frp 内网穿透配置。",
@@ -176,7 +176,7 @@
       }
     ]
   },
-  "gitlab-ce": {
+  "gitlabCe": {
     "arch": "amd64 / arm64",
     "notes": "镜像约 3.71GB，拉取较慢；官方建议至少 4GB 内存，NAS 上给了 8G；首次启动要等几分钟初始化，初始 root 密码在容器内 /etc/gitlab/initial_root_password。上面命令的端口按 NAS 的实际映射写，--hostname 换成自己的域名。",
     "purpose": "GitLab 社区版完整版，代码托管 + CI/CD + Wiki 的自建平台。",
@@ -191,7 +191,7 @@
       }
     ]
   },
-  "immich-machine-learning": {
+  "immichMachineLearning": {
     "arch": "amd64 / arm64",
     "notes": "v3.4.1；Immich 的配套服务，需与 immich-server 一起部署，单跑没用。",
     "purpose": "Immich 的机器学习服务，做人脸识别、CLIP 语义搜索、图片分类等。",
@@ -206,7 +206,7 @@
       }
     ]
   },
-  "immich-server": {
+  "immichServer": {
     "arch": "amd64 / arm64",
     "notes": "v3.4.1；需配合 immich-machine-learning 与专用 PostgreSQL（vectorchord 版）一起部署，单跑不能用，部署建议用 compose；NAS 上在用。",
     "purpose": "Immich 照片/视频管理服务端，备份、浏览、分享手机照片。",
@@ -315,7 +315,7 @@
       }
     ]
   },
-  "portainer-ce": {
+  "portainerCe": {
     "arch": "amd64 / arm64",
     "notes": "2.45.3 版；首次打开 9000 端口创建管理员账号。",
     "purpose": "Portainer 容器管理面板，网页上管理 Docker 容器、镜像、网络与卷。",

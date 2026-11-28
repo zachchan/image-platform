@@ -23,6 +23,26 @@ from datetime import datetime, timezone
 
 MANIFEST = "site/images.json"
 
+# Display-name normalization: the manifest `name` field uses camelCase for
+# the 8 multi-word images, matching the offline-package release tags
+# (e.g. immichServer-v3.4.1). The upstream registry names stay hyphenated,
+# and the registry repo names in our three registries must stay lowercase
+# hyphenated (Docker repository names cannot contain uppercase), so the
+# pull addresses are built from the hyphenated form, never from the
+# camelCase display name.
+NAME_NORMALIZE = {
+    "immich-server": "immichServer",
+    "immich-machine-learning": "immichMachineLearning",
+    "immich-postgres": "immichPostgres",
+    "portainer-ce": "portainerCe",
+    "gitlab-ce": "gitlabCe",
+    "cf-prober": "cfProber",
+    "frp-panel": "frpPanel",
+    "cfsm-agent": "cfsmAgent",
+}
+# Reverse map: camelCase display name -> lowercase hyphenated registry name.
+REGISTRY_NAME = {v: k for k, v in NAME_NORMALIZE.items()}
+
 REGISTRY_REFS = {
     "cnb": "docker.cnb.cool/bin_404/image-platform/{name}:{tag}",
     "gitlab": "146.235.207.70:55592/root/image-platform/{name}:{tag}",
@@ -61,6 +81,13 @@ def main():
         sys.stderr.write("no successful registry in --ok, refusing to update manifest\n")
         return 1
 
+    # Normalize the display name to camelCase (a re-sync passing the
+    # hyphenated upstream name must not revive a duplicate hyphenated
+    # entry next to the renamed one).
+    args.name = NAME_NORMALIZE.get(args.name, args.name)
+    # Registry repo names stay lowercase hyphenated.
+    registry_name = REGISTRY_NAME.get(args.name, args.name)
+
     if os.path.exists(MANIFEST):
         with open(MANIFEST, encoding="utf-8") as f:
             data = json.load(f)
@@ -68,7 +95,7 @@ def main():
         data = {"updated_at": "", "images": []}
 
     pull = {
-        r: REGISTRY_REFS[r].format(name=args.name, tag=args.tag) for r in ok
+        r: REGISTRY_REFS[r].format(name=registry_name, tag=args.tag) for r in ok
     }
 
     digest = ""
