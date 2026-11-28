@@ -86,6 +86,17 @@
       }
     },
     {
+      "name": "mihomo",
+      "tag": "v1.19.34",
+      "source": "metacubex/mihomo:v1.19.34",
+      "digest": "sha256:4c2495d705f152897a58eac410350f243835fd01ce2fe44949a571faa824d532",
+      "updated_at": "2026-11-28T10:45:30Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.34",
+        "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.34"
+      }
+    },
+    {
       "name": "node",
       "tag": "20-alpine",
       "source": "node:20-alpine",
@@ -171,5 +182,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T09:14:10Z"
+  "updated_at": "2026-11-28T10:45:30Z"
 }
