@@ -206,6 +206,17 @@
       }
     },
     {
+      "name": "nocodb",
+      "tag": "0.262.5",
+      "source": "nocodb/nocodb:0.262.5",
+      "digest": "sha256:3478bce1f128d46eb9d4a838cf2ce320693750a785aad6efa8de3235ab3733c5",
+      "updated_at": "2026-11-28T14:59:55Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/nocodb:0.262.5",
+        "ghcr": "ghcr.io/zachchan/image-platform/nocodb:0.262.5"
+      }
+    },
+    {
       "name": "node",
       "tag": "20-alpine",
       "source": "node:20-alpine",
@@ -363,5 +374,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T14:52:29Z"
+  "updated_at": "2026-11-28T14:59:55Z"
 }
