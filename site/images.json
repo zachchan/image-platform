@@ -175,7 +175,8 @@
       "updated_at": "2026-11-28T13:03:45Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/outline:1.12.0",
-        "ghcr": "ghcr.io/zachchan/image-platform/outline:1.12.0"
+        "ghcr": "ghcr.io/zachchan/image-platform/outline:1.12.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/outline:1.12.0"
       }
     },
     {
