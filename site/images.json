@@ -153,6 +153,17 @@
       }
     },
     {
+      "name": "gitlab-ce",
+      "tag": "latest",
+      "source": "gitlab/gitlab-ce:latest",
+      "digest": "sha256:926ff73d53698c1e3724e65a8be5cc980bd18104f87db6d8d461c6f7a84d7bba",
+      "updated_at": "2026-11-28T15:31:45Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/gitlab-ce:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/gitlab-ce:latest"
+      }
+    },
+    {
       "name": "immich-machine-learning",
       "tag": "v3.4.1",
       "source": "ghcr.io/immich-app/immich-machine-learning:v3.4.1",
@@ -411,5 +422,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T15:21:54Z"
+  "updated_at": "2026-11-28T15:31:45Z"
 }
