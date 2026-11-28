@@ -129,6 +129,17 @@
       }
     },
     {
+      "name": "immich-postgres",
+      "tag": "14-vectorchord0.4.3-pgvectors0.2.0",
+      "source": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0",
+      "digest": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "updated_at": "2026-11-28T14:09:59Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/immich-postgres:14-vectorchord0.4.3-pgvectors0.2.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/immich-postgres:14-vectorchord0.4.3-pgvectors0.2.0"
+      }
+    },
+    {
       "name": "immich-server",
       "tag": "v3.4.1",
       "source": "ghcr.io/immich-app/immich-server:v3.4.1",
@@ -303,5 +314,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T14:00:05Z"
+  "updated_at": "2026-11-28T14:09:59Z"
 }
