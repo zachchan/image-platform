@@ -117,6 +117,17 @@
       }
     },
     {
+      "name": "immich-server",
+      "tag": "v3.4.1",
+      "source": "ghcr.io/immich-app/immich-server:v3.4.1",
+      "digest": "sha256:7c489add298fc2f92cda4c777de6462aa206877e04087b815f62c7664af0b53b",
+      "updated_at": "2026-11-28T13:50:19Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/immich-server:v3.4.1",
+        "ghcr": "ghcr.io/zachchan/image-platform/immich-server:v3.4.1"
+      }
+    },
+    {
       "name": "mihomo",
       "tag": "v1.19.33",
       "source": "metacubex/mihomo:v1.19.33",
@@ -279,5 +290,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T13:39:21Z"
+  "updated_at": "2026-11-28T13:50:19Z"
 }
