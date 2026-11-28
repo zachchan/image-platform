@@ -305,7 +305,8 @@
       "updated_at": "2026-11-28T14:26:31Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/redis:6.2-alpine",
-        "ghcr": "ghcr.io/zachchan/image-platform/redis:6.2-alpine"
+        "ghcr": "ghcr.io/zachchan/image-platform/redis:6.2-alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/redis:6.2-alpine"
       }
     },
     {
