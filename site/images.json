@@ -95,7 +95,8 @@
       "updated_at": "2026-11-28T14:18:51Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/filebrowser:2.0.2-stable",
-        "ghcr": "ghcr.io/zachchan/image-platform/filebrowser:2.0.2-stable"
+        "ghcr": "ghcr.io/zachchan/image-platform/filebrowser:2.0.2-stable",
+        "gitlab": "146.235.207.70:55592/root/image-platform/filebrowser:2.0.2-stable"
       }
     },
     {
