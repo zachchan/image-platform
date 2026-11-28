@@ -51,6 +51,17 @@
       }
     },
     {
+      "name": "node",
+      "tag": "20-alpine",
+      "source": "node:20-alpine",
+      "digest": "sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293",
+      "updated_at": "2026-11-28T07:31:38Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/node:20-alpine",
+        "ghcr": "ghcr.io/zachchan/image-platform/node:20-alpine"
+      }
+    },
+    {
       "name": "openlist",
       "tag": "v4.2.3",
       "source": "openlistteam/openlist:v4.2.3",
@@ -84,5 +95,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T07:22:46Z"
+  "updated_at": "2026-11-28T07:31:38Z"
 }
