@@ -47,6 +47,17 @@
       }
     },
     {
+      "name": "chromium",
+      "tag": "latest",
+      "source": "lscr.io/linuxserver/chromium:latest",
+      "digest": "sha256:03e51eb010a4c3ff93ae0440c5b5d22ff5ae0a3c2898e292cf4d0bcd1ef9088e",
+      "updated_at": "2026-11-28T11:24:21Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/chromium:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/chromium:latest"
+      }
+    },
+    {
       "name": "debian",
       "tag": "12",
       "source": "debian:12",
@@ -195,5 +206,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T10:50:26Z"
+  "updated_at": "2026-11-28T11:24:21Z"
 }
