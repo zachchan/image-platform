@@ -271,7 +271,8 @@
       "updated_at": "2026-11-28T15:08:11Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/portainer-ce:2.45.3",
-        "ghcr": "ghcr.io/zachchan/image-platform/portainer-ce:2.45.3"
+        "ghcr": "ghcr.io/zachchan/image-platform/portainer-ce:2.45.3",
+        "gitlab": "146.235.207.70:55592/root/image-platform/portainer-ce:2.45.3"
       }
     },
     {
