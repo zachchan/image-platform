@@ -73,6 +73,17 @@
       }
     },
     {
+      "name": "python",
+      "tag": "3.12-alpine",
+      "source": "python:3.12-alpine",
+      "digest": "sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89",
+      "updated_at": "2026-11-28T07:43:55Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/python:3.12-alpine",
+        "ghcr": "ghcr.io/zachchan/image-platform/python:3.12-alpine"
+      }
+    },
+    {
       "name": "qinglong",
       "tag": "2.21.0",
       "source": "whyour/qinglong:2.21.0",
@@ -95,5 +106,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T07:31:38Z"
+  "updated_at": "2026-11-28T07:43:55Z"
 }
