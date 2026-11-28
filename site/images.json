@@ -233,7 +233,8 @@
       "updated_at": "2026-11-28T13:13:39Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/redis:8.10.3",
-        "ghcr": "ghcr.io/zachchan/image-platform/redis:8.10.3"
+        "ghcr": "ghcr.io/zachchan/image-platform/redis:8.10.3",
+        "gitlab": "146.235.207.70:55592/root/image-platform/redis:8.10.3"
       }
     },
     {
