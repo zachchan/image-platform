@@ -25,7 +25,7 @@ MANIFEST = "site/images.json"
 
 REGISTRY_REFS = {
     "cnb": "docker.cnb.cool/bin_404/image-platform/{name}:{tag}",
-    "gitlab": "registry.chatgpt.us.kg/root/image-platform/{name}:{tag}",
+    "gitlab": "146.235.207.70:55592/root/image-platform/{name}:{tag}",
     "ghcr": "ghcr.io/zachchan/image-platform/{name}:{tag}",
 }
 
@@ -97,9 +97,10 @@ def main():
     replaced = False
     for i, img in enumerate(images):
         if img.get("name") == args.name and img.get("tag") == args.tag:
-            # Same digest as before: keep the old entry (and its time) so
-            # a no-op re-run produces no commit and no redeploy.
-            if img.get("digest") == digest:
+            # Same digest and same pull addresses as before: keep the old
+            # entry (and its time) so a no-op re-run produces no commit
+            # and no redeploy.
+            if img.get("digest") == digest and img.get("pull") == pull:
                 print(f"manifest unchanged: {args.name}:{args.tag} (digest {digest})")
                 return 0
             images[i] = entry

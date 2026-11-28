@@ -29,6 +29,11 @@ jobs:
       - name: Install skopeo
         run: sudo apt-get update -qq && sudo apt-get install -y -qq skopeo
 
+      - name: Mark GitLab registry as insecure (plain HTTP via frp)
+        run: |
+          sudo mkdir -p /etc/containers
+          printf '[[registry]]\nlocation = "146.235.207.70:55592"\ninsecure = true\n' | sudo tee -a /etc/containers/registries.conf > /dev/null
+
       - name: Login to registries
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -37,7 +42,7 @@ jobs:
         run: |
           echo "$DOCKERHUB_TOKEN" | skopeo login docker.io --username "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
           echo "$CNB_TOKEN" | skopeo login docker.cnb.cool --username cnb --password-stdin
-          echo "$GITLAB_DEPLOY_TOKEN" | skopeo login registry.chatgpt.us.kg --username image-platform-deploy --password-stdin
+          echo "$GITLAB_DEPLOY_TOKEN" | skopeo login 146.235.207.70:55592 --username image-platform-deploy --password-stdin
           echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin
 
       - name: Copy image to CNB (multi-arch)
@@ -63,7 +68,7 @@ jobs:
           SRC="docker://${{ inputs.source }}"
           TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
-          skopeo copy --all --preserve-digests --retry-times 3 --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
+          skopeo copy --all --preserve-digests --retry-times 3 --insecure-policy "$SRC" "docker://146.235.207.70:55592/root/image-platform/${NAME}:${TAG}"
 
       - name: Update manifest (site/images.json)
         run: |

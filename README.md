@@ -7,16 +7,16 @@ Docker 镜像分发平台：GitHub Actions 编排，CNB 镜像仓库做国内分
 | 仓库 | 用途 | 地址格式 |
 |---|---|---|
 | CNB（主，国内快） | 对外拉取 | `docker.cnb.cool/bin_404/image-platform/<镜像>:<版本>` |
-| GitLab（备份） | 备份 | `registry.chatgpt.us.kg/root/image-platform/<镜像>:<版本>` |
+| GitLab（备份） | 备份 | `146.235.207.70:55592/root/image-platform/<镜像>:<版本>`（经 frp 直连圣何塞 VPS，绕开 Cloudflare 100MB 限制；明文 HTTP，拉取需 insecure-registry） |
 | ghcr.io（镜像） | 镜像 | `ghcr.io/zachchan/image-platform/<镜像>:<版本>` |
 
 ## 已发布镜像
 
-见 `images.json`（由流水线每次运行自动重新生成）。当前首版：frpc 0.69.1。
+见 `site/images.json`（由流水线每次运行自动重新生成）。当前首版：frpc 0.69.1。
 
 ## 流水线
 
-- `sync-image.yml`（Phase 1）：从 Docker Hub 同步官方镜像到三个仓库（skopeo copy --all，多架构）。手动触发 + 定时。
+- `sync-image.yml`（Phase 1）：从 Docker Hub 同步官方镜像到三个仓库（skopeo copy --all，多架构）。手动触发。
 - `build-image.yml`（Phase 2）：从源码构建镜像（amd64 + arm64 原生矩阵 + manifest 合并），推送到三个仓库。
 - `preview.yml`（Phase 3）：用 Vercel CLI 部署镜像平台页面 + `images.json` 清单（preview 部署）。
 
