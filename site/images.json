@@ -100,6 +100,17 @@
       }
     },
     {
+      "name": "frp-panel",
+      "tag": "latest",
+      "source": "vaalacat/frp-panel:latest",
+      "digest": "sha256:03ca7ae8ebc0ba1b8600476c208f49ba9e9f1ec4a7b0da0ec71873ff811a6d8e",
+      "updated_at": "2026-11-28T14:52:29Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/frp-panel:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/frp-panel:latest"
+      }
+    },
+    {
       "name": "frpc",
       "tag": "0.69.1",
       "source": "built-from:docker/frpc/Dockerfile",
@@ -351,5 +362,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T14:41:08Z"
+  "updated_at": "2026-11-28T14:52:29Z"
 }
