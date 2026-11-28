@@ -3,15 +3,14 @@
     {
       "name": "frpc",
       "tag": "0.69.1",
-      "source": "snowdreamtech/frpc:0.69.1",
-      "digest": "sha256:35142a90724b86f693eb38127f5a6d794e1fc5b2847c5b8497f7800889e15caf",
-      "updated_at": "2026-11-28T02:27:44Z",
+      "source": "built-from:docker/frpc/Dockerfile",
+      "digest": "sha256:9b1bb58ab0a666427f742b11e79167a475036f68c418a5222902d08b2b7ce0d4",
+      "updated_at": "2026-11-28T03:29:53Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/frpc:0.69.1",
-        "ghcr": "ghcr.io/zachchan/image-platform/frpc:0.69.1",
-        "gitlab": "146.235.207.70:55592/root/image-platform/frpc:0.69.1"
+        "ghcr": "ghcr.io/zachchan/image-platform/frpc:0.69.1"
       }
     }
   ],
-  "updated_at": "2026-11-28T02:27:44Z"
+  "updated_at": "2026-11-28T03:29:53Z"
 }
