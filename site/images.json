@@ -38,7 +38,18 @@
         "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.3",
         "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.3"
       }
+    },
+    {
+      "name": "qinglong",
+      "tag": "2.21.0",
+      "source": "whyour/qinglong:2.21.0",
+      "digest": "sha256:e72f77d855a86cfabf774de76b030731c38540b251a0c888038810fbcf256c48",
+      "updated_at": "2026-11-28T07:01:38Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.21.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0"
+      }
     }
   ],
-  "updated_at": "2026-11-28T06:44:30Z"
+  "updated_at": "2026-11-28T07:01:38Z"
 }
