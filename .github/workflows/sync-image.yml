@@ -41,7 +41,7 @@ jobs:
       - name: Copy image to all registries (multi-arch)
         run: |
           SRC="docker://${{ inputs.source }}"
-          TAG="${{ inputs.source##*: }}"
+          TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
           skopeo copy --all --insecure-policy "$SRC" "docker://docker.cnb.cool/bin_404/image-platform/${NAME}:${TAG}"
           skopeo copy --all --insecure-policy "$SRC" "docker://registry.chatgpt.us.kg/root/image-platform/${NAME}:${TAG}"
@@ -49,14 +49,17 @@ jobs:
 
       - name: Update manifest (images.json)
         run: |
-          TAG="${{ inputs.source##*: }}"
+          SRC="${{ inputs.source }}"
+          TAG="${SRC##*:}"
           NAME="${{ inputs.name }}"
           python3 scripts/update-manifest.py --name "$NAME" --tag "$TAG" --source "${{ inputs.source }}"
 
       - name: Commit manifest
         run: |
+          SRC="${{ inputs.source }}"
+          TAG="${SRC##*:}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add images.json
-          git diff --cached --quiet || git commit -m "chore: sync ${{ inputs.name }}:${{ inputs.source##*: }}"
+          git diff --cached --quiet || git commit -m "chore: sync ${{ inputs.name }}:${TAG}"
           git push
