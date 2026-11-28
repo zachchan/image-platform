@@ -187,7 +187,8 @@
       "updated_at": "2026-11-28T13:28:02Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:16-alpine",
-        "ghcr": "ghcr.io/zachchan/image-platform/postgres:16-alpine"
+        "ghcr": "ghcr.io/zachchan/image-platform/postgres:16-alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/postgres:16-alpine"
       }
     },
     {
