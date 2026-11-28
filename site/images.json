@@ -112,7 +112,8 @@
       "updated_at": "2026-11-28T13:39:21Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/gitea:28.3.0",
-        "ghcr": "ghcr.io/zachchan/image-platform/gitea:28.3.0"
+        "ghcr": "ghcr.io/zachchan/image-platform/gitea:28.3.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/gitea:28.3.0"
       }
     },
     {
