@@ -319,6 +319,18 @@
       }
     },
     {
+      "name": "nginx",
+      "tag": "latest",
+      "source": "nginx:latest",
+      "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3",
+      "updated_at": "2026-11-29T01:10:42Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/nginx:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/nginx:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/nginx:latest"
+      }
+    },
+    {
       "name": "nocodb",
       "tag": "0.262.5",
       "source": "nocodb/nocodb:0.262.5",
@@ -540,5 +552,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T01:04:32Z"
+  "updated_at": "2026-11-29T01:10:42Z"
 }
