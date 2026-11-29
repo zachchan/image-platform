@@ -307,6 +307,18 @@
       }
     },
     {
+      "name": "mysql",
+      "tag": "8.0",
+      "source": "mysql:8.0",
+      "digest": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "updated_at": "2026-11-29T01:32:33Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/mysql:8.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/mysql:8.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/mysql:8.0"
+      }
+    },
+    {
       "name": "nginx",
       "tag": "alpine",
       "source": "nginx:alpine",
@@ -576,5 +588,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T01:26:49Z"
+  "updated_at": "2026-11-29T01:32:33Z"
 }
