@@ -434,6 +434,18 @@
     },
     {
       "name": "postgres",
+      "tag": "15-alpine",
+      "source": "postgres:15-alpine",
+      "digest": "sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875",
+      "updated_at": "2026-11-29T01:26:49Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:15-alpine",
+        "ghcr": "ghcr.io/zachchan/image-platform/postgres:15-alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/postgres:15-alpine"
+      }
+    },
+    {
+      "name": "postgres",
       "tag": "16",
       "source": "postgres:16",
       "digest": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
@@ -564,5 +576,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T01:19:06Z"
+  "updated_at": "2026-11-29T01:26:49Z"
 }
