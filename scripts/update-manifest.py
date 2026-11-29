@@ -57,6 +57,9 @@ NAME_NORMALIZE = {
     "text-embeddings-inference": "textEmbeddingsInference",
     "docker-wechat-sogou-pinyin": "dockerWechatSogouPinyin",
     "minio-local": "minioLocal",
+    # 2026-11-29 batch (Dubai/HK 3 new): upstream hyphenated -> camelCase.
+    "rustdesk-server": "rustdeskServer",
+    "backend-app": "backendApp",
 }
 # Reverse map: camelCase display name -> lowercase hyphenated registry name.
 REGISTRY_NAME = {v: k for k, v in NAME_NORMALIZE.items()}
