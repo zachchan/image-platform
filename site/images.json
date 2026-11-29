@@ -21,7 +21,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ai-panel:20261117-sharp-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/ai-panel:20261117-sharp-arm64",
-        "gitlab": "146.235.207.70:55592/root/image-platform/aiPanel:20261117-sharp-arm64"
+        "gitlab": "146.235.207.70:55592/root/image-platform/ai-panel:20261117-sharp-arm64"
       }
     },
     {
@@ -33,7 +33,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ai-panel-desk:20261117-sharp-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/ai-panel-desk:20261117-sharp-arm64",
-        "gitlab": "146.235.207.70:55592/root/image-platform/aiPanelDesk:20261117-sharp-arm64"
+        "gitlab": "146.235.207.70:55592/root/image-platform/ai-panel-desk:20261117-sharp-arm64"
       }
     },
     {
@@ -91,7 +91,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-amd64-local",
         "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:1.3.1-amd64-local",
-        "gitlab": "146.235.207.70:55592/root/image-platform/cfProber:1.3.1-amd64-local"
+        "gitlab": "146.235.207.70:55592/root/image-platform/cf-prober:1.3.1-amd64-local"
       }
     },
     {
@@ -103,7 +103,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-arm64-local",
         "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:1.3.1-arm64-local",
-        "gitlab": "146.235.207.70:55592/root/image-platform/cfProber:1.3.1-arm64-local"
+        "gitlab": "146.235.207.70:55592/root/image-platform/cf-prober:1.3.1-arm64-local"
       }
     },
     {
@@ -212,7 +212,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-agent-backend:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-agent-backend:1.20.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difyAgentBackend:1.20.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-agent-backend:1.20.0"
       }
     },
     {
@@ -224,7 +224,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-agent-local-sandbox:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-agent-local-sandbox:1.20.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difyAgentLocalSandbox:1.20.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-agent-local-sandbox:1.20.0"
       }
     },
     {
@@ -236,7 +236,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-api:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-api:1.20.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difyApi:1.20.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-api:1.20.0"
       }
     },
     {
@@ -248,7 +248,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-plugin-daemon:0.6.15-local",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-plugin-daemon:0.6.15-local",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difyPluginDaemon:0.6.15-local"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-plugin-daemon:0.6.15-local"
       }
     },
     {
@@ -260,7 +260,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-sandbox:0.2.15",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-sandbox:0.2.15",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difySandbox:0.2.15"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-sandbox:0.2.15"
       }
     },
     {
@@ -272,7 +272,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-web:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-web:1.20.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/difyWeb:1.20.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-web:1.20.0"
       }
     },
     {
@@ -296,7 +296,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/exam-app:latest",
-        "gitlab": "146.235.207.70:55592/root/image-platform/examApp:latest"
+        "gitlab": "146.235.207.70:55592/root/image-platform/exam-app:latest"
       }
     },
     {
@@ -393,7 +393,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2",
         "ghcr": "ghcr.io/zachchan/image-platform/homeline-gw:v2",
-        "gitlab": "146.235.207.70:55592/root/image-platform/homelineGw:v2"
+        "gitlab": "146.235.207.70:55592/root/image-platform/homeline-gw:v2"
       }
     },
     {
@@ -405,7 +405,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2-amd64",
         "ghcr": "ghcr.io/zachchan/image-platform/homeline-gw:v2-amd64",
-        "gitlab": "146.235.207.70:55592/root/image-platform/homelineGw:v2-amd64"
+        "gitlab": "146.235.207.70:55592/root/image-platform/homeline-gw:v2-amd64"
       }
     },
     {
@@ -468,7 +468,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/intranet-monitor:1.0",
         "ghcr": "ghcr.io/zachchan/image-platform/intranet-monitor:1.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/intranetMonitor:1.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/intranet-monitor:1.0"
       }
     },
     {
@@ -480,7 +480,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mattermost-team:12.1.0-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/mattermost-team:12.1.0-arm64",
-        "gitlab": "146.235.207.70:55592/root/image-platform/mattermostTeam:12.1.0-arm64"
+        "gitlab": "146.235.207.70:55592/root/image-platform/mattermost-team:12.1.0-arm64"
       }
     },
     {
@@ -543,7 +543,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
         "ghcr": "ghcr.io/zachchan/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
-        "gitlab": "146.235.207.70:55592/root/image-platform/minioLocal:RELEASE.2024-01-01T16-36-33Z"
+        "gitlab": "146.235.207.70:55592/root/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z"
       }
     },
     {
@@ -625,7 +625,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/npu-load-gen:2.4.0",
         "ghcr": "ghcr.io/zachchan/image-platform/npu-load-gen:2.4.0",
-        "gitlab": "146.235.207.70:55592/root/image-platform/npuLoadGen:2.4.0"
+        "gitlab": "146.235.207.70:55592/root/image-platform/npu-load-gen:2.4.0"
       }
     },
     {
@@ -879,7 +879,7 @@
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/text-embeddings-inference:cpu-1.8",
         "ghcr": "ghcr.io/zachchan/image-platform/text-embeddings-inference:cpu-1.8",
-        "gitlab": "146.235.207.70:55592/root/image-platform/textEmbeddingsInference:cpu-1.8"
+        "gitlab": "146.235.207.70:55592/root/image-platform/text-embeddings-inference:cpu-1.8"
       }
     },
     {
