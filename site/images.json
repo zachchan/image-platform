@@ -1251,6 +1251,18 @@
       }
     },
     {
+      "name": "rustdeskServer",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/rustdesk-server:latest",
+      "digest": "sha256:10818ec05b179039c6660f4d8e74b303f0db2858bbad2b18e24992ea22d54cd6",
+      "updated_at": "2026-11-29T15:11:36Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/rustdesk-server:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/rustdesk-server:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/rustdesk-server:latest"
+      }
+    },
+    {
       "name": "squid",
       "tag": "latest",
       "source": "ubuntu/squid:latest",
@@ -1356,5 +1368,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T15:06:37Z"
+  "updated_at": "2026-11-29T15:11:36Z"
 }
