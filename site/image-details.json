@@ -12,7 +12,12 @@
         "code": "docker run -d --name agentes --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：团队 ac-woker 的波波智能体目前走 agentes.chat 托管服务 + 圣何塞 VPS 上的 muse-shim（:18792），未见本镜像有自建在跑实例，待核实。",
+    "category": "通讯/协作",
+    "machines": [],
+    "description": "agentes.chat 相关的服务端镜像（GHCR 上游 agentes-chat/agentes，浮动 latest tag）。用于自建 agentes.chat 服务端；部署方式与端口以部署记录为准，当前没有已核实的在跑实例。"
   },
   "aiPanel": {
     "arch": "arm64",
@@ -27,7 +32,12 @@
         "code": "docker run -d --name ai-panel-opt --restart unless-stopped -p 47495:5800 -v /var/run/docker.sock:/var/run/docker.sock {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署机器未在记录中明确，待核实。usage 示例里的宿主端口 47495 未经核实，不作地址。",
+    "category": "开发工具",
+    "machines": [],
+    "description": "AI 面板服务 opt 实例（本地构建、无上游、仅 arm64），带 Web 界面（容器内 5800 端口），可通过 Docker socket 自管 Docker，并配 Postgres 记录库。opt 实例内存占用大（约 3.7GB），适合作为 AI 面板的主实例。"
   },
   "aiPanelDesk": {
     "arch": "arm64",
@@ -42,12 +52,17 @@
         "code": "docker run -d --name ai-panel-desk --restart unless-stopped -p 47496:5800 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署机器未在记录中明确，待核实。usage 示例里的宿主端口 47496 未经核实，不作地址。",
+    "category": "开发工具",
+    "machines": [],
+    "description": "AI 面板服务 desk 实例（本地构建、无上游、仅 arm64），带 Web 界面（容器内 5800 端口），需配 Postgres 记录库。desk 实例较轻量（约 164MB 内存），是 opt 实例的轻量版。"
   },
   "alpine": {
     "arch": "amd64 / arm64",
     "notes": "基础镜像，适合做精简运行环境。",
-    "purpose": "极小 Linux 基础镜像（约 5MB），做 Dockerfile 底座。",
+    "purpose": "极小 Linux 基础镜像，做 Dockerfile 底座。",
     "usage": [
       {
         "code": "docker pull {ref}",
@@ -61,12 +76,17 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "极小 Linux 基础镜像，适合做精简运行环境与 Dockerfile 底座。平台上是 3.19 版，amd64 / arm64 双架构。"
   },
   "busybox": {
     "arch": "amd64 / arm64",
     "notes": "极小，适合调试与一次性任务。",
-    "purpose": "极小工具集（约 1MB），集成常用 Unix 工具。",
+    "purpose": "极小工具集，集成常用 Unix 工具。",
     "usage": [
       {
         "code": "docker pull {ref}",
@@ -76,7 +96,12 @@
         "code": "docker run -it --rm {ref} sh",
         "label": "交互运行"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "极小工具集镜像，集成常用 Unix 工具，适合调试与一次性任务。平台上是 latest 版，amd64 / arm64 双架构。"
   },
   "caddy": {
     "arch": "amd64 / arm64",
@@ -91,7 +116,12 @@
         "code": "docker run -d --name caddy --restart unless-stopped -p 80:80 -p 443:443 -v ./Caddyfile:/etc/caddy/Caddyfile -v ./data:/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：Uberspace 上的 Caddy 是宿主 systemd 服务（反代 xray），不是本镜像容器；未见本镜像容器在跑，待核实。",
+    "category": "网关/代理",
+    "machines": [],
+    "description": "Caddy Web 服务器（alpine 变体，镜像更小），自动签发与续期证书，做反向代理与静态站点。自动 HTTPS 需要 80/443 端口从公网可达，Caddyfile 换成自己的配置。"
   },
   "cfProber": {
     "arch": "amd64",
@@ -106,7 +136,14 @@
         "code": "docker run -d --name cf-prober --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：cf-prober 容器在跑（镜像 cf-prober:latest），探针无监听端口，故无地址。",
+    "category": "监控/运维",
+    "machines": [
+      "NAS"
+    ],
+    "description": "本地构建的 CF 探针镜像（1.3.1-amd64-local，2026-10-25 本地构建，来源 NAS docker save），探测 Cloudflare 节点连通性与延迟。NAS 上的 cf-prober 容器在跑，供节点测速与优选使用。"
   },
   "cfProber@1.3.1-arm64-local": {
     "arch": "arm64",
@@ -121,7 +158,14 @@
         "code": "docker run -d --name cf-prober --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录（image-details.json）：2026-11-29 圣何塞本地构建（1.3.1-arm64-local）；探针无监听端口，故无地址。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "监控/运维",
+    "machines": [
+      "圣何塞VPS"
+    ],
+    "description": "本地构建的 CF 探针镜像 arm64 版（1.3.1-arm64-local），探测 Cloudflare 节点连通性与延迟，专供 arm64 机器（圣何塞主力 VPS）使用。"
   },
   "cfsmAgent": {
     "arch": "amd64 / arm64",
@@ -136,7 +180,16 @@
         "code": "docker run -d --name cf-probe --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：cf-probe 容器在跑（ghcr.io/huilang-me/cfsm-agent:latest），探针只出不上报口，无监听端口，故无地址。N5105 与 vm-ubuntu-2404 的探针为 Docker 形式（devices.md）。",
+    "category": "监控/运维",
+    "machines": [
+      "NAS",
+      "N5105",
+      "vm-ubuntu-2404"
+    ],
+    "description": "CF-Server-Monitor 的 Go 探针 agent，采集服务器 CPU、内存、磁盘、流量等资源数据并上报到 Cloudflare Worker（监控面板 https://monitor.chatgpt.us.kg）。探针已统一升到 v1.1.4，其余受监控机器跑的是二进制探针。"
   },
   "chrome": {
     "arch": "amd64 / arm64",
@@ -151,7 +204,12 @@
         "code": "docker run -d --name chrome --restart unless-stopped -p 3000:3000 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：未见本镜像容器在跑，待核实。details 称 Web 界面走 3000 端口，未经核实，不作地址。",
+    "category": "开发工具",
+    "machines": [],
+    "description": "LinuxServer 的无头 Chrome 浏览器镜像，供自动化与调试用，带 Web 界面访问（3000 端口）。跑起来需要较多内存，浮动 latest tag。"
   },
   "chromium": {
     "arch": "amd64 / arm64",
@@ -166,7 +224,14 @@
         "code": "docker run -d --name chromium --restart unless-stopped -p 3000:3000 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：chromium 容器在跑，但未见端口映射；details 称 Web 界面默认走 3000 端口，未经核实，不作地址。",
+    "category": "开发工具",
+    "machines": [
+      "NAS"
+    ],
+    "description": "LinuxServer 的 Chromium 浏览器镜像，可无头跑，也可经 Web 界面远程使用。NAS 上跑无头浏览器用（例如配合下载与页面操作），容器在跑但访问端口待核实。"
   },
   "cloudflared": {
     "arch": "amd64 / arm64",
@@ -181,7 +246,14 @@
         "code": "docker run -d --name cloudflared --restart unless-stopped {ref} tunnel run --token YOUR_TOKEN",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：cloudflared-gitlab 容器在跑；隧道客户端只出站、无监听端口，故无地址。",
+    "category": "网关/代理",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Cloudflare Tunnel 客户端，把内网服务经 Cloudflare 隧道暴露到公网，不用开端口。NAS 上的 cloudflared-gitlab 容器用它接 GitLab 公网（gitlab.chatgpt.us.kg），token 从 Cloudflare Zero Trust 后台拿。"
   },
   "debian": {
     "arch": "amd64 / arm64",
@@ -200,7 +272,12 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "Debian 稳定版基础镜像。平台上是 Debian 12 版，amd64 / arm64 双架构，适合做 Dockerfile 底座与交互调试。"
   },
   "difyAgentBackend": {
     "arch": "amd64 / arm64",
@@ -215,7 +292,14 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录：Dify 1.20.0 套件组件，随套件部署在 N5105 上；套件只对主机暴露 80 端口，无独立对外端口。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify 智能体（Agent）后端服务，Dify 1.20.0 套件组件之一。需与 dify-api、dify-web 等配套部署，单独跑无意义。"
   },
   "difyAgentLocalSandbox": {
     "arch": "amd64 / arm64",
@@ -230,7 +314,14 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录：Dify 1.20.0 套件组件，随套件部署在 N5105 上；沙箱无独立对外端口。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify 智能体的本地代码执行沙箱环境，agent 专用的本地沙箱，与通用 dify-sandbox 分工不同，随 Dify 套件部署。"
   },
   "difyApi": {
     "arch": "amd64 / arm64",
@@ -245,7 +336,14 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录：Dify 1.20.0 套件核心后端，在 N5105 上；套件只对主机暴露 80 端口，API 经 Dify nginx 走同一入口，无独立对外端口。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify API 服务，知识库与应用的后端，Dify 1.20.0 套件的核心。需 Postgres、Redis、向量库等配套服务，不要单独跑；正式库「工作知识库」与聊天应用「工作助手」已建成并接在它上面。"
   },
   "difyPluginDaemon": {
     "arch": "amd64",
@@ -260,7 +358,14 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录：Dify 1.20.0 套件组件（本地构建 0.6.15-local，无上游），随套件部署在 N5105 上，无独立对外端口。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify 插件守护进程（0.6.15-local，本地构建、无上游、仅 amd64），运行与管理 Dify 插件，随 Dify 1.20.0 套件部署。"
   },
   "difySandbox": {
     "arch": "amd64 / arm64",
@@ -275,7 +380,14 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录：Dify 套件组件，随套件部署在 N5105 上；沙箱无独立对外端口。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify 代码执行沙箱环境（0.2.15），供工作流代码节点在隔离环境里执行代码，随 Dify 套件部署。"
   },
   "difyWeb": {
     "arch": "amd64 / arm64",
@@ -290,11 +402,18 @@
         "code": "docker compose up -d",
         "label": "随 Dify 套件启动"
       }
-    ]
+    ],
+    "service_address": "100.116.244.38:80",
+    "service_note": "MEMORY.md 2026-11-29 实测：Dify 1.20.0 在 N5105 上只开 80 端口 HTTP，无 HTTPS、无公网入口。本次未做端口连通实测。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Dify Web 前端，知识库的控制台界面（Dify 1.20.0），需 dify-api 等后端配合。家里知识库的入口：正式库「工作知识库」与聊天应用「工作助手」已建成；手机端经 N5105 上的 use 页面访问（Tailscale Serve :8443，后面是 :8090 的本地代理）。"
   },
   "dockerWechatSogouPinyin": {
     "arch": "amd64",
-    "notes": "实际在跑的是 ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin，不是 nickrunning 的同名镜像。镜像约 5.1GB；首次使用需自己扫码登录微信。浮动 latest tag。仅 amd64 单架构。",
+    "notes": "实际在跑的是 ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin，不是 nickrunning 的同名镜像。镜像压缩包约 3.24GB；首次使用需自己扫码登录微信。浮动 latest tag。仅 amd64 单架构。",
     "purpose": "容器里跑微信桌面版（带搜狗拼音输入法），Web（5800 端口）或 VNC（5900 端口）访问。",
     "usage": [
       {
@@ -305,7 +424,14 @@
         "code": "docker run -d --name wechat --restart unless-stopped -p 5800:5800 -p 5900:5900 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "192.168.1.249:5800",
+    "service_note": "MEMORY.md 部署记录：微信虚拟机上 Web http://192.168.1.249:5800、VNC 192.168.1.249:5900；该虚拟机未装 Tailscale，只有局域网地址。本次未做端口连通实测。",
+    "category": "通讯/协作",
+    "machines": [
+      "微信虚拟机"
+    ],
+    "description": "容器里跑微信桌面版（带搜狗拼音输入法），Web（5800 端口）或 VNC（5900 端口）访问。实际在跑的是 ghcr.io/xiaoheicat 的同名镜像（压缩包约 3.24GB），首次使用需自己扫码登录微信。"
   },
   "examApp": {
     "arch": "arm64",
@@ -320,7 +446,12 @@
         "code": "docker run -d --name exam-app --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署机器与端口未在记录中明确，待核实。",
+    "category": "开发工具",
+    "machines": [],
+    "description": "本地构建的考试应用镜像（无上游、仅 arm64）。具体端口与配置以部署记录为准，当前没有已核实的在跑实例。"
   },
   "filebrowser": {
     "arch": "amd64 / arm64",
@@ -335,7 +466,14 @@
         "code": "docker run -d --name fileserver-q --restart unless-stopped -p 8080:80 -v ./data:/srv {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "192.168.1.2:18080",
+    "service_note": "NAS docker ps 2026-11-29：fileserver-q 容器在跑，端口仅绑定 127.0.0.1 与局域网 IP（192.168.1.2:18080），未见 Tailscale 映射；Tailscale 直访待核实。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "FileBrowser 网页文件管理器（v2.0.2-stable），在浏览器里浏览、上传、下载、分享文件。NAS 上的 fileserver-q 容器用的就是它，局域网内可访。"
   },
   "frpPanel": {
     "arch": "amd64 / arm64",
@@ -350,7 +488,14 @@
         "code": "docker run -d --name frp-panel --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：frp-panel-client-nas 容器在跑，但未见端口映射；面板端口以部署时的设置为准，待核实。",
+    "category": "网关/代理",
+    "machines": [
+      "NAS"
+    ],
+    "description": "frp 面板客户端，图形化管理 frp 内网穿透配置。NAS 上的 frp-panel-client-nas 容器在用，端口与配置以部署时的设置为准。"
   },
   "frpc": {
     "arch": "amd64 / arm64",
@@ -369,7 +514,14 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：frpc-immich 容器在跑（snowdreamtech/frpc:0.69.1）；frp 客户端只出站、无监听端口，故无地址。",
+    "category": "网关/代理",
+    "machines": [
+      "NAS"
+    ],
+    "description": "FRP 客户端，内网穿透，把内网服务经 frps 暴露到公网。本仓库这版是从 Dockerfile 构建的自带 frpc 二进制的运行镜像。NAS 上 frpc-immich 容器走圣何塞 frps（Immich 等 18 个代理全通），另有香港群晖套件 frpc 走香港线做双机备份。"
   },
   "gitea": {
     "arch": "amd64 / arm64",
@@ -384,11 +536,18 @@
         "code": "docker run -d --name gitea --restart unless-stopped -p 3000:3000 -p 2222:22 -v ./data:/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:3002",
+    "service_note": "NAS docker ps 2026-11-29：gitea 容器在跑，0.0.0.0:3002->3000、222->22；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "开发工具",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Gitea 轻量自建 Git 服务（28.3.0），代码托管 + 仓库浏览。NAS 上主要用于一次性 git 操作（如无 git 机器上的仓库刷新），当前 0 仓库；首次打开按向导完成安装。"
   },
   "gitlabCe": {
     "arch": "amd64 / arm64",
-    "notes": "镜像约 3.71GB，拉取较慢；官方建议至少 4GB 内存，NAS 上给了 8G；首次启动要等几分钟初始化，初始 root 密码在容器内 /etc/gitlab/initial_root_password。上面命令的端口按 NAS 的实际映射写，--hostname 换成自己的域名。",
+    "notes": "镜像压缩包 amd64 约 1.40GB、arm64 约 1.34GB，拉取较慢；官方建议至少 4GB 内存，NAS 上给了 8G；首次启动要等几分钟初始化，初始 root 密码在容器内 /etc/gitlab/initial_root_password。上面命令的端口按 NAS 的实际映射写，--hostname 换成自己的域名。",
     "purpose": "GitLab 社区版完整版，代码托管 + CI/CD + Wiki 的自建平台。",
     "usage": [
       {
@@ -399,7 +558,14 @@
         "code": "docker run -d --name gitlab --restart unless-stopped --hostname gitlab.example.com -p 8081:80 -p 8443:443 -p 2222:22 -v ./config:/etc/gitlab -v ./logs:/var/log/gitlab -v ./data:/var/opt/gitlab {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:8081",
+    "service_note": "NAS docker ps 2026-11-29：gitlab 容器在跑，0.0.0.0:8081->8081、8443->443、2222->22；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。公网另有 https://gitlab.chatgpt.us.kg（CF Tunnel）。",
+    "category": "开发工具",
+    "machines": [
+      "NAS"
+    ],
+    "description": "GitLab 社区版完整版（压缩包 amd64 约 1.40GB、arm64 约 1.34GB；NAS 上给了 8G 内存），代码托管 + CI/CD + Wiki 的自建平台。定位是 CNB 私有仓库的本地备份库（每周日同步），项目 root/muse-memory 与 CNB 一致；首次启动要等几分钟初始化。"
   },
   "homelineGw": {
     "arch": "arm64（v2）/ amd64（v2-amd64）",
@@ -414,7 +580,14 @@
         "code": "docker run -d --name homeline-gw --restart unless-stopped -p 127.0.0.1:1080:1080 -v ./ovpn:/vpn {ref}",
         "label": "跑网关（SOCKS5 出口）"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见本次容器盘点：部署记录称圣何塞与日本的多个 vpngw 网关容器共用此镜像；按架构对应，v2 为 arm64 版，对应 arm64 的圣何塞 VPS，未做容器级复核，具体端口待核实。",
+    "category": "网关/代理",
+    "machines": [
+      "圣何塞VPS"
+    ],
+    "description": "homeline 家宽网关镜像（本地构建、无上游），跑 VPN 网关容器，对外提供 SOCKS5 代理出口。v2 是 arm64 版，v2-amd64 是 amd64 版，两个 tag 架构不同，拉错跑不起来。"
   },
   "immichMachineLearning": {
     "arch": "amd64 / arm64",
@@ -429,7 +602,14 @@
         "code": "docker run -d --name immich-machine-learning --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：immich_machine_learning 容器在跑，无端口映射；配套服务只对内提供，无地址。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Immich 的机器学习服务（v3.4.1），做人脸识别、CLIP 语义搜索、图片分类等。需与 immich-server 一起部署，单跑没用。"
   },
   "immichServer": {
     "arch": "amd64 / arm64",
@@ -444,7 +624,14 @@
         "code": "docker run -d --name immich-server --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:2283",
+    "service_note": "NAS docker ps 2026-11-29：immich_server 容器在跑，0.0.0.0:2283->2283；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。另经 frpc 圣何塞线可达。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Immich 照片/视频管理服务端（v3.4.1），备份、浏览、分享手机照片。NAS 上在用，需配合 immich-machine-learning 与专用 PostgreSQL（vectorchord 版）一起部署，单跑不能用。"
   },
   "intranetMonitor": {
     "arch": "arm64",
@@ -459,7 +646,14 @@
         "code": "docker run -d --name intranet-monitor --restart unless-stopped -p 61128:61128 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.94.181.85:61128",
+    "service_note": "MEMORY.md：2026-11-29 重部署到圣何塞测试中央（先备份 monitor.db），对外只留 61128 一个端口，HTTPS 自签；Tailscale IP 取自 devices.md（圣何塞 100.94.181.85）。本次未做端口连通实测。",
+    "category": "监控/运维",
+    "machines": [
+      "圣何塞VPS"
+    ],
+    "description": "内网服务器监控中央服务（本地构建、无上游、仅 arm64），收探针上报、存指标、做告警（CPU/内存/磁盘水位 78%）。探针凭 token 上报 /metrics，无 token 返回 401；约 100 台内网服务器的监控中央，正式部署在真内网中央机之前先在圣何塞测试。"
   },
   "mattermostTeam": {
     "arch": "arm64",
@@ -474,7 +668,12 @@
         "code": "docker run -d --name mattermost --restart unless-stopped -p 8065:8065 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署机器未在记录中明确，待核实。details 称 Web 走 8065 端口，未经核实，不作地址。",
+    "category": "通讯/协作",
+    "machines": [],
+    "description": "Mattermost 团队聊天服务 Team Edition（12.1.0），本地 arm64 重编（上游只有 amd64 镜像）。需配 Postgres 数据库，Web 走 8065 端口。"
   },
   "mihomo": {
     "arch": "amd64 / arm64",
@@ -489,7 +688,16 @@
         "code": "docker run -d --name mihomo --restart unless-stopped --network host -v ./config.yaml:/root/.config/mihomo/config.yaml {ref} -d /root/.config/mihomo",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.102.184.49:7890",
+    "service_note": "MEMORY.md 部署记录：Debian 宿主机在跑的正是 v1.19.33（2026-11-25 服务正常），N5105 旁路由虚拟机也是 v1.19.33 compatible 版；NAS 在跑 latest。本次未做端口连通实测。",
+    "category": "网关/代理",
+    "machines": [
+      "Debian宿主机",
+      "NAS",
+      "N5105旁路由虚拟机"
+    ],
+    "description": "Clash Meta 核心（v1.19.33），代理网关，做规则分流与节点选择。Debian 宿主机与 N5105 旁路由虚拟机上在跑的是这个版本，家里国际网关的出口是越南，配置见宿主机 Mihomo。"
   },
   "minio": {
     "arch": "amd64",
@@ -504,7 +712,14 @@
         "code": "docker run -d --name minio --restart unless-stopped -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=password -v ./data:/data {ref} server /data --console-address \":9001\"",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:9000",
+    "service_note": "NAS docker ps 2026-11-29：minio 容器在跑，0.0.0.0:9000-9001->9000-9001；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。9000 是 S3 API，9001 是控制台。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "MinIO 对象存储，兼容 S3 协议，存文件、图片、附件。NAS 上 NocoDB 与 Outline 的附件存储在用；Dify 的文档存储原定走它，2026-11-28 晚已改走 OpenList S3 → 夸克，NAS 的 dify 桶留着但已不用。"
   },
   "minioLocal": {
     "arch": "arm64",
@@ -519,7 +734,12 @@
         "code": "docker run -d --name minio --restart unless-stopped -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=<redacted>",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：NAS 在跑的是 quay.io/minio 官方镜像，不是这个本地重建版；本地重建版未见在跑容器，待核实。",
+    "category": "存储/文件",
+    "machines": [],
+    "description": "MinIO 对象存储本地重建 arm64 版（与平台 minio 同 tag、digest 不同），兼容 S3 协议，9000 是 S3 API、9001 是控制台。供 arm64 机器拉取使用，未见在跑实例。"
   },
   "mysql": {
     "arch": "amd64 / arm64",
@@ -534,7 +754,14 @@
         "code": "docker run -d --name mysql --restart unless-stopped -e MYSQL_ROOT_PASSWORD=<redacted> -p 3306:3306 -v ./data:/var/lib/mysql {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：bark-db 容器用 mysql:8.0 在跑，但 3306 未映射宿主，仅容器内网，故无地址。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "MySQL 8.0 关系数据库。NAS 上 Bark 自建通知服务器的专用库（bark-db，库 bark）用的就是它，数据卷持久化，删容器会丢数据。"
   },
   "nginx": {
     "arch": "amd64 / arm64",
@@ -553,7 +780,12 @@
         "code": "docker exec nginx nginx -t",
         "label": "检查配置"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：同 nginx@latest，未见本镜像独立容器在跑，待核实。",
+    "category": "网关/代理",
+    "machines": [],
+    "description": "Nginx Web 服务器与反向代理（alpine 变体，镜像更小）。配置换成自己的 nginx.conf 后重载生效，适合做静态站点与反向代理入口。"
   },
   "nocodb": {
     "arch": "amd64 / arm64",
@@ -568,7 +800,14 @@
         "code": "docker run -d --name nocodb --restart unless-stopped -p 8080:8080 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:8080",
+    "service_note": "NAS docker ps 2026-11-29：nocodb_persona 容器在跑，0.0.0.0:8080->8080；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "开发工具",
+    "machines": [
+      "NAS"
+    ],
+    "description": "NocoDB 无代码数据库平台（0.262.5），把数据库表变成可协作的在线表格/应用。NAS 上在用，数据存在 PostgreSQL 13 里（nocodb_pg，宿主 5433），首次打开按向导初始化。"
   },
   "node": {
     "arch": "amd64 / arm64",
@@ -587,7 +826,12 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "Node.js 20 运行环境（alpine 底）。平台上是 20-alpine 版，amd64 / arm64 双架构，适合做 Dockerfile 底座与 Node 应用运行环境。"
   },
   "npuLoadGen": {
     "arch": "arm64",
@@ -602,7 +846,12 @@
         "code": "docker run -d --name npu-load-gen --restart unless-stopped -p 61123:61123 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署位置未在记录中明确，待核实。details 称探针服务端口 61123，未经核实，不作地址。",
+    "category": "监控/运维",
+    "machines": [],
+    "description": "NPU 负载生成服务（2.4.0，本地构建、无上游、仅 arm64），模拟自然流量压测，做利用率压测。探针与调用端分离，探针需配 token 与有效期（probes.json），否则调用返回 401；河南算力利用率业务的压测工具。"
   },
   "openlist": {
     "arch": "amd64 / arm64",
@@ -632,7 +881,14 @@
         "code": "docker run -d --name openlist --restart unless-stopped -p 5244:5244 -v ./data:/opt/openlist/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "192.168.1.249:5244",
+    "service_note": "MEMORY.md 部署记录：本地 OpenList 已升到 v4.2.10（微信虚拟机 192.168.1.249，Web 5244，S3 端口 5246，bucket dify → /quark/dify，供 Dify 文档存储）；该虚拟机未装 Tailscale，只有局域网地址。Quark 挂载的 cookie 在维护中，链接状态以实际为准。本次未做端口连通实测。",
+    "category": "存储/文件",
+    "machines": [
+      "微信虚拟机"
+    ],
+    "description": "文件列表程序（v4.2.10，微信虚拟机本地导出，仅 amd64），把网盘/本地目录聚合成一个可浏览下载的站。当前本地 OpenList 就是这版：Web 走 5244，S3 走 5246，bucket dify 接 Dify 文档存储、背后是夸克网盘；Dify 传文档、手机端 use 存文件都走它。"
   },
   "outline": {
     "arch": "amd64 / arm64",
@@ -647,7 +903,14 @@
         "code": "docker run -d --name outline --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:3004",
+    "service_note": "NAS docker ps 2026-11-29：outline 容器在跑，0.0.0.0:3004->3004；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "知识库/AI",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Outline 团队知识库/文档协作（1.12.0），支持多人编辑、搜索与分享。NAS 上在用，已有 24 篇文档；单独跑需要另配 PostgreSQL 与 Redis（NAS 上已配好），部署建议用 compose。"
   },
   "pgvector": {
     "arch": "amd64 / arm64",
@@ -662,7 +925,12 @@
         "code": "docker run -d --name pgvector --restart unless-stopped -e POSTGRES_PASSWORD=<redacted> -p 5432:5432 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：0.8.7-pg18 版未见在跑容器，待核实。",
+    "category": "知识库/AI",
+    "machines": [],
+    "description": "带 pgvector 向量扩展的 PostgreSQL（0.8.7-pg18 版），做向量检索（知识库用）。与 pg16 版并列在平台上，供需要 PG18 的场景使用。"
   },
   "portainerCe": {
     "arch": "amd64 / arm64",
@@ -677,7 +945,14 @@
         "code": "docker run -d --name portainer --restart unless-stopped -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v ./data:/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:19001",
+    "service_note": "NAS docker ps 2026-11-29：portainer 容器在跑，0.0.0.0:19001->9443（HTTPS）；9000 未映射宿主。Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "监控/运维",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Portainer 容器管理面板（2.45.3），网页上管理 Docker 容器、镜像、网络与卷。NAS 上的 portainer 容器用的就是它，走 HTTPS（宿主 19001），首次打开创建管理员账号。"
   },
   "postgres": {
     "arch": "amd64 / arm64",
@@ -692,7 +967,14 @@
         "code": "docker run -d --name postgres --restart unless-stopped -e POSTGRES_PASSWORD=yourpassword -p 5432:5432 -v ./data:/var/lib/postgresql/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:5433",
+    "service_note": "NAS docker ps 2026-11-29：nocodb_pg 容器在跑（postgres:13-alpine），0.0.0.0:5433->5432；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "PostgreSQL 关系数据库（13-alpine 版），供 NocoDB 用。NAS 上的 nocodb_pg 容器用的就是它，宿主端口 5433，只供 NocoDB 内部连接。"
   },
   "python": {
     "arch": "amd64 / arm64",
@@ -711,7 +993,12 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "Python 3.12 运行环境（alpine 底）。平台上是 3.12-alpine 版，amd64 / arm64 双架构，适合做 Dockerfile 底座与 Python 脚本运行环境。"
   },
   "qinglong": {
     "arch": "amd64 / arm64",
@@ -726,7 +1013,12 @@
         "code": "docker run -d --name qinglong --restart unless-stopped -p 5700:5700 -v ./data:/ql/data {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：NAS 在跑的是 2.24.0，2.21.0 未见在跑容器，故无地址。",
+    "category": "监控/运维",
+    "machines": [],
+    "description": "青龙面板旧版（2.21.0），定时任务管理平台。平台上保留旧版备用，NAS 当前在跑的是 2.24.0。"
   },
   "redis": {
     "arch": "amd64 / arm64",
@@ -745,7 +1037,14 @@
         "code": "docker exec -it redis redis-cli ping",
         "label": "连通测试"
       }
-    ]
+    ],
+    "service_address": "100.100.211.100:6380",
+    "service_note": "NAS docker ps 2026-11-29：nocodb_redis 容器在跑（redis:6.2-alpine），0.0.0.0:6380->6379；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。immich_redis 同镜像仅容器内网。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Redis 内存数据库（6.2-alpine 版），做缓存、消息队列与会话存储。NAS 上 nocodb_redis 容器供 NocoDB 用，immich_redis 容器供 Immich 用。"
   },
   "squid": {
     "arch": "amd64 / arm64",
@@ -760,7 +1059,14 @@
         "code": "docker run -d --name squid --restart unless-stopped -p 3128:3128 {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "部署记录（image-details.json）：Dify 的 ssrf_proxy 在用这版，随 Dify 套件在 N5105 上；默认代理端口 3128 未见宿主端口映射记录，待核实。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "网关/代理",
+    "machines": [
+      "N5105"
+    ],
+    "description": "Squid 代理服务器，做 HTTP 代理缓存。Dify 的 ssrf_proxy 在用这版，供 Dify 工作流里需要出站代理的场景；按需改 squid.conf 再重启。"
   },
   "textEmbeddingsInference": {
     "arch": "amd64",
@@ -775,7 +1081,14 @@
         "code": "docker run -d --name tei --restart unless-stopped -p 8081:80 {ref} --model-id BAAI/bge-m3",
         "label": "docker run（bge-m3）"
       }
-    ]
+    ],
+    "service_address": "100.102.184.49:8081",
+    "service_note": "MEMORY.md 部署记录：bge-m3 TEI 在 Debian 宿主机上作常驻服务（:8081，tei-embedding 容器，--cpus 限 80%）；Tailscale IP 取自 devices.md（Debian 宿主机 100.102.184.49）。本次未做端口连通实测。",
+    "category": "知识库/AI",
+    "machines": [
+      "Debian宿主机"
+    ],
+    "description": "Text Embeddings Inference 服务（CPU 版，无需显卡），跑 bge-m3 向量（1024 维）与 bge-reranker 重排，给 Dify 做 embedding 后端。向量模型放 Debian 宿主机是存算分离架构定下的：N5105 跑 bge-m3 太慢（50MB 文档 11 分钟），Debian 宿主机只要约 60 秒。仅 amd64。"
   },
   "ubuntu": {
     "arch": "amd64 / arm64",
@@ -794,7 +1107,12 @@
         "code": "FROM {ref}",
         "label": "Dockerfile"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "基础镜像，无运行服务，无地址。",
+    "category": "基础镜像",
+    "machines": [],
+    "description": "Ubuntu LTS 基础镜像。平台上是 24.04 LTS 版，amd64 / arm64 双架构，适合做 Dockerfile 底座与交互调试。"
   },
   "workbuddy2apiHub": {
     "arch": "amd64 / arm64",
@@ -809,7 +1127,12 @@
         "code": "docker run -d --name workbuddy2api-hub --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：家里实际在跑的是 Magpie 网关（家庭办公机 192.168.1.30:3425，magpie.exe 非容器），未见本镜像在跑实例，待核实。",
+    "category": "知识库/AI",
+    "machines": [],
+    "description": "WorkBuddy API 中转服务（GHCR 上游 niyouqianma/workbuddy2api-hub，浮动 latest tag），把 WorkBuddy 模型接口转成 OpenAI 兼容接口。家里 Dify 知识库的模型后端实际走的是 Magpie 网关，不是这个镜像。"
   },
   "worktools": {
     "arch": "arm64",
@@ -824,6 +1147,221 @@
         "code": "docker run -d --name worktools --restart unless-stopped {ref}",
         "label": "docker run"
       }
-    ]
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：部署机器与端口未在记录中明确，待核实。",
+    "category": "开发工具",
+    "machines": [],
+    "description": "本地构建的工作工具集镜像（无上游、仅 arm64）。具体功能与端口以部署记录为准，当前没有已核实的在跑实例。"
+  },
+  "cfProber@latest": {
+    "arch": "amd64",
+    "purpose": "本地构建的 CF 探针镜像 latest 版，探测 Cloudflare 节点连通性与延迟。NAS 上的 cf-prober 容器当前用的就是这个 tag。",
+    "notes": "NAS docker ps 2026-11-29：cf-prober 容器在跑，用的正是 cf-prober:latest 镜像；探针无监听端口，故无地址。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：cf-prober 容器在跑，用的正是 cf-prober:latest 镜像；探针无监听端口，故无地址。",
+    "category": "监控/运维",
+    "machines": [
+      "NAS"
+    ],
+    "description": "本地构建的 CF 探针镜像 latest 版，探测 Cloudflare 节点连通性与延迟。NAS 上的 cf-prober 容器当前用的就是这个 tag。"
+  },
+  "homelineGw@v2-amd64": {
+    "arch": "amd64",
+    "purpose": "homeline 家宽网关镜像 amd64 版（v2-amd64），跑 VPN 网关容器，对外提供 SOCKS5 代理出口，供日本 VPS（amd64）上的家宽线路使用。",
+    "notes": "未见本次容器盘点：部署记录称圣何塞与日本的多个 vpngw 网关容器共用此镜像；按架构对应，v2-amd64 为 amd64 版，对应 amd64 的日本 VPS，未做容器级复核，具体端口待核实。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "未见本次容器盘点：部署记录称圣何塞与日本的多个 vpngw 网关容器共用此镜像；按架构对应，v2-amd64 为 amd64 版，对应 amd64 的日本 VPS，未做容器级复核，具体端口待核实。",
+    "category": "网关/代理",
+    "machines": [
+      "日本VPS"
+    ],
+    "description": "homeline 家宽网关镜像 amd64 版（v2-amd64），跑 VPN 网关容器，对外提供 SOCKS5 代理出口，供日本 VPS（amd64）上的家宽线路使用。"
+  },
+  "immichPostgres": {
+    "arch": "amd64 / arm64",
+    "purpose": "Immich 专用的 PostgreSQL 14（带 vectorchord + pgvectors 向量扩展），是 Immich 的数据库底座。NAS 上的 immich_db 容器用的就是它，只供 Immich 内部用。",
+    "notes": "NAS docker ps 2026-11-29：immich_db 容器在跑（ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0），5432 仅容器内网，未映射宿主，故无地址。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：immich_db 容器在跑（ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0），5432 仅容器内网，未映射宿主，故无地址。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Immich 专用的 PostgreSQL 14（带 vectorchord + pgvectors 向量扩展），是 Immich 的数据库底座。NAS 上的 immich_db 容器用的就是它，只供 Immich 内部用。"
+  },
+  "mihomo@v1.19.34": {
+    "arch": "amd64 / arm64",
+    "purpose": "Clash Meta 核心（v1.19.34），代理网关，做规则分流与节点选择。家里链式代理的中枢：入口走 IP 精选池自动选最快，出口手动选 urpool 家宽节点，默认越南河内；家里任何设备把代理设成宿主机 :7890 就能用。NAS 与 N5105 旁路由虚拟机上也在跑。",
+    "notes": "MEMORY.md 部署记录：Debian 宿主机 Mihomo 是家里国际网关（192.168.1.11:7890，越南出口，allow-lan 已开）；NAS docker ps 2026-11-29 另核实 mihomo 容器在跑（host 网络模式，端口 7890/9090，不显示映射）。本次未做端口连通实测。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": "100.102.184.49:7890",
+    "service_note": "MEMORY.md 部署记录：Debian 宿主机 Mihomo 是家里国际网关（192.168.1.11:7890，越南出口，allow-lan 已开）；NAS docker ps 2026-11-29 另核实 mihomo 容器在跑（host 网络模式，端口 7890/9090，不显示映射）。本次未做端口连通实测。",
+    "category": "网关/代理",
+    "machines": [
+      "Debian宿主机",
+      "NAS",
+      "N5105旁路由虚拟机"
+    ],
+    "description": "Clash Meta 核心（v1.19.34），代理网关，做规则分流与节点选择。家里链式代理的中枢：入口走 IP 精选池自动选最快，出口手动选 urpool 家宽节点，默认越南河内；家里任何设备把代理设成宿主机 :7890 就能用。NAS 与 N5105 旁路由虚拟机上也在跑。"
+  },
+  "nginx@latest": {
+    "arch": "amd64 / arm64",
+    "purpose": "Nginx Web 服务器与反向代理。配置换成自己的 nginx.conf 后重载生效，适合做静态站点与反向代理入口。",
+    "notes": "未见独立在跑实例：N5105 上 Dify 套件内置 nginx 占 80/443，那是 Dify 套件内组件，非本镜像独立容器；未见本镜像独立容器在跑，待核实。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "未见独立在跑实例：N5105 上 Dify 套件内置 nginx 占 80/443，那是 Dify 套件内组件，非本镜像独立容器；未见本镜像独立容器在跑，待核实。",
+    "category": "网关/代理",
+    "machines": [],
+    "description": "Nginx Web 服务器与反向代理。配置换成自己的 nginx.conf 后重载生效，适合做静态站点与反向代理入口。"
+  },
+  "openlist@v4.2.3": {
+    "arch": "amd64 / arm64",
+    "purpose": "文件列表程序（v4.2.3），把网盘/本地目录聚合成一个可浏览下载的站。本地实例已升到 v4.2.10，v4.2.3 这一版本地已无在跑实例；首次启动后拿 admin 密码登录 5244。",
+    "notes": "本地已升级：MEMORY.md 2026-11-28 记本地 OpenList 已升到 v4.2.10，v4.2.3 本地无在跑实例；CF 端 pan.chatgpt.us.kg 的版本待核实。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "本地已升级：MEMORY.md 2026-11-28 记本地 OpenList 已升到 v4.2.10，v4.2.3 本地无在跑实例；CF 端 pan.chatgpt.us.kg 的版本待核实。",
+    "category": "存储/文件",
+    "machines": [],
+    "description": "文件列表程序（v4.2.3），把网盘/本地目录聚合成一个可浏览下载的站。本地实例已升到 v4.2.10，v4.2.3 这一版本地已无在跑实例；首次启动后拿 admin 密码登录 5244。"
+  },
+  "pgvector@pg16": {
+    "arch": "amd64 / arm64",
+    "purpose": "带 pgvector 向量扩展的 PostgreSQL（pg16 版），做向量检索，供 N5105 的 Dify 知识库用。向量和元数据都留在 N5105 本机。",
+    "notes": "部署记录（image-details.json）：pg16 版供 N5105 的 Dify 用；5432 为容器内网端口，未见宿主端口映射记录，待核实。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "部署记录（image-details.json）：pg16 版供 N5105 的 Dify 用；5432 为容器内网端口，未见宿主端口映射记录，待核实。本次未见非 NAS 盘点输出，未做容器级复核。",
+    "category": "知识库/AI",
+    "machines": [
+      "N5105"
+    ],
+    "description": "带 pgvector 向量扩展的 PostgreSQL（pg16 版），做向量检索，供 N5105 的 Dify 知识库用。向量和元数据都留在 N5105 本机。"
+  },
+  "postgres@15-alpine": {
+    "arch": "amd64 / arm64",
+    "purpose": "PostgreSQL 关系数据库（15-alpine 版）。平台上有这个版本备用，当前未见在跑容器。",
+    "notes": "未见在跑实例：15-alpine 版未见在跑容器，待核实。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：15-alpine 版未见在跑容器，待核实。",
+    "category": "存储/文件",
+    "machines": [],
+    "description": "PostgreSQL 关系数据库（15-alpine 版）。平台上有这个版本备用，当前未见在跑容器。"
+  },
+  "postgres@16": {
+    "arch": "amd64 / arm64",
+    "purpose": "PostgreSQL 关系数据库（16 版，非 alpine）。平台上有这个版本备用，当前未见在跑容器。",
+    "notes": "未见在跑实例：16 版（非 alpine）未见在跑容器，待核实。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "未见在跑实例：16 版（非 alpine）未见在跑容器，待核实。",
+    "category": "存储/文件",
+    "machines": [],
+    "description": "PostgreSQL 关系数据库（16 版，非 alpine）。平台上有这个版本备用，当前未见在跑容器。"
+  },
+  "postgres@16-alpine": {
+    "arch": "amd64 / arm64",
+    "purpose": "PostgreSQL 关系数据库（16-alpine 版）。NAS 上 postgres-13 容器实际用的就是这个镜像，供 Outline 用；数据卷持久化，删容器会丢数据。",
+    "notes": "NAS docker ps 2026-11-29：postgres-13 容器实际用 postgres:16-alpine 镜像在跑，5432 仅容器内网，未映射宿主，故无地址；唯一映射到宿主的 postgres 是 nocodb_pg（13-alpine，宿主 5433），见 postgres（13-alpine）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：postgres-13 容器实际用 postgres:16-alpine 镜像在跑，5432 仅容器内网，未映射宿主，故无地址；唯一映射到宿主的 postgres 是 nocodb_pg（13-alpine，宿主 5433），见 postgres（13-alpine）。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "PostgreSQL 关系数据库（16-alpine 版）。NAS 上 postgres-13 容器实际用的就是这个镜像，供 Outline 用；数据卷持久化，删容器会丢数据。"
+  },
+  "qinglong@2.24.0": {
+    "arch": "amd64 / arm64",
+    "purpose": "青龙面板（2.24.0），定时任务管理平台，用于跑定时脚本、统一管理 cron 任务。NAS 上定时任务都走它（Mihomo 每日节点检测、夸克 cookie 维护等）；浏览器开 5700（宿主映射 15700）登录。",
+    "notes": "NAS docker ps 2026-11-29：qinglong 容器在跑（whyour/qinglong:2.24.0），0.0.0.0:15700->5700；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": "100.100.211.100:15700",
+    "service_note": "NAS docker ps 2026-11-29：qinglong 容器在跑（whyour/qinglong:2.24.0），0.0.0.0:15700->5700；Tailscale IP 取自 devices.md（NAS 100.100.211.100）。",
+    "category": "监控/运维",
+    "machines": [
+      "NAS"
+    ],
+    "description": "青龙面板（2.24.0），定时任务管理平台，用于跑定时脚本、统一管理 cron 任务。NAS 上定时任务都走它（Mihomo 每日节点检测、夸克 cookie 维护等）；浏览器开 5700（宿主映射 15700）登录。"
+  },
+  "redis@8.10.3": {
+    "arch": "amd64 / arm64",
+    "purpose": "Redis 内存数据库（8.10.3 版），做缓存、消息队列与会话存储。NAS 上多个服务共用 Redis（NocoDB、Immich 等）；默认无密码，公网暴露前要设密码。",
+    "notes": "NAS docker ps 2026-11-29：redis 容器（redis:latest）在跑，但 6379 未映射宿主，仅容器内网；8.10.3 版未见在跑容器，故无地址。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      }
+    ],
+    "service_address": null,
+    "service_note": "NAS docker ps 2026-11-29：redis 容器（redis:latest）在跑，但 6379 未映射宿主，仅容器内网；8.10.3 版未见在跑容器，故无地址。",
+    "category": "存储/文件",
+    "machines": [
+      "NAS"
+    ],
+    "description": "Redis 内存数据库（8.10.3 版），做缓存、消息队列与会话存储。NAS 上多个服务共用 Redis（NocoDB、Immich 等）；默认无密码，公网暴露前要设密码。"
   }
 }

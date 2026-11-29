@@ -1,0 +1,518 @@
+{
+  "measured_at": "2026-11-29T05:45:13Z",
+  "source": "docker.cnb.cool",
+  "sizes": [
+    {
+      "name": "agentes",
+      "tag": "latest",
+      "size": {
+        "amd64": 863209086,
+        "arm64": 857402328
+      }
+    },
+    {
+      "name": "aiPanel",
+      "tag": "20261117-sharp-arm64",
+      "size": {
+        "amd64": null,
+        "arm64": 2577147475
+      }
+    },
+    {
+      "name": "aiPanelDesk",
+      "tag": "20261117-sharp-arm64",
+      "size": {
+        "amd64": null,
+        "arm64": 532122966
+      }
+    },
+    {
+      "name": "alpine",
+      "tag": "3.19",
+      "size": {
+        "amd64": 3419815,
+        "arm64": 3359301
+      }
+    },
+    {
+      "name": "busybox",
+      "tag": "latest",
+      "size": {
+        "amd64": 2226163,
+        "arm64": 1915390
+      }
+    },
+    {
+      "name": "caddy",
+      "tag": "alpine",
+      "size": {
+        "amd64": 24793574,
+        "arm64": 23506604
+      }
+    },
+    {
+      "name": "cfProber",
+      "tag": "1.3.1-amd64-local",
+      "size": {
+        "amd64": 123548672,
+        "arm64": null
+      }
+    },
+    {
+      "name": "cfProber",
+      "tag": "1.3.1-arm64-local",
+      "size": {
+        "amd64": null,
+        "arm64": 148731392
+      }
+    },
+    {
+      "name": "cfProber",
+      "tag": "latest",
+      "size": {
+        "amd64": 123541504,
+        "arm64": null
+      }
+    },
+    {
+      "name": "cfsmAgent",
+      "tag": "latest",
+      "size": {
+        "amd64": 7324476,
+        "arm64": 7350880
+      }
+    },
+    {
+      "name": "chrome",
+      "tag": "latest",
+      "size": {
+        "amd64": 1193845454,
+        "arm64": 1157256433
+      }
+    },
+    {
+      "name": "chromium",
+      "tag": "latest",
+      "size": {
+        "amd64": 1103263184,
+        "arm64": 1063635261
+      }
+    },
+    {
+      "name": "cloudflared",
+      "tag": "2026.11.2",
+      "size": {
+        "amd64": 29729434,
+        "arm64": 28527115
+      }
+    },
+    {
+      "name": "debian",
+      "tag": "12",
+      "size": {
+        "amd64": 48526379,
+        "arm64": 48412261
+      }
+    },
+    {
+      "name": "difyAgentBackend",
+      "tag": "1.20.0",
+      "size": {
+        "amd64": 303645704,
+        "arm64": 287378907
+      }
+    },
+    {
+      "name": "difyAgentLocalSandbox",
+      "tag": "1.20.0",
+      "size": {
+        "amd64": 194994151,
+        "arm64": 191509455
+      }
+    },
+    {
+      "name": "difyApi",
+      "tag": "1.20.0",
+      "size": {
+        "amd64": 896848783,
+        "arm64": 874058621
+      }
+    },
+    {
+      "name": "difyPluginDaemon",
+      "tag": "0.6.15-local",
+      "size": {
+        "amd64": 670829985,
+        "arm64": null
+      }
+    },
+    {
+      "name": "difySandbox",
+      "tag": "0.2.15",
+      "size": {
+        "amd64": 218747803,
+        "arm64": 217491288
+      }
+    },
+    {
+      "name": "difyWeb",
+      "tag": "1.20.0",
+      "size": {
+        "amd64": 134153691,
+        "arm64": 134200042
+      }
+    },
+    {
+      "name": "dockerWechatSogouPinyin",
+      "tag": "latest",
+      "size": {
+        "amd64": 3236223488,
+        "arm64": null
+      }
+    },
+    {
+      "name": "examApp",
+      "tag": "latest",
+      "size": {
+        "amd64": null,
+        "arm64": 337317376
+      }
+    },
+    {
+      "name": "filebrowser",
+      "tag": "2.0.2-stable",
+      "size": {
+        "amd64": 63135022,
+        "arm64": 61263471
+      }
+    },
+    {
+      "name": "frpPanel",
+      "tag": "latest",
+      "size": {
+        "amd64": 24798302,
+        "arm64": 23354267
+      }
+    },
+    {
+      "name": "frpc",
+      "tag": "0.69.1",
+      "size": {
+        "amd64": 10186281,
+        "arm64": 9434434
+      }
+    },
+    {
+      "name": "gitea",
+      "tag": "28.3.0",
+      "size": {
+        "amd64": 72112517,
+        "arm64": 69331699
+      }
+    },
+    {
+      "name": "gitlabCe",
+      "tag": "latest",
+      "size": {
+        "amd64": 1395882423,
+        "arm64": 1340640472
+      }
+    },
+    {
+      "name": "homelineGw",
+      "tag": "v2",
+      "size": {
+        "amd64": null,
+        "arm64": 26089984
+      }
+    },
+    {
+      "name": "homelineGw",
+      "tag": "v2-amd64",
+      "size": {
+        "amd64": 17939968,
+        "arm64": null
+      }
+    },
+    {
+      "name": "immichMachineLearning",
+      "tag": "v3.4.1",
+      "size": {
+        "amd64": 265356296,
+        "arm64": 238249208
+      }
+    },
+    {
+      "name": "immichPostgres",
+      "tag": "14-vectorchord0.4.3-pgvectors0.2.0",
+      "size": {
+        "amd64": 205280433,
+        "arm64": 198497880
+      }
+    },
+    {
+      "name": "immichServer",
+      "tag": "v3.4.1",
+      "size": {
+        "amd64": 631127361,
+        "arm64": 380881123
+      }
+    },
+    {
+      "name": "intranetMonitor",
+      "tag": "1.0",
+      "size": {
+        "amd64": null,
+        "arm64": 148764672
+      }
+    },
+    {
+      "name": "mattermostTeam",
+      "tag": "12.1.0-arm64",
+      "size": {
+        "amd64": null,
+        "arm64": 848918016
+      }
+    },
+    {
+      "name": "mihomo",
+      "tag": "v1.19.33",
+      "size": {
+        "amd64": 37129360,
+        "arm64": 35717337
+      }
+    },
+    {
+      "name": "mihomo",
+      "tag": "v1.19.34",
+      "size": {
+        "amd64": 36996037,
+        "arm64": 35570209
+      }
+    },
+    {
+      "name": "minio",
+      "tag": "RELEASE.2024-01-01T16-36-33Z",
+      "size": {
+        "amd64": 151765504,
+        "arm64": null
+      }
+    },
+    {
+      "name": "minioLocal",
+      "tag": "RELEASE.2024-01-01T16-36-33Z",
+      "size": {
+        "amd64": null,
+        "arm64": 104919040
+      }
+    },
+    {
+      "name": "mysql",
+      "tag": "8.0",
+      "size": {
+        "amd64": 233581538,
+        "arm64": 229139579
+      }
+    },
+    {
+      "name": "nginx",
+      "tag": "alpine",
+      "size": {
+        "amd64": 28812551,
+        "arm64": 29044123
+      }
+    },
+    {
+      "name": "nginx",
+      "tag": "latest",
+      "size": {
+        "amd64": 63900654,
+        "arm64": 62212848
+      }
+    },
+    {
+      "name": "nocodb",
+      "tag": "0.262.5",
+      "size": {
+        "amd64": 171290399,
+        "arm64": 169451228
+      }
+    },
+    {
+      "name": "node",
+      "tag": "20-alpine",
+      "size": {
+        "amd64": 48356157,
+        "arm64": 49015698
+      }
+    },
+    {
+      "name": "npuLoadGen",
+      "tag": "2.4.0",
+      "size": {
+        "amd64": null,
+        "arm64": 204008960
+      }
+    },
+    {
+      "name": "openlist",
+      "tag": "v4.2.10",
+      "size": {
+        "amd64": 190386176,
+        "arm64": null
+      }
+    },
+    {
+      "name": "openlist",
+      "tag": "v4.2.3",
+      "size": {
+        "amd64": 52179332,
+        "arm64": 49979831
+      }
+    },
+    {
+      "name": "outline",
+      "tag": "1.12.0",
+      "size": {
+        "amd64": 261069520,
+        "arm64": 256906334
+      }
+    },
+    {
+      "name": "pgvector",
+      "tag": "0.8.7-pg18",
+      "size": {
+        "amd64": 161632476,
+        "arm64": 159386613
+      }
+    },
+    {
+      "name": "pgvector",
+      "tag": "pg16",
+      "size": {
+        "amd64": 162447151,
+        "arm64": 160274943
+      }
+    },
+    {
+      "name": "portainerCe",
+      "tag": "2.45.3",
+      "size": {
+        "amd64": 44868306,
+        "arm64": 41356747
+      }
+    },
+    {
+      "name": "postgres",
+      "tag": "13-alpine",
+      "size": {
+        "amd64": 106749001,
+        "arm64": 102725086
+      }
+    },
+    {
+      "name": "postgres",
+      "tag": "15-alpine",
+      "size": {
+        "amd64": 115406501,
+        "arm64": 113246284
+      }
+    },
+    {
+      "name": "postgres",
+      "tag": "16",
+      "size": {
+        "amd64": 166184970,
+        "arm64": 164713420
+      }
+    },
+    {
+      "name": "postgres",
+      "tag": "16-alpine",
+      "size": {
+        "amd64": 116236546,
+        "arm64": 114061841
+      }
+    },
+    {
+      "name": "python",
+      "tag": "3.12-alpine",
+      "size": {
+        "amd64": 18045287,
+        "arm64": 18527232
+      }
+    },
+    {
+      "name": "qinglong",
+      "tag": "2.21.0",
+      "size": {
+        "amd64": 136228057,
+        "arm64": 136153808
+      }
+    },
+    {
+      "name": "qinglong",
+      "tag": "2.24.0",
+      "size": {
+        "amd64": 164853075,
+        "arm64": 136378942
+      }
+    },
+    {
+      "name": "redis",
+      "tag": "6.2-alpine",
+      "size": {
+        "amd64": 11597115,
+        "arm64": 11991378
+      }
+    },
+    {
+      "name": "redis",
+      "tag": "8.10.3",
+      "size": {
+        "amd64": 55585536,
+        "arm64": 55378105
+      }
+    },
+    {
+      "name": "squid",
+      "tag": "latest",
+      "size": {
+        "amd64": 70246550,
+        "arm64": 69151491
+      }
+    },
+    {
+      "name": "textEmbeddingsInference",
+      "tag": "cpu-1.8",
+      "size": {
+        "amd64": 239124354,
+        "arm64": null
+      }
+    },
+    {
+      "name": "ubuntu",
+      "tag": "24.04",
+      "size": {
+        "amd64": 29793297,
+        "arm64": 28965318
+      }
+    },
+    {
+      "name": "workbuddy2apiHub",
+      "tag": "latest",
+      "size": {
+        "amd64": 29325251,
+        "arm64": 29610783
+      }
+    },
+    {
+      "name": "worktools",
+      "tag": "latest",
+      "size": {
+        "amd64": null,
+        "arm64": 1390488467
+      }
+    }
+  ]
+}

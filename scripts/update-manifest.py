@@ -152,6 +152,10 @@ def main():
             # the encrypted offline URLs (they are not recomputed here).
             if img.get("offline"):
                 entry["offline"] = img["offline"]
+            # Preserve the measured image size (sizes.json, 2026-11-29):
+            # same rule as offline — re-sync must not wipe it.
+            if img.get("size"):
+                entry["size"] = img["size"]
             images[i] = entry
             replaced = True
             break

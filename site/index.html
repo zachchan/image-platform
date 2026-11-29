@@ -42,6 +42,14 @@
   .pack-status { font-size: 13px; color: #344054; }
   .pack-status.err { color: #b42318; }
   .offline-row .pack-result { flex-basis: 100%; margin-top: 6px; font-size: 13px; }
+  .pack-bar { flex-basis: 100%; height: 6px; background: #eaecf0; border-radius: 999px; overflow: hidden; display: none; margin-top: 2px; }
+  .pack-bar.on { display: block; }
+  .pack-bar i { display: block; height: 100%; background: #0E7C66; width: 0%; }
+  .tag-chip { display: inline-block; border: 1px solid #d0d5dd; border-radius: 999px; padding: 3px 10px; font-size: 12px; color: #344054; margin: 0 6px 6px 0; background: #f9fafb; }
+  .tag-chip.cat { border-color: #0E7C66; color: #0E7C66; background: #e6f4f1; }
+  .svc-addr { font-size: 14px; }
+  .svc-addr code { background: #f2f4f7; border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+  .svc-addr button { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; margin-left: 6px; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 50; }
   .modal-bg.open { display: flex; }
   .modal { background: #fff; border-radius: 14px; padding: 20px; width: min(92vw, 380px); }
@@ -121,12 +129,30 @@ const searchInput = document.getElementById('searchInput');
 
 function detailFor(img) { return details[img.name + '@' + img.tag] || details[img.name] || null; }
 
+/* ---- measured image sizes (site/images.json `size`, layers sum) ---- */
+function fmtSize(bytes) {
+  if (bytes == null) return '';
+  if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + ' GB';
+  if (bytes >= 1048576) return Math.round(bytes / 1048576) + ' MB';
+  if (bytes >= 1024) return Math.round(bytes / 1024) + ' KB';
+  return bytes + ' B';
+}
+function sizeText(img) {
+  const s = img.size || {};
+  const parts = [];
+  if (s.amd64 != null) parts.push('amd64 ' + fmtSize(s.amd64));
+  if (s.arm64 != null) parts.push('arm64 ' + fmtSize(s.arm64));
+  return parts.join(' · ');
+}
+
 function matchesQuery(img) {
   if (!query) return true;
   const d = detailFor(img);
   // tag 此处指镜像版本号（如 "0.69.1"），不是分类标签
   const usageLabels = d && d.usage ? d.usage.map(u => u.label).join(' ') : '';
-  const hay = [img.name, img.tag, d && d.purpose ? d.purpose : '', usageLabels].join(' ').toLowerCase();
+  const hay = [img.name, img.tag, d && d.purpose ? d.purpose : '', usageLabels,
+    d && d.category ? d.category : '', d && d.machines ? d.machines.join(' ') : '',
+    d && d.description ? d.description : '', d && d.service_address ? d.service_address : ''].join(' ').toLowerCase();
   return hay.includes(query);
 }
 
@@ -163,7 +189,7 @@ function render() {
     return `<div class="card" data-idx="${i}">
       <h2>${escapeHtml(img.name)} <span style="color:#667085;font-weight:400;">${escapeHtml(img.tag)}</span></h2>
       ${d && d.purpose ? `<div class="purpose">${escapeHtml(d.purpose)}</div>` : ''}
-      <div class="meta">来源：${escapeHtml(img.source || '')}${img.digest ? '<br>digest：' + escapeHtml(img.digest) : ''}</div>
+      <div class="meta">来源：${escapeHtml(img.source || '')}${sizeText(img) ? '<br>大小：' + escapeHtml(sizeText(img)) : ''}${img.digest ? '<br>digest：' + escapeHtml(img.digest) : ''}</div>
       ${ref ? `<div class="pull">
         <code>docker pull ${escapeHtml(ref)}</code>
         <button data-copy="${escapeHtml(ref)}">复制</button>
@@ -193,6 +219,11 @@ function openDetail(idx) {
     if (!r) return `<div class="pull-row"><span class="lbl">${label}</span><span class="note">该仓库暂无此镜像</span></div>`;
     return `<div class="pull-row"><span class="lbl">${label}</span><code>docker pull ${escapeHtml(r)}</code><button data-copy="${escapeHtml(r)}">复制</button></div>`;
   }).join('');
+  const tagsHtml = (d && (d.category || (d.machines && d.machines.length))) ? `<div style="margin-top:10px">${d.category ? `<span class="tag-chip cat">${escapeHtml(d.category)}</span>` : ''}${(d.machines || []).map(m => `<span class="tag-chip">${escapeHtml(m)}</span>`).join('')}</div>` : '';
+  const svcHtml = d && d.service_address ? `<h3>服务地址</h3><p class="svc-addr"><code>${escapeHtml(d.service_address)}</code><button data-copy-code="${escapeHtml(d.service_address)}">复制</button></p>`
+    : (d && d.category && d.category !== '基础镜像' ? `<h3>服务地址</h3><p class="note">待核实</p>` : '');
+  const descHtml = (d && d.description && d.description !== d.purpose) ? `<h3>详细说明</h3><p>${escapeHtml(d.description)}</p>` : '';
+  const sizeLine = sizeText(img) ? `<p class="note">大小：${escapeHtml(sizeText(img))}</p>` : '';
   const usageHtml = d && d.usage ? d.usage.map(u => {
     const code = u.code.split('{ref}').join(ref);
     return `<div class="usage"><div class="lbl">${escapeHtml(u.label)}</div><div class="code-row"><code>${escapeHtml(code)}</code><button data-copy-code="${escapeHtml(code)}">复制</button></div></div>`;
@@ -201,9 +232,13 @@ function openDetail(idx) {
     <button class="close" id="detailClose" aria-label="关闭">×</button>
     <h2>${escapeHtml(img.name)} <span class="tag">${escapeHtml(img.tag)}</span></h2>
     <p class="note">架构：${d && d.arch ? escapeHtml(d.arch) : 'amd64 / arm64'}${img.digest ? ' · digest：' + escapeHtml(img.digest) : ''}</p>
+    ${sizeLine}
     <div class="registry detail-reg">${regRow}</div>
     <h3>用途</h3>
     <p>${d && d.purpose ? escapeHtml(d.purpose) : '暂无详情'}</p>
+    ${tagsHtml}
+    ${svcHtml}
+    ${descHtml}
     <h3>拉取地址</h3>
     ${pullRows}
     ${usageHtml ? `<h3>常用方法</h3>${usageHtml}` : ''}
@@ -263,9 +298,10 @@ async function decryptOffline(blob, password) {
       "quark": {"amd64": "<url>", "arm64": "<url>"}}
    Old static shape (kept for compatibility):
      {"cnb": {"amd64": "<url>", "arm64": "<url>"}, "quark": {...}}
-   API calls go through the same-origin /packager rewrite (site/vercel.json):
-   the packager sends no CORS headers, so the browser cannot call it
-   directly. The final download link points at the packager origin with
+   API calls go through the same-origin /packager rewrite (site/vercel.json).
+   The packager also sends CORS headers (Access-Control-Allow-Origin: *),
+   so the space (client-only, no rewrite) can call it directly.
+   The final download link points at the packager origin with
    ?token= (a plain navigation download, not subject to CORS). */
 const PACKAGER_API = '/packager';
 let packagerPassword = '';
@@ -313,17 +349,59 @@ async function startPackage(btn) {
   const row = btn.closest('.offline-row');
   const statusEl = row.querySelector('.pack-status');
   const resultEl = row.querySelector('.pack-result');
+  const barEl = row.querySelector('.pack-bar');
+  const barFill = barEl ? barEl.querySelector('i') : null;
   const desc = JSON.parse(btn.dataset.desc);
   const arch = btn.dataset.arch;
+  const archSize = desc.size && desc.size[arch];
+  // 实测拉取速率约 3.5 MB/s（agentes 857MB 约 240 秒）；+20 秒压缩/校验余量
+  const estSec = archSize ? Math.max(15, Math.round(archSize / (3.5 * 1048576)) + 20) : null;
   btn.disabled = true;
   btn.textContent = '打包中…';
   resultEl.innerHTML = '';
-  const t0 = Date.now();
-  const POLL_MS = 15000;
+  if (barEl) { barEl.classList.remove('on'); if (barFill) barFill.style.width = '0%'; }
+  const t0 = Date.now(); // 点击时刻起计时；状态切换不重置
+  const POLL_MS = 5000;
   const TIMEOUT_MS = 45 * 60 * 1000; // 大镜像打包 11 分钟以上，留足余量
   const setStatus = (txt, isErr) => {
     statusEl.textContent = txt;
     statusEl.classList.toggle('err', !!isErr);
+  };
+  const setBar = (ratio) => {
+    if (!barEl) return;
+    if (ratio == null) { barEl.classList.remove('on'); return; }
+    barEl.classList.add('on');
+    if (barFill) barFill.style.width = Math.round(Math.min(1, Math.max(0, ratio)) * 100) + '%';
+  };
+  const fmtEst = (sec) => {
+    if (sec == null) return '';
+    if (sec < 60) return '约 ' + Math.max(1, Math.round(sec)) + ' 秒';
+    return '约 ' + Math.floor(sec / 60) + ' 分' + (Math.round(sec % 60) ? String(Math.round(sec % 60)).padStart(2, '0') + ' 秒' : '');
+  };
+  const fmtRemain = (sec) => {
+    if (sec == null || sec <= 0) return '';
+    return ' · 预计还需 ' + fmtEst(sec);
+  };
+  const STAGE_LABEL = { queued: '排队中', pulling: '拉取镜像中', compressing: '压缩打包中', verifying: '校验中', done: '已就绪', error: '失败', building: '打包中', ready: '已就绪' };
+  const renderStatus = (st) => {
+    const elapsed = (Date.now() - t0) / 1000;
+    const stage = st.stage || st.status;
+    const label = STAGE_LABEL[stage] || stage || '打包中';
+    let extra = '';
+    // 拉取阶段 tar 里是未解压的层、体积会超过预期：只报字节数，不报百分比
+    if (stage === 'pulling' && st.progress_bytes != null && st.expected_bytes) {
+      extra = ' · 已拉取 ' + fmtSize(st.progress_bytes) + ' / 预计 ' + fmtSize(st.expected_bytes);
+    } else if (st.progress != null && (stage === 'compressing' || stage === 'verifying')) {
+      extra = ' · ' + Math.round(st.progress * 100) + '%';
+    }
+    let remain = '';
+    if (st.progress != null && st.progress > 0.05 && (stage === 'compressing' || stage === 'verifying')) {
+      remain = fmtRemain(elapsed * (1 - st.progress) / st.progress);
+    } else if (estSec != null) {
+      remain = fmtRemain(estSec - elapsed);
+    }
+    setStatus(label + extra + ' · 已等待 ' + fmtElapsed(Date.now() - t0) + remain);
+    setBar((st.progress != null && (stage === 'compressing' || stage === 'verifying')) ? st.progress : null);
   };
   try {
     let r = await packagerFetch('/package', {
@@ -341,11 +419,12 @@ async function startPackage(btn) {
       finishReady(job);
       return;
     }
-    setStatus('正在打包…（' + (job.status || 'queued') + '，已等待 0分00秒）');
+    setStatus('排队中 · 已等待 ' + fmtElapsed(Date.now() - t0) + (estSec != null ? ' · 预计 ' + fmtEst(estSec) : ''));
     const timer = setInterval(async () => {
       if (Date.now() - t0 > TIMEOUT_MS) {
         clearInterval(timer);
         setStatus('打包超时（已等 45 分钟），请稍后重新点「打包下载」', true);
+        setBar(null);
         btn.disabled = false;
         btn.textContent = '打包下载';
         return;
@@ -363,14 +442,16 @@ async function startPackage(btn) {
         } else if (st.status === 'error') {
           clearInterval(timer);
           setStatus('打包失败：' + (st.error || '未知错误'), true);
+          setBar(null);
           btn.disabled = false;
           btn.textContent = '重新打包';
         } else {
-          setStatus('正在打包…（' + st.status + '，已等待 ' + fmtElapsed(Date.now() - t0) + '）');
+          renderStatus(st);
         }
       } catch (e) {
         clearInterval(timer);
         setStatus(e.message || '查询失败', true);
+        setBar(null);
         btn.disabled = false;
         btn.textContent = '重新打包';
       }
@@ -378,28 +459,33 @@ async function startPackage(btn) {
     function finishReady(st) {
       const url = (desc.endpoint || 'https://packager.chatgpt.us.kg') + st.download_url + '?token=' + encodeURIComponent(packagerToken);
       const fname = st.filename || (desc.name + '-' + desc.tag + '_' + arch + '.tar.gz');
-      const size = st.size ? '（' + (st.size / 1048576).toFixed(1) + ' MB）' : '';
+      const size = st.size ? '（' + fmtSize(st.size) + '）' : '';
       resultEl.innerHTML = `<a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载 ${escapeHtml(fname)}</a>${escapeHtml(size)}`;
       setStatus('已就绪，用时 ' + fmtElapsed(Date.now() - t0));
+      setBar(null);
       btn.textContent = '已就绪';
     }
   } catch (e) {
     setStatus(e.message || '下单失败', true);
+    setBar(null);
     btn.disabled = false;
     btn.textContent = '打包下载';
   }
 }
 
-function offlineLinksHtml(urls) {
+
+function offlineLinksHtml(urls, img) {
   const rows = [];
   const cnb = urls.cnb || {};
+  const imgSize = (img && img.size) || {};
   if (cnb.ondemand) {
-    // 按需打包：每架构一个打包按钮，ready 后才出下载链接
-    const desc = JSON.stringify({ endpoint: cnb.endpoint || 'https://packager.chatgpt.us.kg', name: cnb.name, tag: cnb.tag });
+    // 按需打包：每架构一个打包按钮，ready 后才出下载链接；按钮旁标压缩包大小
+    const desc = JSON.stringify({ endpoint: cnb.endpoint || 'https://packager.chatgpt.us.kg', name: cnb.name, tag: cnb.tag, size: imgSize });
     for (const arch of (cnb.arches || ['amd64'])) {
-      rows.push(`<div class="offline-row"><span class="lbl">CNB · ${escapeHtml(arch)}</span><button data-pack data-arch="${escapeHtml(arch)}" data-desc='${escapeHtml(desc)}'>打包下载</button><span class="pack-status"></span><div class="pack-result"></div></div>`);
+      const sz = imgSize[arch] != null ? ' · ' + fmtSize(imgSize[arch]) : '';
+      rows.push(`<div class="offline-row"><span class="lbl">CNB · ${escapeHtml(arch)}${escapeHtml(sz)}</span><button data-pack data-arch="${escapeHtml(arch)}" data-desc='${escapeHtml(desc)}'>打包下载</button><span class="pack-status"></span><div class="pack-bar"><i></i></div><div class="pack-result"></div></div>`);
     }
-    rows.push(`<div class="offline-note">离线包按需打包：点「打包下载」后请稍等，大镜像可能要十几分钟；链接生成后请尽快保存——<b>下完一次文件就删了，请保存好；再下要重打</b>。用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`);
+    rows.push(`<div class="offline-note">离线包按需打包：按钮旁标了压缩包大小；小镜像几秒就好，大镜像（如 857MB）要几分钟，打包时会显示阶段和进度；链接生成后请尽快保存——<b>下完一次文件就删了，请保存好；再下要重打</b>。用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`);
   } else {
     // 旧静态链接形状（兼容）
     for (const [arch, url] of Object.entries(cnb)) {
@@ -439,7 +525,7 @@ async function tryDecrypt() {
   try {
     const urls = await decryptOffline(img.offline, pwInput.value);
     packagerPassword = pwInput.value; // 只放内存，供 /auth 用，不持久化
-    const html = offlineLinksHtml(urls);
+    const html = offlineLinksHtml(urls, img);
     const cardBox = document.getElementById('offline-' + pwTargetIdx);
     if (cardBox) { cardBox.innerHTML = html; cardBox.style.display = 'block'; }
     const detailBoxEl = document.getElementById('detail-offline-' + pwTargetIdx);

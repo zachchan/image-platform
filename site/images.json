@@ -6,6 +6,10 @@
       "source": "ghcr.io/agentes-chat/agentes:latest",
       "digest": "sha256:2377d89a0d39b8729deb00d078424be2f0471f3812709928d3b1bc391bc56090",
       "updated_at": "2026-11-29T04:14:43Z",
+      "size": {
+        "amd64": 863209086,
+        "arm64": 857402328
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/agentes:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/agentes:latest",
@@ -23,6 +27,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/ai-panel:20261117-sharp-arm64",
       "digest": "sha256:aab821ada4f6aa184a8c58ef06aa3619120981e443e20ef271e13c030f71aac1",
       "updated_at": "2026-11-29T02:38:05Z",
+      "size": {
+        "amd64": null,
+        "arm64": 2577147475
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ai-panel:20261117-sharp-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/ai-panel:20261117-sharp-arm64",
@@ -40,6 +48,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/ai-panel-desk:20261117-sharp-arm64",
       "digest": "sha256:b1f58cd1121447e20e33080be91568df7281e333161c748d907661747dc3a5ab",
       "updated_at": "2026-11-29T02:53:36Z",
+      "size": {
+        "amd64": null,
+        "arm64": 532122966
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ai-panel-desk:20261117-sharp-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/ai-panel-desk:20261117-sharp-arm64",
@@ -57,6 +69,10 @@
       "source": "alpine:3.19",
       "digest": "sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1",
       "updated_at": "2026-11-28T07:49:20Z",
+      "size": {
+        "amd64": 3419815,
+        "arm64": 3359301
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/alpine:3.19",
         "ghcr": "ghcr.io/zachchan/image-platform/alpine:3.19",
@@ -74,6 +90,10 @@
       "source": "busybox:latest",
       "digest": "sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4",
       "updated_at": "2026-11-28T07:22:46Z",
+      "size": {
+        "amd64": 2226163,
+        "arm64": 1915390
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/busybox:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/busybox:latest",
@@ -91,6 +111,10 @@
       "source": "caddy:alpine",
       "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
       "updated_at": "2026-11-29T01:52:03Z",
+      "size": {
+        "amd64": 24793574,
+        "arm64": 23506604
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/caddy:alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/caddy:alpine",
@@ -108,6 +132,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-amd64-local",
       "digest": "sha256:15b48b32dbd1c6390f589fb5b74fe7c4bf8b03549039932e6dc35d3a9b307fee",
       "updated_at": "2026-11-29T03:33:40Z",
+      "size": {
+        "amd64": 123548672,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-amd64-local",
         "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:1.3.1-amd64-local",
@@ -125,6 +153,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-arm64-local",
       "digest": "sha256:a570e03733930156153811002e616933a4a52980375136769014e2b67dde5efe",
       "updated_at": "2026-11-29T03:32:33Z",
+      "size": {
+        "amd64": null,
+        "arm64": 148731392
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-arm64-local",
         "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:1.3.1-arm64-local",
@@ -142,6 +174,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:latest",
       "digest": "sha256:cd5d1dab4a130a4e7780f3e8c50e630de5d9b6df36cfd308a77900ab046ed9c1",
       "updated_at": "2026-11-28T15:21:54Z",
+      "size": {
+        "amd64": 123541504,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:latest",
@@ -159,6 +195,10 @@
       "source": "ghcr.io/huilang-me/cfsm-agent:latest",
       "digest": "sha256:199012de4d9ad64a2a68c490ee865c57490a33326d28c64d8e63d398bc3ed68f",
       "updated_at": "2026-11-28T10:50:26Z",
+      "size": {
+        "amd64": 7324476,
+        "arm64": 7350880
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cfsm-agent:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/cfsm-agent:latest",
@@ -176,6 +216,10 @@
       "source": "lscr.io/linuxserver/chrome:latest",
       "digest": "sha256:fc06f307368ccf49618b6e423c3752252031493cfa2a8f5de5af8401c2f0c344",
       "updated_at": "2026-11-29T02:06:34Z",
+      "size": {
+        "amd64": 1193845454,
+        "arm64": 1157256433
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/chrome:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/chrome:latest",
@@ -193,6 +237,10 @@
       "source": "lscr.io/linuxserver/chromium:latest",
       "digest": "sha256:03e51eb010a4c3ff93ae0440c5b5d22ff5ae0a3c2898e292cf4d0bcd1ef9088e",
       "updated_at": "2026-11-28T11:24:21Z",
+      "size": {
+        "amd64": 1103263184,
+        "arm64": 1063635261
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/chromium:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/chromium:latest",
@@ -210,6 +258,10 @@
       "source": "cloudflare/cloudflared:2026.11.2",
       "digest": "sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6",
       "updated_at": "2026-11-28T12:43:40Z",
+      "size": {
+        "amd64": 29729434,
+        "arm64": 28527115
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/cloudflared:2026.11.2",
         "ghcr": "ghcr.io/zachchan/image-platform/cloudflared:2026.11.2",
@@ -227,6 +279,10 @@
       "source": "debian:12",
       "digest": "sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75",
       "updated_at": "2026-11-28T07:17:10Z",
+      "size": {
+        "amd64": 48526379,
+        "arm64": 48412261
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/debian:12",
         "ghcr": "ghcr.io/zachchan/image-platform/debian:12",
@@ -244,6 +300,10 @@
       "source": "langgenius/dify-agent-backend:1.20.0",
       "digest": "sha256:16bb6ccb40e647436064b1e16d030b668efacdb4c972ed46da6ffa15c2f8318b",
       "updated_at": "2026-11-29T02:48:01Z",
+      "size": {
+        "amd64": 303645704,
+        "arm64": 287378907
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-agent-backend:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-agent-backend:1.20.0",
@@ -261,6 +321,10 @@
       "source": "langgenius/dify-agent-local-sandbox:1.20.0",
       "digest": "sha256:06647550dd4c53b18ad73e6e831391e841fae9c8f23e28a48c74e254b8e797a1",
       "updated_at": "2026-11-29T02:56:23Z",
+      "size": {
+        "amd64": 194994151,
+        "arm64": 191509455
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-agent-local-sandbox:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-agent-local-sandbox:1.20.0",
@@ -278,6 +342,10 @@
       "source": "langgenius/dify-api:1.20.0",
       "digest": "sha256:9acb839cd797532ee2fd7a357c9bca0c15710ace99ceca3702ea990239d5c8b7",
       "updated_at": "2026-11-29T02:27:03Z",
+      "size": {
+        "amd64": 896848783,
+        "arm64": 874058621
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-api:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-api:1.20.0",
@@ -295,6 +363,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/dify-plugin-daemon:0.6.15-local",
       "digest": "sha256:fac7633fc087d1fc11fd2c788605e9104bea04f817f8200357801c37e81e18cf",
       "updated_at": "2026-11-29T03:44:25Z",
+      "size": {
+        "amd64": 670829985,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-plugin-daemon:0.6.15-local",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-plugin-daemon:0.6.15-local",
@@ -312,6 +384,10 @@
       "source": "langgenius/dify-sandbox:0.2.15",
       "digest": "sha256:750e1111426ef31a9217b81c98cccfb750f17b182af3221102e420afa9f0928e",
       "updated_at": "2026-11-29T03:01:55Z",
+      "size": {
+        "amd64": 218747803,
+        "arm64": 217491288
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-sandbox:0.2.15",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-sandbox:0.2.15",
@@ -329,6 +405,10 @@
       "source": "langgenius/dify-web:1.20.0",
       "digest": "sha256:70bfcf68a607a38d65fdc3b84a00386bd76413ffb293e2ab1fe5e6768f6b3efc",
       "updated_at": "2026-11-29T02:41:55Z",
+      "size": {
+        "amd64": 134153691,
+        "arm64": 134200042
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/dify-web:1.20.0",
         "ghcr": "ghcr.io/zachchan/image-platform/dify-web:1.20.0",
@@ -346,6 +426,10 @@
       "source": "ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin:latest",
       "digest": "sha256:a037298beae2d4f7622f08fe62bef51830a83f3b621291ba38852f7d7dec93ec",
       "updated_at": "2026-11-29T03:51:53Z",
+      "size": {
+        "amd64": 3236223488,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/docker-wechat-sogou-pinyin:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/docker-wechat-sogou-pinyin:latest",
@@ -363,6 +447,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
       "digest": "sha256:a3edc946039028aa043a009d699130f59ce37c6a000f07a23fb79751a56613b3",
       "updated_at": "2026-11-29T03:29:17Z",
+      "size": {
+        "amd64": null,
+        "arm64": 337317376
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/exam-app:latest",
@@ -380,6 +468,10 @@
       "source": "gtstef/filebrowser:2.0.2-stable",
       "digest": "sha256:de2b4c4d18485ea202ab2cdada5bd25d8f0b8ed071712c8216a67194c31285ae",
       "updated_at": "2026-11-28T14:18:51Z",
+      "size": {
+        "amd64": 63135022,
+        "arm64": 61263471
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/filebrowser:2.0.2-stable",
         "ghcr": "ghcr.io/zachchan/image-platform/filebrowser:2.0.2-stable",
@@ -397,6 +489,10 @@
       "source": "vaalacat/frp-panel:latest",
       "digest": "sha256:03ca7ae8ebc0ba1b8600476c208f49ba9e9f1ec4a7b0da0ec71873ff811a6d8e",
       "updated_at": "2026-11-28T14:52:29Z",
+      "size": {
+        "amd64": 24798302,
+        "arm64": 23354267
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/frp-panel:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/frp-panel:latest",
@@ -414,6 +510,10 @@
       "source": "built-from:docker/frpc/Dockerfile",
       "digest": "sha256:2ae2f93b2424508b1491dd95ba226efcbdaaab71e03b58a066c4ed9bf7fab08b",
       "updated_at": "2026-11-28T03:36:23Z",
+      "size": {
+        "amd64": 10186281,
+        "arm64": 9434434
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/frpc:0.69.1",
         "ghcr": "ghcr.io/zachchan/image-platform/frpc:0.69.1",
@@ -431,6 +531,10 @@
       "source": "gitea/gitea:28.3.0",
       "digest": "sha256:8967bf9deaf3c5c4adae13519436dc1b20c646ac83fe37ae810c933a1045227d",
       "updated_at": "2026-11-28T13:39:21Z",
+      "size": {
+        "amd64": 72112517,
+        "arm64": 69331699
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/gitea:28.3.0",
         "ghcr": "ghcr.io/zachchan/image-platform/gitea:28.3.0",
@@ -448,6 +552,10 @@
       "source": "gitlab/gitlab-ce:latest",
       "digest": "sha256:926ff73d53698c1e3724e65a8be5cc980bd18104f87db6d8d461c6f7a84d7bba",
       "updated_at": "2026-11-28T15:31:45Z",
+      "size": {
+        "amd64": 1395882423,
+        "arm64": 1340640472
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/gitlab-ce:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/gitlab-ce:latest",
@@ -465,6 +573,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2",
       "digest": "sha256:34edff43f1bd7fe938e4a004e619f4020013d924dac7c1db7419f044aa3e1b33",
       "updated_at": "2026-11-29T03:15:38Z",
+      "size": {
+        "amd64": null,
+        "arm64": 26089984
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2",
         "ghcr": "ghcr.io/zachchan/image-platform/homeline-gw:v2",
@@ -482,6 +594,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2-amd64",
       "digest": "sha256:f0e97b8243cffcbd00cba6e483352a04da99c22fcae7aca6ed60de2dfeb2cf5f",
       "updated_at": "2026-11-29T03:17:43Z",
+      "size": {
+        "amd64": 17939968,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2-amd64",
         "ghcr": "ghcr.io/zachchan/image-platform/homeline-gw:v2-amd64",
@@ -499,6 +615,10 @@
       "source": "ghcr.io/immich-app/immich-machine-learning:v3.4.1",
       "digest": "sha256:8adebf414256f6e4f837bfbb66fa94f14f4da7260e3a1d65cbba49e4e35d8764",
       "updated_at": "2026-11-28T14:00:05Z",
+      "size": {
+        "amd64": 265356296,
+        "arm64": 238249208
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/immich-machine-learning:v3.4.1",
         "ghcr": "ghcr.io/zachchan/image-platform/immich-machine-learning:v3.4.1",
@@ -516,6 +636,10 @@
       "source": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0",
       "digest": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
       "updated_at": "2026-11-28T14:09:59Z",
+      "size": {
+        "amd64": 205280433,
+        "arm64": 198497880
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/immich-postgres:14-vectorchord0.4.3-pgvectors0.2.0",
         "ghcr": "ghcr.io/zachchan/image-platform/immich-postgres:14-vectorchord0.4.3-pgvectors0.2.0",
@@ -533,6 +657,10 @@
       "source": "ghcr.io/immich-app/immich-server:v3.4.1",
       "digest": "sha256:7c489add298fc2f92cda4c777de6462aa206877e04087b815f62c7664af0b53b",
       "updated_at": "2026-11-28T13:50:19Z",
+      "size": {
+        "amd64": 631127361,
+        "arm64": 380881123
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/immich-server:v3.4.1",
         "ghcr": "ghcr.io/zachchan/image-platform/immich-server:v3.4.1",
@@ -550,6 +678,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/intranet-monitor:1.0",
       "digest": "sha256:a2ef89348a6e955430d5a6b4a87a58517ae5e922c21fa39bce9037ea11ee879f",
       "updated_at": "2026-11-29T02:26:04Z",
+      "size": {
+        "amd64": null,
+        "arm64": 148764672
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/intranet-monitor:1.0",
         "ghcr": "ghcr.io/zachchan/image-platform/intranet-monitor:1.0",
@@ -567,6 +699,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/mattermost-team:12.1.0-arm64",
       "digest": "sha256:ab2836076be3e546442e2316e7af9fadd4f4e23f0d6f06e79aa8ad518525da9d",
       "updated_at": "2026-11-29T03:25:13Z",
+      "size": {
+        "amd64": null,
+        "arm64": 848918016
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mattermost-team:12.1.0-arm64",
         "ghcr": "ghcr.io/zachchan/image-platform/mattermost-team:12.1.0-arm64",
@@ -584,6 +720,10 @@
       "source": "metacubex/mihomo:v1.19.33",
       "digest": "sha256:9211361a3ed85305383288d38c05e85862d6d5a590c10007c37fc059cca82e9c",
       "updated_at": "2026-11-28T06:33:28Z",
+      "size": {
+        "amd64": 37129360,
+        "arm64": 35717337
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.33",
         "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.33",
@@ -601,6 +741,10 @@
       "source": "metacubex/mihomo:v1.19.34",
       "digest": "sha256:4c2495d705f152897a58eac410350f243835fd01ce2fe44949a571faa824d532",
       "updated_at": "2026-11-28T10:45:30Z",
+      "size": {
+        "amd64": 36996037,
+        "arm64": 35570209
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mihomo:v1.19.34",
         "ghcr": "ghcr.io/zachchan/image-platform/mihomo:v1.19.34",
@@ -618,6 +762,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
       "digest": "sha256:9ee2384a9e7ec9f238d58d357b344700f63c26f25f178aa754ff2671484c1105",
       "updated_at": "2026-11-28T15:19:56Z",
+      "size": {
+        "amd64": 151765504,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
         "ghcr": "ghcr.io/zachchan/image-platform/minio:RELEASE.2024-01-01T16-36-33Z",
@@ -635,6 +783,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
       "digest": "sha256:513315765cd362528ea6253c67e7f601ffba804e598f251a382860e3921c2113",
       "updated_at": "2026-11-29T03:37:32Z",
+      "size": {
+        "amd64": null,
+        "arm64": 104919040
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
         "ghcr": "ghcr.io/zachchan/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
@@ -652,6 +804,10 @@
       "source": "mysql:8.0",
       "digest": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
       "updated_at": "2026-11-29T01:32:33Z",
+      "size": {
+        "amd64": 233581538,
+        "arm64": 229139579
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/mysql:8.0",
         "ghcr": "ghcr.io/zachchan/image-platform/mysql:8.0",
@@ -669,6 +825,10 @@
       "source": "nginx:alpine",
       "digest": "sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
       "updated_at": "2026-11-29T01:04:32Z",
+      "size": {
+        "amd64": 28812551,
+        "arm64": 29044123
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/nginx:alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/nginx:alpine",
@@ -686,6 +846,10 @@
       "source": "nginx:latest",
       "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3",
       "updated_at": "2026-11-29T01:10:42Z",
+      "size": {
+        "amd64": 63900654,
+        "arm64": 62212848
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/nginx:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/nginx:latest",
@@ -703,6 +867,10 @@
       "source": "nocodb/nocodb:0.262.5",
       "digest": "sha256:3478bce1f128d46eb9d4a838cf2ce320693750a785aad6efa8de3235ab3733c5",
       "updated_at": "2026-11-28T14:59:55Z",
+      "size": {
+        "amd64": 171290399,
+        "arm64": 169451228
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/nocodb:0.262.5",
         "ghcr": "ghcr.io/zachchan/image-platform/nocodb:0.262.5",
@@ -720,6 +888,10 @@
       "source": "node:20-alpine",
       "digest": "sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293",
       "updated_at": "2026-11-28T07:31:38Z",
+      "size": {
+        "amd64": 48356157,
+        "arm64": 49015698
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/node:20-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/node:20-alpine",
@@ -737,6 +909,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/npu-load-gen:2.4.0",
       "digest": "sha256:b2cd801801fdc429c929aa846c475ec0dd5553df44663483203fb697deb49b2a",
       "updated_at": "2026-11-29T03:13:07Z",
+      "size": {
+        "amd64": null,
+        "arm64": 204008960
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/npu-load-gen:2.4.0",
         "ghcr": "ghcr.io/zachchan/image-platform/npu-load-gen:2.4.0",
@@ -754,6 +930,10 @@
       "source": "openlistteam/openlist:v4.2.10",
       "digest": "sha256:a880429b496ffe240fdff93c6035557c6fbb8e33a6c69c1d48b60ae48c234b0d",
       "updated_at": "2026-11-29T03:59:41Z",
+      "size": {
+        "amd64": 190386176,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.10",
         "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.10",
@@ -771,6 +951,10 @@
       "source": "openlistteam/openlist:v4.2.3",
       "digest": "sha256:b1df5cd378dbd0b04f8978afb1e78f2fd19749e9c7a8eedb4d780e9ea6659f8e",
       "updated_at": "2026-11-28T06:44:30Z",
+      "size": {
+        "amd64": 52179332,
+        "arm64": 49979831
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.3",
         "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.3",
@@ -788,6 +972,10 @@
       "source": "outlinewiki/outline:1.12.0",
       "digest": "sha256:25d6a2ced2f1f0cf03c09abd776d87ba31941ed96d3a99992aa84b3bd0afc074",
       "updated_at": "2026-11-28T13:03:45Z",
+      "size": {
+        "amd64": 261069520,
+        "arm64": 256906334
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/outline:1.12.0",
         "ghcr": "ghcr.io/zachchan/image-platform/outline:1.12.0",
@@ -805,6 +993,10 @@
       "source": "pgvector/pgvector:0.8.7-pg18",
       "digest": "sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11",
       "updated_at": "2026-11-29T02:12:14Z",
+      "size": {
+        "amd64": 161632476,
+        "arm64": 159386613
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/pgvector:0.8.7-pg18",
         "ghcr": "ghcr.io/zachchan/image-platform/pgvector:0.8.7-pg18",
@@ -822,6 +1014,10 @@
       "source": "pgvector/pgvector:pg16",
       "digest": "sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
       "updated_at": "2026-11-29T02:27:07Z",
+      "size": {
+        "amd64": 162447151,
+        "arm64": 160274943
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/pgvector:pg16",
         "ghcr": "ghcr.io/zachchan/image-platform/pgvector:pg16",
@@ -839,6 +1035,10 @@
       "source": "portainer/portainer-ce:2.45.3",
       "digest": "sha256:3609c307943bca8e5c492f69ddd6965df177208b50678a4cff28391c8dd4e96e",
       "updated_at": "2026-11-28T15:08:11Z",
+      "size": {
+        "amd64": 44868306,
+        "arm64": 41356747
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/portainer-ce:2.45.3",
         "ghcr": "ghcr.io/zachchan/image-platform/portainer-ce:2.45.3",
@@ -856,6 +1056,10 @@
       "source": "postgres:13-alpine",
       "digest": "sha256:fb9065b6e3e213bdc07edd372a5b2a26245840b7fb65d1fd8b6700106d51805c",
       "updated_at": "2026-11-28T14:41:08Z",
+      "size": {
+        "amd64": 106749001,
+        "arm64": 102725086
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:13-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/postgres:13-alpine",
@@ -873,6 +1077,10 @@
       "source": "postgres:15-alpine",
       "digest": "sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875",
       "updated_at": "2026-11-29T01:26:49Z",
+      "size": {
+        "amd64": 115406501,
+        "arm64": 113246284
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:15-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/postgres:15-alpine",
@@ -890,6 +1098,10 @@
       "source": "postgres:16",
       "digest": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
       "updated_at": "2026-11-29T01:19:06Z",
+      "size": {
+        "amd64": 166184970,
+        "arm64": 164713420
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:16",
         "ghcr": "ghcr.io/zachchan/image-platform/postgres:16",
@@ -907,6 +1119,10 @@
       "source": "postgres:16-alpine",
       "digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
       "updated_at": "2026-11-28T13:28:02Z",
+      "size": {
+        "amd64": 116236546,
+        "arm64": 114061841
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/postgres:16-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/postgres:16-alpine",
@@ -924,6 +1140,10 @@
       "source": "python:3.12-alpine",
       "digest": "sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89",
       "updated_at": "2026-11-28T07:43:55Z",
+      "size": {
+        "amd64": 18045287,
+        "arm64": 18527232
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/python:3.12-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/python:3.12-alpine",
@@ -941,6 +1161,10 @@
       "source": "whyour/qinglong:2.21.0",
       "digest": "sha256:e72f77d855a86cfabf774de76b030731c38540b251a0c888038810fbcf256c48",
       "updated_at": "2026-11-28T07:01:38Z",
+      "size": {
+        "amd64": 136228057,
+        "arm64": 136153808
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.21.0",
         "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.21.0",
@@ -958,6 +1182,10 @@
       "source": "whyour/qinglong:2.24.0",
       "digest": "sha256:2431b8b92d5822423d7d598110294691ae2a32d7fbde5c5d5a963db8b4f47cc3",
       "updated_at": "2026-11-28T12:52:51Z",
+      "size": {
+        "amd64": 164853075,
+        "arm64": 136378942
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/qinglong:2.24.0",
         "ghcr": "ghcr.io/zachchan/image-platform/qinglong:2.24.0",
@@ -975,6 +1203,10 @@
       "source": "redis:6.2-alpine",
       "digest": "sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881",
       "updated_at": "2026-11-28T14:26:31Z",
+      "size": {
+        "amd64": 11597115,
+        "arm64": 11991378
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/redis:6.2-alpine",
         "ghcr": "ghcr.io/zachchan/image-platform/redis:6.2-alpine",
@@ -992,6 +1224,10 @@
       "source": "redis:8.10.3",
       "digest": "sha256:91cc9227bca4d2f717b1ad33d2ebba8127c16b0c2ca731dd9e6010d7629227a5",
       "updated_at": "2026-11-28T13:13:39Z",
+      "size": {
+        "amd64": 55585536,
+        "arm64": 55378105
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/redis:8.10.3",
         "ghcr": "ghcr.io/zachchan/image-platform/redis:8.10.3",
@@ -1009,6 +1245,10 @@
       "source": "ubuntu/squid:latest",
       "digest": "sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029",
       "updated_at": "2026-11-29T02:27:05Z",
+      "size": {
+        "amd64": 70246550,
+        "arm64": 69151491
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/squid:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/squid:latest",
@@ -1026,6 +1266,10 @@
       "source": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.8",
       "digest": "sha256:8de25e75ce39617f17f2f6c77d60a4f75b65e779ed5005420eb1400072a15c1c",
       "updated_at": "2026-11-29T03:05:26Z",
+      "size": {
+        "amd64": 239124354,
+        "arm64": null
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/text-embeddings-inference:cpu-1.8",
         "ghcr": "ghcr.io/zachchan/image-platform/text-embeddings-inference:cpu-1.8",
@@ -1043,6 +1287,10 @@
       "source": "ubuntu:24.04",
       "digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b",
       "updated_at": "2026-11-28T07:07:02Z",
+      "size": {
+        "amd64": 29793297,
+        "arm64": 28965318
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/ubuntu:24.04",
         "ghcr": "ghcr.io/zachchan/image-platform/ubuntu:24.04",
@@ -1060,6 +1308,10 @@
       "source": "ghcr.io/niyouqianma/workbuddy2api-hub:latest",
       "digest": "sha256:07f4e2c6ead4320c94d8d7066c12413fe3125b6c7bddbc96c7c0c886797e0879",
       "updated_at": "2026-11-29T04:14:41Z",
+      "size": {
+        "amd64": 29325251,
+        "arm64": 29610783
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/workbuddy2api-hub:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/workbuddy2api-hub:latest",
@@ -1077,6 +1329,10 @@
       "source": "docker.cnb.cool/bin_404/image-platform/worktools:latest",
       "digest": "sha256:5d63420aab38aef50f064e379ac7813b78a056cd6ee7869467459e276842aa59",
       "updated_at": "2026-11-29T04:07:00Z",
+      "size": {
+        "amd64": null,
+        "arm64": 1390488467
+      },
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/worktools:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/worktools:latest",
