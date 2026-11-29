@@ -493,6 +493,18 @@
       }
     },
     {
+      "name": "minioLocal",
+      "tag": "RELEASE.2024-01-01T16-36-33Z",
+      "source": "docker.cnb.cool/bin_404/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
+      "digest": "sha256:513315765cd362528ea6253c67e7f601ffba804e598f251a382860e3921c2113",
+      "updated_at": "2026-11-29T03:37:32Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
+        "ghcr": "ghcr.io/zachchan/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z",
+        "gitlab": "146.235.207.70:55592/root/image-platform/minio-local:RELEASE.2024-01-01T16-36-33Z"
+      }
+    },
+    {
       "name": "mysql",
       "tag": "8.0",
       "source": "mysql:8.0",
@@ -834,5 +846,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:33:40Z"
+  "updated_at": "2026-11-29T03:37:32Z"
 }
