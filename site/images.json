@@ -165,6 +165,17 @@
       }
     },
     {
+      "name": "difyWeb",
+      "tag": "1.20.0",
+      "source": "langgenius/dify-web:1.20.0",
+      "digest": "sha256:70bfcf68a607a38d65fdc3b84a00386bd76413ffb293e2ab1fe5e6768f6b3efc",
+      "updated_at": "2026-11-29T02:41:55Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/dify-web:1.20.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/dify-web:1.20.0"
+      }
+    },
+    {
       "name": "filebrowser",
       "tag": "2.0.2-stable",
       "source": "gtstef/filebrowser:2.0.2-stable",
@@ -681,5 +692,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T02:38:05Z"
+  "updated_at": "2026-11-29T02:41:55Z"
 }
