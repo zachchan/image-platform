@@ -70,6 +70,18 @@
     },
     {
       "name": "cfProber",
+      "tag": "1.3.1-arm64-local",
+      "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-arm64-local",
+      "digest": "sha256:a570e03733930156153811002e616933a4a52980375136769014e2b67dde5efe",
+      "updated_at": "2026-11-29T03:32:33Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/cf-prober:1.3.1-arm64-local",
+        "ghcr": "ghcr.io/zachchan/image-platform/cf-prober:1.3.1-arm64-local",
+        "gitlab": "146.235.207.70:55592/root/image-platform/cf-prober:1.3.1-arm64-local"
+      }
+    },
+    {
+      "name": "cfProber",
       "tag": "latest",
       "source": "docker.cnb.cool/bin_404/image-platform/cf-prober:latest",
       "digest": "sha256:cd5d1dab4a130a4e7780f3e8c50e630de5d9b6df36cfd308a77900ab046ed9c1",
@@ -810,5 +822,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:29:17Z"
+  "updated_at": "2026-11-29T03:32:33Z"
 }
