@@ -293,8 +293,8 @@
     ]
   },
   "dockerWechatSogouPinyin": {
-    "arch": "amd64 / arm64",
-    "notes": "实际在跑的是 ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin，不是 nickrunning 的同名镜像。镜像约 5.1GB；首次使用需自己扫码登录微信。浮动 latest tag。",
+    "arch": "amd64",
+    "notes": "实际在跑的是 ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin，不是 nickrunning 的同名镜像。镜像约 5.1GB；首次使用需自己扫码登录微信。浮动 latest tag。仅 amd64 单架构。",
     "purpose": "容器里跑微信桌面版（带搜狗拼音输入法），Web（5800 端口）或 VNC（5900 端口）访问。",
     "usage": [
       {
@@ -607,6 +607,21 @@
   "openlist": {
     "arch": "amd64 / arm64",
     "notes": "首次启动后拿 admin 密码登录 5244。微信虚拟机本地 OpenList 用的就是这版。",
+    "purpose": "文件列表程序，把网盘/本地目录聚合成一个可浏览下载的站。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name openlist --restart unless-stopped -p 5244:5244 -v ./data:/opt/openlist/data {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "openlist@v4.2.10": {
+    "arch": "amd64",
+    "notes": "v4.2.10 为微信虚拟机本地导出，仅 amd64 单架构；v4.2.3 为 amd64 / arm64 双架构。首次启动后拿 admin 密码登录 5244。",
     "purpose": "文件列表程序，把网盘/本地目录聚合成一个可浏览下载的站。",
     "usage": [
       {
