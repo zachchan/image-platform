@@ -8,13 +8,16 @@ cnb/ghcr too) using update-manifest.py's full reverse REGISTRY_NAME map.
 Only touches entries that already have that pull key; never touches offline/digest.
 """
 import json
+import os
 import re
 import sys
 
-sys.path.insert(0, "scripts")
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _SCRIPT_DIR)
 import importlib.util
 
-spec = importlib.util.spec_from_file_location("upd", "scripts/update-manifest.py")
+spec = importlib.util.spec_from_file_location(
+    "upd", os.path.join(_SCRIPT_DIR, "update-manifest.py"))
 upd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(upd)
 REGISTRY_NAME = upd.REGISTRY_NAME  # camelCase -> hyphenated registry name

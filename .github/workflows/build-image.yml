@@ -16,9 +16,13 @@ on:
         required: true
         default: "docker/frpc/Dockerfile"
 
+# 并发组按镜像分（2026-11-29 batch 33 教训，见 sync-image.yml 注释）：
+# 与 sync-image.yml 的组名必须不同（GitHub 要求跨 workflow 唯一），
+# 否则两个 workflow 的 run 会互相取消。
 concurrency:
-  group: manifest-write
+  group: build-${{ inputs.name }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
@@ -141,14 +145,31 @@ jobs:
           python3 scripts/update-manifest.py --name "${{ inputs.name }}" --tag "${{ inputs.tag }}" --source "built-from:${{ inputs.dockerfile }}" --ok "$OK"
 
       - name: Commit manifest
+        # 2026-11-29 batch 33 教训：旧循环 rebase 冲突三次失败后仍以 `sleep 5`
+        # （退出码 0）收尾，run 照样 success，提交静默丢失。现在：rebase 失败
+        # 先 `git rebase --abort` 再重试；三次都推不上去就 exit 1，明确失败。
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/images.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: build ${{ inputs.name }}:${{ inputs.tag }}"
+          pushed=0
           for i in 1 2 3; do
-            git pull --rebase && git push && break
+            if git pull --rebase; then
+              if git push; then
+                pushed=1
+                break
+              fi
+              echo "push attempt $i: push failed after clean rebase"
+            else
+              git rebase --abort || true
+              echo "push attempt $i: rebase conflict, aborted"
+            fi
             echo "push attempt $i failed, retrying..."
             sleep 5
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::manifest commit could not be pushed after 3 attempts"
+            exit 1
+          fi

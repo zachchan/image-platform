@@ -12,9 +12,19 @@ on:
         required: true
         default: "frpc"
 
+# 并发组按镜像分（2026-11-29 batch 33 教训）：
+# 旧的共用组 manifest-write 只留一个 pending 位：两个驱动同时派不同镜像的
+# run 时，后到的会把先排队的取消掉（local-sandbox run 46217409378 派后 31 秒
+# 即被取消）。按 inputs.name 分组后，不同镜像永不互取消；同镜像靠
+# cancel-in-progress: false 串行。queue: max 让同镜像的第二个派发排队
+# （FIFO，上限 100）而不是顶掉 pending 的那一个。group 名跨 workflow
+# 必须唯一（GitHub 文档要求），所以 sync/build 各用自己的前缀。
+# 注意：不同镜像的 run 仍可能同时写清单，并发冲突由 Commit manifest
+# 步骤的 rebase 重试 + 失败 exit 1 兜底（见下）。
 concurrency:
-  group: manifest-write
+  group: sync-${{ inputs.name }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   sync:
@@ -80,6 +90,11 @@ jobs:
           python3 scripts/update-manifest.py --name "$NAME" --tag "$TAG" --source "${{ inputs.source }}" --ok "$OK"
 
       - name: Commit manifest
+        # 2026-11-29 batch 33 教训（squid 的 run 显示 success 但清单里没它）：
+        # 旧循环 `git pull --rebase && git push && break` 在 rebase 冲突时三次
+        # 都失败，却以 `sleep 5`（退出码 0）收尾，步骤照样 success，提交静默丢失。
+        # 现在：rebase 失败先 `git rebase --abort` 再重试；三次都推不上去就
+        # exit 1，让 job 明确失败，绝不报假成功。
         run: |
           SRC="${{ inputs.source }}"
           TAG="${SRC##*:}"
@@ -88,8 +103,22 @@ jobs:
           git add site/images.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: sync ${{ inputs.name }}:${TAG}"
+          pushed=0
           for i in 1 2 3; do
-            git pull --rebase && git push && break
+            if git pull --rebase; then
+              if git push; then
+                pushed=1
+                break
+              fi
+              echo "push attempt $i: push failed after clean rebase"
+            else
+              git rebase --abort || true
+              echo "push attempt $i: rebase conflict, aborted"
+            fi
             echo "push attempt $i failed, retrying..."
             sleep 5
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::manifest commit could not be pushed after 3 attempts"
+            exit 1
+          fi
