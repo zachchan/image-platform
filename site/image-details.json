@@ -1363,5 +1363,75 @@
       "NAS"
     ],
     "description": "Redis 内存数据库（8.10.3 版），做缓存、消息队列与会话存储。NAS 上多个服务共用 Redis（NocoDB、Immich 等）；默认无密码，公网暴露前要设密码。"
+  },
+  "derper": {
+    "arch": "amd64 / arm64",
+    "notes": "Docker Hub 上游 fredliang/derper，浮动 latest tag，已按迪拜本地 digest pin。Tailscale DERP 中继服务，Let's Encrypt 证书。registry 清单里另有 2 个 unknown attestation 条目，不是真实架构。",
+    "purpose": "Tailscale DERP 中继服务器（供 Tailscale 组网中继与 STUN）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name derper --restart unless-stopped --network host -e DERP_DOMAIN=example.com -e DERP_ADDR=:3443 -e DERP_CERT_MODE=letsencrypt -e DERP_CERT_DIR=/app/certs {ref}",
+        "label": "docker run（host 网络，域名与端口按实测改）"
+      }
+    ],
+    "service_address": "ssh.db.c-s.dns-dynamic.net:3443",
+    "service_note": "迪拜机器实测：容器 stupefied_bose Up 3 个月，host 网络，derper 进程监听 3443；DERP_DOMAIN=ssh.db.c-s.dns-dynamic.net，certmode letsencrypt，STUN 3478。",
+    "category": "网关/代理",
+    "machines": [
+      "迪拜VPS"
+    ],
+    "description": "Tailscale DERP 中继服务（fredliang/derper），迪拜 VPS 在跑，为 Tailscale 组网提供中继与 STUN。"
+  },
+  "rustdeskServer": {
+    "arch": "amd64 / arm64 / arm v7",
+    "notes": "Docker Hub 上游 rustdesk/rustdesk-server，浮动 latest tag，已按香港本地 digest pin。hbbs 与 hbbr 共用同一镜像（启动命令不同）。registry 清单里有 amd64/arm64/arm v7 三个架构；离线包只做 amd64。",
+    "purpose": "RustDesk 自建服务器（hbbs ID 注册与中继 + hbbr 远程连接）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name hbbs --restart unless-stopped --network host {ref} hbbs",
+        "label": "docker run hbbs"
+      },
+      {
+        "code": "docker run -d --name hbbr --restart unless-stopped --network host {ref} hbbr",
+        "label": "docker run hbbr"
+      }
+    ],
+    "service_address": "103.243.24.17:21116",
+    "service_note": "香港机器实测：hbbs/hbbr 容器 Up 4 个月，host 网络；hbbs 监听 21115/21116/21118，hbbr 监听 21117/21119。",
+    "category": "通讯/协作",
+    "machines": [
+      "香港VPS"
+    ],
+    "description": "RustDesk 自建服务器（hbbs + hbbr），香港 VPS 在跑，提供 ID 注册、中继与远程连接服务。"
+  },
+  "backendApp": {
+    "arch": "amd64",
+    "notes": "本地自建、无上游、仅本平台提供。仅 amd64 单架构。.NET 8.0.26 ASP.NET Core，compose project backend、service app；容器内应用端口 8080，compose 映射宿主机 5000。",
+    "purpose": "后端 API 服务（.NET 8.0.26 ASP.NET Core）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name backend-app --restart unless-stopped -p 5000:80 {ref}",
+        "label": "docker run"
+      }
+    ],
+    "service_address": "103.243.24.17:5000",
+    "service_note": "香港机器实测：backend-app-1 容器 Up 5 个月，宿主机 5000 端口实测 HTTP 302（应用在响应）；容器内 ASP.NET 端口 8080，compose 映射宿主机 5000。",
+    "category": "开发工具",
+    "machines": [
+      "香港VPS"
+    ],
+    "description": "本地自建的后端 API 服务（.NET 8.0.26 ASP.NET Core），香港 VPS 在跑（backend-app-1 容器，compose project backend）。"
   }
 }
