@@ -879,7 +879,18 @@
         "iv": "dbQrV2h21Ezw0ghL",
         "data": "Qr5A1XxKGbbUOhXXLxuZycoR/WEh19rMSUsQQqUt/nqAfnwxbjKuA2QYzJr+/dHTmxSK+UFS6vFStzhGgkmd/0KIhp/cFGpcmDCMvnXf2RqMZT28M8PySbW6f70SZPswNtJ9XTBsKjoO8X0SQDta0BKQ0IFLxT1P7PcaKTKkNnjMVbFm99ognsIa/3weNFtYTuz5kTVUSdzuUcno8K/FzPN0qcW0ghA47s2L2huGvUXNHONQJuf/JMgQhfYIzWoel2tDKMIya5TtpWO9l/OdCgB3F9hqAkkhV2bYS2R0qX4MrhLXo/C0bZ+Bw0SQVH8cqiu1FJjUgTuDcdGY5+1rEtqFm80fgwio2cOKIVaWt0WlfGkwut05SEr3xq0cSiy8nLFoKq9o/Wu5qNz6T4OMnf+7XbLLn55qtUGEsi8WGw/A4tYLFiivzv+xvefMcacMB9eCbkjCp3CSZlEORQ/5IF0mk7dCckQWm8CEO64IW4C0LLFPqyJsSnUdyM0k08lNpFB4VgH9dANs5ohP2lsAqXPYLEr6EE781zJDVXZMB35Isj7x+HihsOo2BYhWr7A1yGliJyCTduRWiE7C5K5mVwQJ5qvM4HU="
       }
+    },
+    {
+      "name": "worktools",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/worktools:latest",
+      "digest": "sha256:5d63420aab38aef50f064e379ac7813b78a056cd6ee7869467459e276842aa59",
+      "updated_at": "2026-11-29T04:07:00Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/worktools:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/worktools:latest"
+      }
     }
   ],
-  "updated_at": "2026-11-29T03:59:41Z"
+  "updated_at": "2026-11-29T04:07:00Z"
 }
