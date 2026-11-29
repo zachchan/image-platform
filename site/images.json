@@ -721,6 +721,18 @@
       }
     },
     {
+      "name": "textEmbeddingsInference",
+      "tag": "cpu-1.8",
+      "source": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.8",
+      "digest": "sha256:8de25e75ce39617f17f2f6c77d60a4f75b65e779ed5005420eb1400072a15c1c",
+      "updated_at": "2026-11-29T03:05:26Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/text-embeddings-inference:cpu-1.8",
+        "ghcr": "ghcr.io/zachchan/image-platform/text-embeddings-inference:cpu-1.8",
+        "gitlab": "146.235.207.70:55592/root/image-platform/text-embeddings-inference:cpu-1.8"
+      }
+    },
+    {
       "name": "ubuntu",
       "tag": "24.04",
       "source": "ubuntu:24.04",
@@ -738,5 +750,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:01:55Z"
+  "updated_at": "2026-11-29T03:05:26Z"
 }
