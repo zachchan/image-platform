@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 MANIFEST = "site/images.json"
 
 # Display-name normalization: the manifest `name` field uses camelCase for
-# the 8 multi-word images, matching the offline-package release tags
+# the multi-word images, matching the offline-package release tags
 # (e.g. immichServer-v3.4.1). The upstream registry names stay hyphenated,
 # and the registry repo names in our three registries must stay lowercase
 # hyphenated (Docker repository names cannot contain uppercase), so the
@@ -39,6 +39,24 @@ NAME_NORMALIZE = {
     "cf-prober": "cfProber",
     "frp-panel": "frpPanel",
     "cfsm-agent": "cfsmAgent",
+    # 2026-11-29 batch (33 new entries): upstream hyphenated -> camelCase.
+    "intranet-monitor": "intranetMonitor",
+    "workbuddy2api-hub": "workbuddy2apiHub",
+    "ai-panel": "aiPanel",
+    "ai-panel-desk": "aiPanelDesk",
+    "npu-load-gen": "npuLoadGen",
+    "homeline-gw": "homelineGw",
+    "mattermost-team": "mattermostTeam",
+    "exam-app": "examApp",
+    "dify-api": "difyApi",
+    "dify-web": "difyWeb",
+    "dify-agent-backend": "difyAgentBackend",
+    "dify-agent-local-sandbox": "difyAgentLocalSandbox",
+    "dify-sandbox": "difySandbox",
+    "dify-plugin-daemon": "difyPluginDaemon",
+    "text-embeddings-inference": "textEmbeddingsInference",
+    "docker-wechat-sogou-pinyin": "dockerWechatSogouPinyin",
+    "minio-local": "minioLocal",
 }
 # Reverse map: camelCase display name -> lowercase hyphenated registry name.
 REGISTRY_NAME = {v: k for k, v in NAME_NORMALIZE.items()}
