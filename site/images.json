@@ -143,6 +143,17 @@
       }
     },
     {
+      "name": "difyApi",
+      "tag": "1.20.0",
+      "source": "langgenius/dify-api:1.20.0",
+      "digest": "sha256:9acb839cd797532ee2fd7a357c9bca0c15710ace99ceca3702ea990239d5c8b7",
+      "updated_at": "2026-11-29T02:27:03Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/dify-api:1.20.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/dify-api:1.20.0"
+      }
+    },
+    {
       "name": "filebrowser",
       "tag": "2.0.2-stable",
       "source": "gtstef/filebrowser:2.0.2-stable",
@@ -458,6 +469,18 @@
       }
     },
     {
+      "name": "pgvector",
+      "tag": "pg16",
+      "source": "pgvector/pgvector:pg16",
+      "digest": "sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+      "updated_at": "2026-11-29T02:27:07Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/pgvector:pg16",
+        "ghcr": "ghcr.io/zachchan/image-platform/pgvector:pg16",
+        "gitlab": "146.235.207.70:55592/root/image-platform/pgvector:pg16"
+      }
+    },
+    {
       "name": "portainerCe",
       "tag": "2.45.3",
       "source": "portainer/portainer-ce:2.45.3",
@@ -618,6 +641,18 @@
       }
     },
     {
+      "name": "squid",
+      "tag": "latest",
+      "source": "ubuntu/squid:latest",
+      "digest": "sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029",
+      "updated_at": "2026-11-29T02:27:05Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/squid:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/squid:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/squid:latest"
+      }
+    },
+    {
       "name": "ubuntu",
       "tag": "24.04",
       "source": "ubuntu:24.04",
@@ -635,5 +670,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T02:26:04Z"
+  "updated_at": "2026-11-29T02:27:07Z"
 }
