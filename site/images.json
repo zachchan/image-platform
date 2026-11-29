@@ -81,6 +81,17 @@
       }
     },
     {
+      "name": "chrome",
+      "tag": "latest",
+      "source": "lscr.io/linuxserver/chrome:latest",
+      "digest": "sha256:fc06f307368ccf49618b6e423c3752252031493cfa2a8f5de5af8401c2f0c344",
+      "updated_at": "2026-11-29T02:06:34Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/chrome:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/chrome:latest"
+      }
+    },
+    {
       "name": "chromium",
       "tag": "latest",
       "source": "lscr.io/linuxserver/chromium:latest",
@@ -600,5 +611,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T01:52:03Z"
+  "updated_at": "2026-11-29T02:06:34Z"
 }
