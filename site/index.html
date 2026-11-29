@@ -83,6 +83,11 @@
   .empty { color: #667085; text-align: center; padding: 40px 0; }
   .empty a { color: #0E7C66; }
   footer { text-align: center; color: #98a2b3; font-size: 12px; padding: 20px; }
+  @media (max-width: 420px) {
+    .offline-row .lbl { min-width: 64px; }
+    .pack-status { flex-basis: 100%; }
+    .pack-bar { flex-basis: 100%; }
+  }
   @media (max-width: 480px) {
     .detail .pull-row code, .offline-row code { white-space: normal; word-break: break-all; }
   }
@@ -211,7 +216,7 @@ function openDetail(idx) {
   if (!img) return;
   detailIdx = idx;
   const d = detailFor(img);
-  const ref = img.pull[reg] || img.pull.cnb || '';
+  const ref = img.pull[reg] || '';
   const hasOffline = !!(img.offline && img.offline.salt && img.offline.iv && img.offline.data);
   const regRow = [['cnb', 'CNB（主）'], ['gitlab', 'GitLab（备份）'], ['ghcr', 'ghcr.io（镜像）']].map(([k, label]) =>
     `<button data-detail-reg="${k}" class="${k === reg ? 'active' : ''}">${label}</button>`).join('');
@@ -225,10 +230,10 @@ function openDetail(idx) {
     : (d && d.category && d.category !== '基础镜像' ? `<h3>服务地址</h3><p class="note">待核实</p>` : '');
   const descHtml = (d && d.description && d.description !== d.purpose) ? `<h3>详细说明</h3><p>${escapeHtml(d.description)}</p>` : '';
   const sizeLine = sizeText(img) ? `<p class="note">大小：${escapeHtml(sizeText(img))}</p>` : '';
-  const usageHtml = d && d.usage ? d.usage.map(u => {
+  const usageHtml = d && d.usage ? (ref ? d.usage.map(u => {
     const code = u.code.split('{ref}').join(ref);
     return `<div class="usage"><div class="lbl">${escapeHtml(u.label)}</div><div class="code-row"><code>${escapeHtml(code)}</code><button data-copy-code="${escapeHtml(code)}">复制</button></div></div>`;
-  }).join('') : '';
+  }).join('') : '<p class="note">该仓库暂无此镜像，常用方法不可用</p>') : '';
   detailBox.innerHTML = `
     <button class="close" id="detailClose" aria-label="关闭">×</button>
     <h2>${escapeHtml(img.name)} <span class="tag">${escapeHtml(img.tag)}</span></h2>
@@ -303,7 +308,11 @@ async function decryptOffline(blob, password) {
    The packager also sends CORS headers (Access-Control-Allow-Origin: *),
    so the space (client-only, no rewrite) can call it directly.
    The final download link points at the packager origin with
-   ?token= (a plain navigation download, not subject to CORS). */
+   ?token= (a plain navigation download, not subject to CORS).
+   ?token= is a job-scoped one-time short-TTL download token
+   (st.download_token from /status ready or the /package cache-hit
+   response), NOT the general packager token; packagerToken is only
+   a fallback for older server versions without download_token. */
 const PACKAGER_API = '/packager';
 let packagerPassword = '';
 let packagerToken = '';
@@ -380,7 +389,8 @@ async function startPackage(btn) {
     return '约 ' + Math.floor(sec / 60) + ' 分' + (Math.round(sec % 60) ? String(Math.round(sec % 60)).padStart(2, '0') + ' 秒' : '');
   };
   const fmtRemain = (sec) => {
-    if (sec == null || sec <= 0) return '';
+    if (sec == null) return '';
+    if (sec <= 0) return ' · 比预计慢，继续等待…';
     return ' · 预计还需 ' + fmtEst(sec);
   };
   const STAGE_LABEL = { queued: '排队中', pulling: '拉取镜像中', compressing: '压缩打包中', verifying: '校验中', done: '已就绪', error: '失败', building: '打包中', ready: '已就绪' };
@@ -396,7 +406,11 @@ async function startPackage(btn) {
       extra = ' · ' + Math.round(st.progress * 100) + '%';
     }
     let remain = '';
-    if (st.progress != null && st.progress > 0.05 && (stage === 'compressing' || stage === 'verifying')) {
+    if (stage === 'pulling' && st.progress_bytes != null && st.expected_bytes && st.progress_bytes > 0 && elapsed > 0) {
+      // 拉取阶段实时 ETA：已拉取字节 / 已耗时 = 实时速率
+      const rate = st.progress_bytes / elapsed;
+      remain = fmtRemain((st.expected_bytes - st.progress_bytes) / rate);
+    } else if (st.progress != null && st.progress > 0.05 && (stage === 'compressing' || stage === 'verifying')) {
       remain = fmtRemain(elapsed * (1 - st.progress) / st.progress);
     } else if (estSec != null) {
       remain = fmtRemain(estSec - elapsed);
@@ -458,7 +472,7 @@ async function startPackage(btn) {
       }
     }, POLL_MS);
     function finishReady(st) {
-      const url = (desc.endpoint || 'https://packager.chatgpt.us.kg') + st.download_url + '?token=' + encodeURIComponent(packagerToken);
+      const url = (desc.endpoint || 'https://packager.chatgpt.us.kg') + st.download_url + '?token=' + encodeURIComponent(st.download_token || packagerToken);
       const fname = st.filename || (desc.name + '-' + desc.tag + '_' + arch + '.tar.gz');
       const size = st.size ? '（' + fmtSize(st.size) + '）' : '';
       resultEl.innerHTML = `<a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载 ${escapeHtml(fname)}</a>${escapeHtml(size)}`;
@@ -480,13 +494,13 @@ function offlineLinksHtml(urls, img) {
   const cnb = urls.cnb || {};
   const imgSize = (img && img.size) || {};
   if (cnb.ondemand) {
-    // 按需打包：每架构一个打包按钮，ready 后才出下载链接；按钮旁标压缩包大小
+    // 按需打包：每架构一个打包按钮，ready 后才出下载链接；按钮旁标镜像大小（约）
     const desc = JSON.stringify({ endpoint: cnb.endpoint || 'https://packager.chatgpt.us.kg', name: cnb.name, tag: cnb.tag, size: imgSize });
     for (const arch of (cnb.arches || ['amd64'])) {
-      const sz = imgSize[arch] != null ? ' · ' + fmtSize(imgSize[arch]) : '';
+      const sz = imgSize[arch] != null ? ' · 约 ' + fmtSize(imgSize[arch]) : '';
       rows.push(`<div class="offline-row"><span class="lbl">CNB · ${escapeHtml(arch)}${escapeHtml(sz)}</span><button data-pack data-arch="${escapeHtml(arch)}" data-desc='${escapeHtml(desc)}'>打包下载</button><span class="pack-status"></span><div class="pack-bar"><i></i></div><div class="pack-result"></div></div>`);
     }
-    rows.push(`<div class="offline-note">离线包按需打包：按钮旁标了压缩包大小；小镜像几秒就好，大镜像（如 857MB）要几分钟，打包时会显示阶段和进度；链接生成后请尽快保存——<b>下完一次文件就删了，请保存好；再下要重打</b>。用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`);
+    rows.push(`<div class="offline-note">离线包按需打包：按钮旁标的是镜像大小，实际压缩包可能更小；小镜像几秒就好，大镜像（如 857MB）要几分钟，打包时会显示阶段和进度；链接生成后请尽快保存——<b>下完一次文件就删了，请保存好；再下要重打</b>。用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`);
   } else {
     // 旧静态链接形状（兼容）
     for (const [arch, url] of Object.entries(cnb)) {
@@ -516,9 +530,15 @@ function openPwModal(idx) {
   pwErr.textContent = '';
   pwInput.value = '';
   pwModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
   pwInput.focus();
 }
-function closePwModal() { pwModal.classList.remove('open'); pwTargetIdx = -1; }
+function closePwModal() {
+  pwModal.classList.remove('open');
+  pwTargetIdx = -1;
+  // 详情弹层还开着时不要解锁滚动（它自己管 overflow）
+  if (!detailModal.classList.contains('open')) document.body.style.overflow = '';
+}
 
 async function tryDecrypt() {
   if (pwTargetIdx < 0) return;
