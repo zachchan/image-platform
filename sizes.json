@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-11-29T05:45:13Z",
+  "measured_at": "2026-11-29T15:23:26Z",
   "source": "docker.cnb.cool",
   "sizes": [
     {
@@ -32,6 +32,14 @@
       "size": {
         "amd64": 3419815,
         "arm64": 3359301
+      }
+    },
+    {
+      "name": "backendApp",
+      "tag": "latest",
+      "size": {
+        "amd64": 111309824,
+        "arm64": null
       }
     },
     {
@@ -112,6 +120,14 @@
       "size": {
         "amd64": 48526379,
         "arm64": 48412261
+      }
+    },
+    {
+      "name": "derper",
+      "tag": "latest",
+      "size": {
+        "amd64": 65525454,
+        "arm64": 63672209
       }
     },
     {
@@ -472,6 +488,14 @@
       "size": {
         "amd64": 55585536,
         "arm64": 55378105
+      }
+    },
+    {
+      "name": "rustdeskServer",
+      "tag": "latest",
+      "size": {
+        "amd64": 5892600,
+        "arm64": 5463271
       }
     },
     {

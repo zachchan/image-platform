@@ -92,7 +92,17 @@
       "updated_at": "2026-11-29T15:17:50Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/backend-app:latest",
-        "ghcr": "ghcr.io/zachchan/image-platform/backend-app:latest"
+        "ghcr": "ghcr.io/zachchan/image-platform/backend-app:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/backend-app:latest"
+      },
+      "size": {
+        "amd64": 111309824,
+        "arm64": null
+      },
+      "offline": {
+        "salt": "adJ+xrqBPwgiHD6J0POMVw==",
+        "iv": "LdwZBc2E/o/2anG5",
+        "data": "U4fQDMQs7SXCM5o9rWLjRTV4ACPpcGv5DCczZ3QvzwCRtX4MNSMU1peIJ88C8SfNvxEC1ab83PYlodBq+BhgkNkFMC2ihozjIlti5y7gxwW5HSYARr4QgdQu8hgJ6D+KYeN0vfK8Qn+E3pcHtz1LT0/n7bBOYP5vh+KdysCgf+GJc0kUVEmfWMHPiexvvw+ykb9Yb+sxtDE6NKFNTWtP1HElPHOqmnErnGP4Vo06mpJmzf6Z8vq66ks9PXLgANZqflomomdQbIFv31vaQROJs9xsDJz4BfGQqeF4zKNghnyfzASoRiUigmaTPoJIAfwUWGjg1s8L7o8vlGwmY7xW"
       }
     },
     {
@@ -308,12 +318,22 @@
     {
       "name": "derper",
       "tag": "latest",
-      "source": "docker.cnb.cool/bin_404/image-platform/derper:latest",
+      "source": "fredliang/derper:latest",
       "digest": "sha256:09c873cc5d5bc288d5fbd7a88e78de784eb8049a82256853c7947e79a2b6aa42",
       "updated_at": "2026-11-29T15:06:37Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/derper:latest",
-        "ghcr": "ghcr.io/zachchan/image-platform/derper:latest"
+        "ghcr": "ghcr.io/zachchan/image-platform/derper:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/derper:latest"
+      },
+      "size": {
+        "amd64": 65525454,
+        "arm64": 63672209
+      },
+      "offline": {
+        "salt": "xAcltyI8NYZEAGakP1JJgQ==",
+        "iv": "XDuxSLfGS9LNQoTT",
+        "data": "FW/VVIdAx9sdU5u6oV2myvP2AnwngLTK71IYnEQyTng2rqxl72fUYPtc/I5LyXBfuH/rXwxhU47+AwDrQjqYLHGmT+8uTeFS5dHlH65ie6Yox/C83R6totJeB1g3ksAmHmrC0sNOeglaYf45CZK7WpZQV6K9ZhZbi7cDdwqdOwHfOCuDyjDIwusKwIcVLFzOYswcHorMAV+Cq7O0OtnTU5zazgAHZol5kaCQ5W/Uzwrv8ZJ5Jgv76Z5nrtre4MNr7Fidow0bPmRz4+kLi1NU6PoKZQTFopgNGYWu7Q5Jtn4YrAYEuhtuDYhzOpH6BgwDPSjsVgVRMNJLQz1ra2/u"
       }
     },
     {
@@ -1264,13 +1284,22 @@
     {
       "name": "rustdeskServer",
       "tag": "latest",
-      "source": "docker.cnb.cool/bin_404/image-platform/rustdesk-server:latest",
+      "source": "rustdesk/rustdesk-server:latest",
       "digest": "sha256:10818ec05b179039c6660f4d8e74b303f0db2858bbad2b18e24992ea22d54cd6",
       "updated_at": "2026-11-29T15:11:36Z",
       "pull": {
         "cnb": "docker.cnb.cool/bin_404/image-platform/rustdesk-server:latest",
         "ghcr": "ghcr.io/zachchan/image-platform/rustdesk-server:latest",
         "gitlab": "146.235.207.70:55592/root/image-platform/rustdesk-server:latest"
+      },
+      "size": {
+        "amd64": 5892600,
+        "arm64": 5463271
+      },
+      "offline": {
+        "salt": "TKswS8EzndwPC6O/nZSBQw==",
+        "iv": "WhT14dqqv7w9x6j+",
+        "data": "3RA7M6uVLpeHPmJR4mAfUDYZUqvDY+LqefagUzW/RdWchB2SqcVVbJoCriLOA7sVrsvV1hzSbs+uHn5NCUxtSn1zRGhCKBEgx2goWpDc1E12Y60Bat9QuHaA1agwiQ4SID4u7d7Z6SBhfEPYAdYmUyPxSB40blobGGLkVoN9h5wktKFgmWiPyrbS60YoRbWtFT/TdA4tcsmQooWJ+5QnAh747jktlGRD228gdqOuAVfE8GDbvmEK/WzYSkCyce1k4FOYrlI4in1oSe+Cyz7Gma0HtJhZ69YlazfSlaJB1JV4wDNLD10VTpwSpe15kHo4/Jqlah7D2BdShbLIBHXLTiTQqWVs8gboqBQLi5YL7Q=="
       }
     },
     {
@@ -1379,5 +1408,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T15:17:50Z"
+  "updated_at": "2026-11-29T15:23:16Z"
 }
