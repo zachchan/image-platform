@@ -222,6 +222,18 @@
       }
     },
     {
+      "name": "examApp",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
+      "digest": "sha256:a3edc946039028aa043a009d699130f59ce37c6a000f07a23fb79751a56613b3",
+      "updated_at": "2026-11-29T03:29:17Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/exam-app:latest",
+        "gitlab": "146.235.207.70:55592/root/image-platform/exam-app:latest"
+      }
+    },
+    {
       "name": "filebrowser",
       "tag": "2.0.2-stable",
       "source": "gtstef/filebrowser:2.0.2-stable",
@@ -798,5 +810,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:25:13Z"
+  "updated_at": "2026-11-29T03:29:17Z"
 }
