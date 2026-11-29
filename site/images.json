@@ -1,6 +1,17 @@
 {
   "images": [
     {
+      "name": "aiPanel",
+      "tag": "20261117-sharp-arm64",
+      "source": "docker.cnb.cool/bin_404/image-platform/ai-panel:20261117-sharp-arm64",
+      "digest": "sha256:aab821ada4f6aa184a8c58ef06aa3619120981e443e20ef271e13c030f71aac1",
+      "updated_at": "2026-11-29T02:38:05Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/ai-panel:20261117-sharp-arm64",
+        "ghcr": "ghcr.io/zachchan/image-platform/ai-panel:20261117-sharp-arm64"
+      }
+    },
+    {
       "name": "alpine",
       "tag": "3.19",
       "source": "alpine:3.19",
@@ -670,5 +681,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T02:27:07Z"
+  "updated_at": "2026-11-29T02:38:05Z"
 }
