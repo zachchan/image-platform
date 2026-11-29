@@ -295,6 +295,17 @@
       }
     },
     {
+      "name": "derper",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/derper:latest",
+      "digest": "sha256:09c873cc5d5bc288d5fbd7a88e78de784eb8049a82256853c7947e79a2b6aa42",
+      "updated_at": "2026-11-29T15:06:37Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/derper:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/derper:latest"
+      }
+    },
+    {
       "name": "difyAgentBackend",
       "tag": "1.20.0",
       "source": "langgenius/dify-agent-backend:1.20.0",
@@ -1345,5 +1356,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T04:14:43Z"
+  "updated_at": "2026-11-29T15:06:37Z"
 }
