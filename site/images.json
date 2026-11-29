@@ -307,6 +307,18 @@
       }
     },
     {
+      "name": "homelineGw",
+      "tag": "v2",
+      "source": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2",
+      "digest": "sha256:34edff43f1bd7fe938e4a004e619f4020013d924dac7c1db7419f044aa3e1b33",
+      "updated_at": "2026-11-29T03:15:38Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/homeline-gw:v2",
+        "ghcr": "ghcr.io/zachchan/image-platform/homeline-gw:v2",
+        "gitlab": "146.235.207.70:55592/root/image-platform/homeline-gw:v2"
+      }
+    },
+    {
       "name": "immichMachineLearning",
       "tag": "v3.4.1",
       "source": "ghcr.io/immich-app/immich-machine-learning:v3.4.1",
@@ -762,5 +774,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:13:07Z"
+  "updated_at": "2026-11-29T03:15:38Z"
 }
