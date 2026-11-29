@@ -611,6 +611,18 @@
     },
     {
       "name": "openlist",
+      "tag": "v4.2.10",
+      "source": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.10",
+      "digest": "sha256:a880429b496ffe240fdff93c6035557c6fbb8e33a6c69c1d48b60ae48c234b0d",
+      "updated_at": "2026-11-29T03:59:41Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/openlist:v4.2.10",
+        "ghcr": "ghcr.io/zachchan/image-platform/openlist:v4.2.10",
+        "gitlab": "146.235.207.70:55592/root/image-platform/openlist:v4.2.10"
+      }
+    },
+    {
+      "name": "openlist",
       "tag": "v4.2.3",
       "source": "openlistteam/openlist:v4.2.3",
       "digest": "sha256:b1df5cd378dbd0b04f8978afb1e78f2fd19749e9c7a8eedb4d780e9ea6659f8e",
@@ -869,5 +881,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:51:53Z"
+  "updated_at": "2026-11-29T03:59:41Z"
 }
