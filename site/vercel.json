@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"https://packager.chatgpt.us.kg/:path*","source":"/packager/:path*"}]}

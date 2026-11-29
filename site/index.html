@@ -37,6 +37,11 @@
   .offline-row button, .offline-row a { border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; color: #1a1a1a; text-decoration: none; }
   .offline-row button:hover, .offline-row a:hover { background: #f2f4f7; }
   .offline-err { color: #b42318; font-size: 13px; margin-top: 8px; }
+  .offline-note { color: #667085; font-size: 13px; margin-top: 8px; line-height: 1.6; }
+  .offline-note code { background: #f2f4f7; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+  .pack-status { font-size: 13px; color: #344054; }
+  .pack-status.err { color: #b42318; }
+  .offline-row .pack-result { flex-basis: 100%; margin-top: 6px; font-size: 13px; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 50; }
   .modal-bg.open { display: flex; }
   .modal { background: #fff; border-radius: 14px; padding: 20px; width: min(92vw, 380px); }
@@ -223,6 +228,8 @@ detailBox.addEventListener('click', e => {
   if (e.target.id === 'detailClose') { closeDetail(); return; }
   const offBtn = e.target.closest('button[data-offline]');
   if (offBtn) { openPwModal(parseInt(offBtn.dataset.offline, 10)); return; }
+  const packBtn = e.target.closest('button[data-pack]');
+  if (packBtn) { startPackage(packBtn); return; }
   const copyCode = e.target.closest('button[data-copy-code]');
   if (copyCode) { copyText(copyCode, copyCode.dataset.copyCode); return; }
   const btn = e.target.closest('button[data-copy]');
@@ -249,14 +256,162 @@ async function decryptOffline(blob, password) {
   return JSON.parse(new TextDecoder().decode(plain));
 }
 
+/* ---- offline package: CNB on-demand via packager, Quark static ----
+   Decrypted blob shape (new):
+     {"cnb": {"ondemand": true, "endpoint": "https://packager.chatgpt.us.kg",
+              "name": "<name>", "tag": "<tag>", "arches": ["amd64", "arm64"]},
+      "quark": {"amd64": "<url>", "arm64": "<url>"}}
+   Old static shape (kept for compatibility):
+     {"cnb": {"amd64": "<url>", "arm64": "<url>"}, "quark": {...}}
+   API calls go through the same-origin /packager rewrite (site/vercel.json):
+   the packager sends no CORS headers, so the browser cannot call it
+   directly. The final download link points at the packager origin with
+   ?token= (a plain navigation download, not subject to CORS). */
+const PACKAGER_API = '/packager';
+let packagerPassword = '';
+let packagerToken = '';
+
+async function packagerAuth() {
+  const r = await fetch(PACKAGER_API + '/auth', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: packagerPassword }),
+  });
+  if (!r.ok) {
+    const t = await r.text().catch(() => '');
+    throw new Error(r.status === 401 ? '密码不对，请重试' : ('认证失败（' + r.status + '）' + (t ? '：' + t : '')));
+  }
+  const d = await r.json();
+  packagerToken = d.token || '';
+  if (!packagerToken) throw new Error('认证失败：未返回 token');
+  return packagerToken;
+}
+
+async function packagerFetch(path, options, retried) {
+  if (!packagerToken) await packagerAuth();
+  let r = await fetch(PACKAGER_API + path, {
+    ...options,
+    headers: { ...(options && options.headers ? options.headers : {}), 'Authorization': 'Bearer ' + packagerToken },
+  });
+  if (r.status === 401 && !retried) {
+    // token 只有 1 小时：重新 /auth 再下单
+    await packagerAuth();
+    r = await fetch(PACKAGER_API + path, {
+      ...options,
+      headers: { ...(options && options.headers ? options.headers : {}), 'Authorization': 'Bearer ' + packagerToken },
+    });
+  }
+  return r;
+}
+
+function fmtElapsed(ms) {
+  const s = Math.floor(ms / 1000);
+  return Math.floor(s / 60) + '分' + String(s % 60).padStart(2, '0') + '秒';
+}
+
+async function startPackage(btn) {
+  const row = btn.closest('.offline-row');
+  const statusEl = row.querySelector('.pack-status');
+  const resultEl = row.querySelector('.pack-result');
+  const desc = JSON.parse(btn.dataset.desc);
+  const arch = btn.dataset.arch;
+  btn.disabled = true;
+  btn.textContent = '打包中…';
+  resultEl.innerHTML = '';
+  const t0 = Date.now();
+  const POLL_MS = 15000;
+  const TIMEOUT_MS = 45 * 60 * 1000; // 大镜像打包 11 分钟以上，留足余量
+  const setStatus = (txt, isErr) => {
+    statusEl.textContent = txt;
+    statusEl.classList.toggle('err', !!isErr);
+  };
+  try {
+    let r = await packagerFetch('/package', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: desc.name, tag: desc.tag, arch }),
+    });
+    if (r.status === 429) throw new Error('请求太频繁，请稍后再试');
+    if (!r.ok) {
+      const t = await r.text().catch(() => '');
+      throw new Error('下单失败（' + r.status + '）' + (t ? '：' + t : ''));
+    }
+    const job = await r.json();
+    if (job.status === 'ready') {
+      finishReady(job);
+      return;
+    }
+    setStatus('正在打包…（' + (job.status || 'queued') + '，已等待 0分00秒）');
+    const timer = setInterval(async () => {
+      if (Date.now() - t0 > TIMEOUT_MS) {
+        clearInterval(timer);
+        setStatus('打包超时（已等 45 分钟），请稍后重新点「打包下载」', true);
+        btn.disabled = false;
+        btn.textContent = '打包下载';
+        return;
+      }
+      try {
+        const rs = await packagerFetch('/status/' + job.job_id);
+        if (!rs.ok) {
+          const t = await rs.text().catch(() => '');
+          throw new Error('查询失败（' + rs.status + '）' + (t ? '：' + t : ''));
+        }
+        const st = await rs.json();
+        if (st.status === 'ready') {
+          clearInterval(timer);
+          finishReady(st);
+        } else if (st.status === 'error') {
+          clearInterval(timer);
+          setStatus('打包失败：' + (st.error || '未知错误'), true);
+          btn.disabled = false;
+          btn.textContent = '重新打包';
+        } else {
+          setStatus('正在打包…（' + st.status + '，已等待 ' + fmtElapsed(Date.now() - t0) + '）');
+        }
+      } catch (e) {
+        clearInterval(timer);
+        setStatus(e.message || '查询失败', true);
+        btn.disabled = false;
+        btn.textContent = '重新打包';
+      }
+    }, POLL_MS);
+    function finishReady(st) {
+      const url = (desc.endpoint || 'https://packager.chatgpt.us.kg') + st.download_url + '?token=' + encodeURIComponent(packagerToken);
+      const fname = st.filename || (desc.name + '-' + desc.tag + '_' + arch + '.tar.gz');
+      const size = st.size ? '（' + (st.size / 1048576).toFixed(1) + ' MB）' : '';
+      resultEl.innerHTML = `<a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载 ${escapeHtml(fname)}</a>${escapeHtml(size)}`;
+      setStatus('已就绪，用时 ' + fmtElapsed(Date.now() - t0));
+      btn.textContent = '已就绪';
+    }
+  } catch (e) {
+    setStatus(e.message || '下单失败', true);
+    btn.disabled = false;
+    btn.textContent = '打包下载';
+  }
+}
+
 function offlineLinksHtml(urls) {
   const rows = [];
-  for (const [src, label] of [['cnb', 'CNB'], ['quark', '夸克']]) {
-    const per = urls[src] || {};
-    for (const [arch, url] of Object.entries(per)) {
-      const fname = url.split('/').pop();
-      rows.push(`<div class="offline-row"><span class="lbl">${label} · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
+  const cnb = urls.cnb || {};
+  if (cnb.ondemand) {
+    // 按需打包：每架构一个打包按钮，ready 后才出下载链接
+    const desc = JSON.stringify({ endpoint: cnb.endpoint || 'https://packager.chatgpt.us.kg', name: cnb.name, tag: cnb.tag });
+    for (const arch of (cnb.arches || ['amd64'])) {
+      rows.push(`<div class="offline-row"><span class="lbl">CNB · ${escapeHtml(arch)}</span><button data-pack data-arch="${escapeHtml(arch)}" data-desc='${escapeHtml(desc)}'>打包下载</button><span class="pack-status"></span><div class="pack-result"></div></div>`);
     }
+    rows.push(`<div class="offline-note">离线包按需打包：点「打包下载」后请稍等，大镜像可能要十几分钟；链接生成后请尽快保存——<b>下完一次文件就删了，请保存好；再下要重打</b>。用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`);
+  } else {
+    // 旧静态链接形状（兼容）
+    for (const [arch, url] of Object.entries(cnb)) {
+      if (typeof url !== 'string') continue;
+      const fname = url.split('/').pop();
+      rows.push(`<div class="offline-row"><span class="lbl">CNB · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
+    }
+  }
+  const quark = urls.quark || {};
+  for (const [arch, url] of Object.entries(quark)) {
+    const fname = url.split('/').pop();
+    rows.push(`<div class="offline-row"><span class="lbl">夸克 · ${escapeHtml(arch)}</span><code>${escapeHtml(url)}</code><button data-copy="${escapeHtml(url)}">复制</button><a class="dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">下载</a></div>`);
   }
   return `<h3>离线包（docker load 可用）</h3>${rows.join('')}<div class="meta" style="margin-top:6px">用法：下载 .tar.gz 后执行 <code>docker load &lt; 文件名</code></div>`;
 }
@@ -283,6 +438,7 @@ async function tryDecrypt() {
   const img = manifest.images[pwTargetIdx];
   try {
     const urls = await decryptOffline(img.offline, pwInput.value);
+    packagerPassword = pwInput.value; // 只放内存，供 /auth 用，不持久化
     const html = offlineLinksHtml(urls);
     const cardBox = document.getElementById('offline-' + pwTargetIdx);
     if (cardBox) { cardBox.innerHTML = html; cardBox.style.display = 'block'; }
@@ -321,6 +477,8 @@ listEl.addEventListener('click', e => {
   if (clear) { e.preventDefault(); searchInput.value = ''; query = ''; render(); return; }
   const offBtn = e.target.closest('button[data-offline]');
   if (offBtn) { openPwModal(parseInt(offBtn.dataset.offline, 10)); return; }
+  const packBtn = e.target.closest('button[data-pack]');
+  if (packBtn) { startPackage(packBtn); return; }
   const btn = e.target.closest('button[data-copy]');
   if (btn) {
     const text = btn.closest('.offline-row') ? btn.dataset.copy : 'docker pull ' + btn.dataset.copy;
