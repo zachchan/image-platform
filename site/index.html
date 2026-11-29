@@ -132,9 +132,10 @@ function detailFor(img) { return details[img.name + '@' + img.tag] || details[im
 /* ---- measured image sizes (site/images.json `size`, layers sum) ---- */
 function fmtSize(bytes) {
   if (bytes == null) return '';
-  if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + ' GB';
-  if (bytes >= 1048576) return Math.round(bytes / 1048576) + ' MB';
-  if (bytes >= 1024) return Math.round(bytes / 1024) + ' KB';
+  // 十进制 MB/GB：与 docker images、空间页、详情 prose 口径一致
+  if (bytes >= 1000000000) return (bytes / 1000000000).toFixed(2) + ' GB';
+  if (bytes >= 1000000) return Math.round(bytes / 1000000) + ' MB';
+  if (bytes >= 1000) return Math.round(bytes / 1000) + ' KB';
   return bytes + ' B';
 }
 function sizeText(img) {
@@ -354,8 +355,8 @@ async function startPackage(btn) {
   const desc = JSON.parse(btn.dataset.desc);
   const arch = btn.dataset.arch;
   const archSize = desc.size && desc.size[arch];
-  // 实测拉取速率约 3.5 MB/s（agentes 857MB 约 240 秒）；+20 秒压缩/校验余量
-  const estSec = archSize ? Math.max(15, Math.round(archSize / (3.5 * 1048576)) + 20) : null;
+  // 实测拉取速率约 3.5 MB/s（十进制；agentes 857MB 约 240 秒）；+20 秒压缩/校验余量
+  const estSec = archSize ? Math.max(15, Math.round(archSize / (3.5 * 1000000)) + 20) : null;
   btn.disabled = true;
   btn.textContent = '打包中…';
   resultEl.innerHTML = '';
