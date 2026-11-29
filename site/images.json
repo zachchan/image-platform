@@ -394,6 +394,18 @@
       }
     },
     {
+      "name": "mattermostTeam",
+      "tag": "12.1.0-arm64",
+      "source": "docker.cnb.cool/bin_404/image-platform/mattermost-team:12.1.0-arm64",
+      "digest": "sha256:ab2836076be3e546442e2316e7af9fadd4f4e23f0d6f06e79aa8ad518525da9d",
+      "updated_at": "2026-11-29T03:25:13Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/mattermost-team:12.1.0-arm64",
+        "ghcr": "ghcr.io/zachchan/image-platform/mattermost-team:12.1.0-arm64",
+        "gitlab": "146.235.207.70:55592/root/image-platform/mattermost-team:12.1.0-arm64"
+      }
+    },
+    {
       "name": "mihomo",
       "tag": "v1.19.33",
       "source": "metacubex/mihomo:v1.19.33",
@@ -786,5 +798,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:17:43Z"
+  "updated_at": "2026-11-29T03:25:13Z"
 }
