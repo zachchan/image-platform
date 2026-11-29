@@ -491,6 +491,18 @@
       }
     },
     {
+      "name": "npuLoadGen",
+      "tag": "2.4.0",
+      "source": "docker.cnb.cool/bin_404/image-platform/npu-load-gen:2.4.0",
+      "digest": "sha256:b2cd801801fdc429c929aa846c475ec0dd5553df44663483203fb697deb49b2a",
+      "updated_at": "2026-11-29T03:13:07Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/npu-load-gen:2.4.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/npu-load-gen:2.4.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/npu-load-gen:2.4.0"
+      }
+    },
+    {
       "name": "openlist",
       "tag": "v4.2.3",
       "source": "openlistteam/openlist:v4.2.3",
@@ -750,5 +762,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:05:26Z"
+  "updated_at": "2026-11-29T03:13:07Z"
 }
