@@ -434,6 +434,18 @@
       }
     },
     {
+      "name": "pgvector",
+      "tag": "0.8.7-pg18",
+      "source": "docker.cnb.cool/bin_404/image-platform/pgvector:0.8.7-pg18",
+      "digest": "sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11",
+      "updated_at": "2026-11-29T02:12:14Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/pgvector:0.8.7-pg18",
+        "ghcr": "ghcr.io/zachchan/image-platform/pgvector:0.8.7-pg18",
+        "gitlab": "146.235.207.70:55592/root/image-platform/pgvector:0.8.7-pg18"
+      }
+    },
+    {
       "name": "portainerCe",
       "tag": "2.45.3",
       "source": "portainer/portainer-ce:2.45.3",
@@ -611,5 +623,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T02:06:34Z"
+  "updated_at": "2026-11-29T02:12:14Z"
 }
