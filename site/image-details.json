@@ -1,4 +1,49 @@
 {
+  "agentes": {
+    "arch": "amd64 / arm64",
+    "notes": "GHCR 上游镜像（agentes-chat/agentes），浮动 latest tag，本地 digest 与上游当前 latest 可能不一致。端口与配置以部署记录为准。",
+    "purpose": "agentes.chat 相关的服务端镜像。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name agentes --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "aiPanel": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。opt 实例内存占用大（约 3.7GB），需挂 Docker socket 自管 Docker，并配 Postgres 记录库。",
+    "purpose": "AI 面板服务（opt 实例），带 Web 界面（容器内 5800 端口），可通过 Docker socket 自管 Docker。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name ai-panel-opt --restart unless-stopped -p 47495:5800 -v /var/run/docker.sock:/var/run/docker.sock {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "aiPanelDesk": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。desk 实例较轻量（约 164MB 内存），需配 Postgres 记录库。",
+    "purpose": "AI 面板服务（desk 实例），带 Web 界面（容器内 5800 端口）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name ai-panel-desk --restart unless-stopped -p 47496:5800 {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
   "alpine": {
     "arch": "amd64 / arm64",
     "notes": "基础镜像，适合做精简运行环境。",
@@ -33,6 +78,21 @@
       }
     ]
   },
+  "caddy": {
+    "arch": "amd64 / arm64",
+    "notes": "alpine 变体，镜像更小。自动签发与续期证书需要 80/443 端口从公网可达；Caddyfile 换成自己的配置。",
+    "purpose": "Caddy Web 服务器，自动 HTTPS，做反向代理与静态站点。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name caddy --restart unless-stopped -p 80:80 -p 443:443 -v ./Caddyfile:/etc/caddy/Caddyfile -v ./data:/data {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
   "cfProber": {
     "arch": "amd64",
     "notes": "本地镜像，不在公开仓库；2026-10-25 本地构建，来源 NAS docker save，拉取地址走本平台三库。仅 amd64 单架构。",
@@ -59,6 +119,21 @@
       },
       {
         "code": "docker run -d --name cf-probe --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "chrome": {
+    "arch": "amd64 / arm64",
+    "notes": "linuxserver 镜像，无头 Chrome，供自动化与调试用。跑起来需要较多内存；浮动 latest tag。",
+    "purpose": "无头 Chrome 浏览器容器，带 Web 界面访问（3000 端口）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name chrome --restart unless-stopped -p 3000:3000 {ref}",
         "label": "docker run"
       }
     ]
@@ -109,6 +184,126 @@
       {
         "code": "FROM {ref}",
         "label": "Dockerfile"
+      }
+    ]
+  },
+  "difyAgentBackend": {
+    "arch": "amd64 / arm64",
+    "notes": "Dify 1.20.0 套件组件之一，需与 dify-api、dify-web 等配套部署，单独跑无意义；配置见 Dify 官方 docker-compose。",
+    "purpose": "Dify 智能体（Agent）后端服务。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "difyAgentLocalSandbox": {
+    "arch": "amd64 / arm64",
+    "notes": "Dify 1.20.0 套件组件之一，agent 专用的本地沙箱，与通用 dify-sandbox 分工不同；随 Dify 套件部署。",
+    "purpose": "Dify 智能体的本地代码执行沙箱环境。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "difyApi": {
+    "arch": "amd64 / arm64",
+    "notes": "Dify 1.20.0 套件的核心后端，需 Postgres、Redis、向量库等配套服务；不要单独跑。",
+    "purpose": "Dify API 服务，知识库与应用的后端。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "difyPluginDaemon": {
+    "arch": "amd64",
+    "notes": "本地构建、无上游、仅本平台提供（上游没有 0.6.15 这个 tag）。仅 amd64 单架构。随 Dify 1.20.0 套件部署。",
+    "purpose": "Dify 插件守护进程，运行与管理 Dify 插件。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "difySandbox": {
+    "arch": "amd64 / arm64",
+    "notes": "Dify 套件组件之一，供工作流代码节点在隔离环境里执行代码；随 Dify 套件部署。",
+    "purpose": "Dify 代码执行沙箱环境（0.2.15）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "difyWeb": {
+    "arch": "amd64 / arm64",
+    "notes": "Dify 1.20.0 套件的前端，套件默认经 3000 端口访问；需 dify-api 等后端配合。",
+    "purpose": "Dify Web 前端，知识库的控制台界面。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker compose up -d",
+        "label": "随 Dify 套件启动"
+      }
+    ]
+  },
+  "dockerWechatSogouPinyin": {
+    "arch": "amd64 / arm64",
+    "notes": "实际在跑的是 ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin，不是 nickrunning 的同名镜像。镜像约 5.1GB；首次使用需自己扫码登录微信。浮动 latest tag。",
+    "purpose": "容器里跑微信桌面版（带搜狗拼音输入法），Web（5800 端口）或 VNC（5900 端口）访问。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name wechat --restart unless-stopped -p 5800:5800 -p 5900:5900 {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "examApp": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。具体端口与配置以部署记录为准。",
+    "purpose": "本地构建的考试应用镜像。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name exam-app --restart unless-stopped {ref}",
+        "label": "docker run"
       }
     ]
   },
@@ -191,6 +386,21 @@
       }
     ]
   },
+  "homelineGw": {
+    "arch": "arm64（v2）/ amd64（v2-amd64）",
+    "notes": "本地构建、无上游、仅本平台提供。v2 是 arm64 版，v2-amd64 是 amd64 版，两个 tag 架构不同，拉错跑不起来；圣何塞与日本的多个 vpngw 网关容器共用此镜像。",
+    "purpose": "homeline 家宽网关镜像，跑 VPN 网关容器，对外提供 SOCKS5 代理出口。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name homeline-gw --restart unless-stopped -p 127.0.0.1:1080:1080 -v ./ovpn:/vpn {ref}",
+        "label": "跑网关（SOCKS5 出口）"
+      }
+    ]
+  },
   "immichMachineLearning": {
     "arch": "amd64 / arm64",
     "notes": "v3.4.1；Immich 的配套服务，需与 immich-server 一起部署，单跑没用。",
@@ -217,6 +427,36 @@
       },
       {
         "code": "docker run -d --name immich-server --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "intranetMonitor": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。HTTPS 自签证书；探针凭 token 上报 /metrics，无 token 返回 401；对外只留 61128 一个端口。",
+    "purpose": "内网服务器监控中央服务，收探针上报、存指标、做告警（CPU/内存/磁盘水位 78%）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name intranet-monitor --restart unless-stopped -p 61128:61128 {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "mattermostTeam": {
+    "arch": "arm64",
+    "notes": "本地 arm64 重编、无上游 arm64 镜像、仅本平台提供（上游 mattermost-team-edition 只有 amd64）。仅 arm64 单架构。需配 Postgres 数据库。",
+    "purpose": "Mattermost 团队聊天服务（Team Edition，12.1.0）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name mattermost --restart unless-stopped -p 8065:8065 {ref}",
         "label": "docker run"
       }
     ]
@@ -248,6 +488,55 @@
       {
         "code": "docker run -d --name minio --restart unless-stopped -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=password -v ./data:/data {ref} server /data --console-address \":9001\"",
         "label": "docker run"
+      }
+    ]
+  },
+  "minioLocal": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。与平台 minio 同 tag、digest 不同（本地重建）。仅 arm64 单架构。9000 是 S3 API，9001 是控制台；账号密码换成自己的。",
+    "purpose": "MinIO 对象存储，兼容 S3 协议，存文件、图片、附件。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name minio --restart unless-stopped -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=<redacted>",
+        "label": "docker run"
+      }
+    ]
+  },
+  "mysql": {
+    "arch": "amd64 / arm64",
+    "notes": "ROOT 密码换成自己的；数据卷持久化，否则删容器丢数据。",
+    "purpose": "MySQL 8.0 关系数据库。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name mysql --restart unless-stopped -e MYSQL_ROOT_PASSWORD=<redacted> -p 3306:3306 -v ./data:/var/lib/mysql {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "nginx": {
+    "arch": "amd64 / arm64",
+    "notes": "alpine 与 latest 两个 tag 都在平台上；alpine 变体更小。配置换成自己的 nginx.conf 后重载生效。",
+    "purpose": "Nginx Web 服务器与反向代理。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name nginx --restart unless-stopped -p 80:80 -p 443:443 {ref}",
+        "label": "docker run"
+      },
+      {
+        "code": "docker exec nginx nginx -t",
+        "label": "检查配置"
       }
     ]
   },
@@ -285,6 +574,21 @@
       }
     ]
   },
+  "npuLoadGen": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。探针与调用端分离，探针服务端口 61123；探针需配 token 与有效期（probes.json），否则调用返回 401。",
+    "purpose": "NPU 负载生成服务，模拟自然流量压测，做利用率压测（2.4.0）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name npu-load-gen --restart unless-stopped -p 61123:61123 {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
   "openlist": {
     "arch": "amd64 / arm64",
     "notes": "首次启动后拿 admin 密码登录 5244。微信虚拟机本地 OpenList 用的就是这版。",
@@ -311,6 +615,21 @@
       },
       {
         "code": "docker run -d --name outline --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "pgvector": {
+    "arch": "amd64 / arm64",
+    "notes": "0.8.7-pg18 与 pg16 两个版本都在平台上；pg16 供 N5105 的 Dify 用。POSTGRES_PASSWORD 换成自己的密码。",
+    "purpose": "带 pgvector 向量扩展的 PostgreSQL，做向量检索（知识库用）。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name pgvector --restart unless-stopped -e POSTGRES_PASSWORD=<redacted> -p 5432:5432 {ref}",
         "label": "docker run"
       }
     ]
@@ -398,6 +717,36 @@
       }
     ]
   },
+  "squid": {
+    "arch": "amd64 / arm64",
+    "notes": "默认代理端口 3128；Dify 的 ssrf_proxy 在用这版。按需改 squid.conf 再重启。",
+    "purpose": "Squid 代理服务器，做 HTTP 代理缓存。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name squid --restart unless-stopped -p 3128:3128 {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "textEmbeddingsInference": {
+    "arch": "amd64",
+    "notes": "上游 ghcr.io/huggingface/text-embeddings-inference:cpu-1.8，CPU 版，无需显卡。仅 amd64 单架构，arm64 机器拉了跑不起来。经 daocloud 镜像源拉取时 digest 与上游一致。",
+    "purpose": "Text Embeddings Inference 服务，跑 bge-m3 向量与 bge-reranker 重排，给 Dify 做 embedding 后端。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name tei --restart unless-stopped -p 8081:80 {ref} --model-id BAAI/bge-m3",
+        "label": "docker run（bge-m3）"
+      }
+    ]
+  },
   "ubuntu": {
     "arch": "amd64 / arm64",
     "notes": "Ubuntu 24.04 LTS。",
@@ -414,6 +763,36 @@
       {
         "code": "FROM {ref}",
         "label": "Dockerfile"
+      }
+    ]
+  },
+  "workbuddy2apiHub": {
+    "arch": "amd64 / arm64",
+    "notes": "GHCR 上游镜像（niyouqianma/workbuddy2api-hub），浮动 latest tag，本地 digest 与上游当前 latest 可能不一致。配置以部署记录为准。",
+    "purpose": "WorkBuddy API 中转服务，把 WorkBuddy 模型接口转成 OpenAI 兼容接口。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name workbuddy2api-hub --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
+  "worktools": {
+    "arch": "arm64",
+    "notes": "本地构建、无上游、仅本平台提供。仅 arm64 单架构。具体功能与端口以部署记录为准。",
+    "purpose": "本地构建的工作工具集镜像。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name worktools --restart unless-stopped {ref}",
+        "label": "docker run"
       }
     ]
   }
