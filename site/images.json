@@ -154,6 +154,18 @@
       }
     },
     {
+      "name": "difyAgentBackend",
+      "tag": "1.20.0",
+      "source": "langgenius/dify-agent-backend:1.20.0",
+      "digest": "sha256:16bb6ccb40e647436064b1e16d030b668efacdb4c972ed46da6ffa15c2f8318b",
+      "updated_at": "2026-11-29T02:48:01Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/dify-agent-backend:1.20.0",
+        "ghcr": "ghcr.io/zachchan/image-platform/dify-agent-backend:1.20.0",
+        "gitlab": "146.235.207.70:55592/root/image-platform/dify-agent-backend:1.20.0"
+      }
+    },
+    {
       "name": "difyApi",
       "tag": "1.20.0",
       "source": "langgenius/dify-api:1.20.0",
@@ -692,5 +704,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T02:41:55Z"
+  "updated_at": "2026-11-29T02:48:01Z"
 }
