@@ -307,6 +307,18 @@
       }
     },
     {
+      "name": "nginx",
+      "tag": "alpine",
+      "source": "nginx:alpine",
+      "digest": "sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+      "updated_at": "2026-11-29T01:04:32Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/nginx:alpine",
+        "ghcr": "ghcr.io/zachchan/image-platform/nginx:alpine",
+        "gitlab": "146.235.207.70:55592/root/image-platform/nginx:alpine"
+      }
+    },
+    {
       "name": "nocodb",
       "tag": "0.262.5",
       "source": "nocodb/nocodb:0.262.5",
@@ -528,5 +540,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-28T20:36:23Z"
+  "updated_at": "2026-11-29T01:04:32Z"
 }
