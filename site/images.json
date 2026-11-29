@@ -85,6 +85,17 @@
       }
     },
     {
+      "name": "backendApp",
+      "tag": "latest",
+      "source": "docker.cnb.cool/bin_404/image-platform/backend-app:latest",
+      "digest": "sha256:5208bec1e571fbceda54c22a300e779560b5480a1b3bd5f448eff4cec08881d5",
+      "updated_at": "2026-11-29T15:17:50Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/backend-app:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/backend-app:latest"
+      }
+    },
+    {
       "name": "busybox",
       "tag": "latest",
       "source": "busybox:latest",
@@ -1368,5 +1379,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T15:11:36Z"
+  "updated_at": "2026-11-29T15:17:50Z"
 }
