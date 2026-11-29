@@ -258,6 +258,17 @@
       }
     },
     {
+      "name": "dockerWechatSogouPinyin",
+      "tag": "latest",
+      "source": "ghcr.io/xiaoheicat/docker-wechat-sogou-pinyin:latest",
+      "digest": "sha256:a037298beae2d4f7622f08fe62bef51830a83f3b621291ba38852f7d7dec93ec",
+      "updated_at": "2026-11-29T03:51:53Z",
+      "pull": {
+        "cnb": "docker.cnb.cool/bin_404/image-platform/docker-wechat-sogou-pinyin:latest",
+        "ghcr": "ghcr.io/zachchan/image-platform/docker-wechat-sogou-pinyin:latest"
+      }
+    },
+    {
       "name": "examApp",
       "tag": "latest",
       "source": "docker.cnb.cool/bin_404/image-platform/exam-app:latest",
@@ -858,5 +869,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-29T03:44:25Z"
+  "updated_at": "2026-11-29T03:51:53Z"
 }
