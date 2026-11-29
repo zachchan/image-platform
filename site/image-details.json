@@ -108,6 +108,21 @@
       }
     ]
   },
+  "cfProber@1.3.1-arm64-local": {
+    "arch": "arm64",
+    "notes": "本地镜像，不在公开仓库；2026-11-29 同步，圣何塞本地构建（1.3.1-arm64-local），拉取地址走本平台三库。仅 arm64 单架构。",
+    "purpose": "本地构建的 CF 探针镜像，探测 Cloudflare 节点连通性与延迟。",
+    "usage": [
+      {
+        "code": "docker pull {ref}",
+        "label": "docker pull"
+      },
+      {
+        "code": "docker run -d --name cf-prober --restart unless-stopped {ref}",
+        "label": "docker run"
+      }
+    ]
+  },
   "cfsmAgent": {
     "arch": "amd64 / arm64",
     "notes": "容器名一般叫 cf-probe；上报地址等参数按部署时的配置来，不确定时先看容器日志。",

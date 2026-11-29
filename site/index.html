@@ -114,7 +114,7 @@ const listEl = document.getElementById('list');
 const updatedEl = document.getElementById('updated');
 const searchInput = document.getElementById('searchInput');
 
-function detailFor(img) { return details[img.name] || null; }
+function detailFor(img) { return details[img.name + '@' + img.tag] || details[img.name] || null; }
 
 function matchesQuery(img) {
   if (!query) return true;
